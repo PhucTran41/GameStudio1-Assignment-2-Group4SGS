@@ -1,34 +1,86 @@
-class_name  player extends CharacterBody2D
+class_name Player
+extends CharacterBody2D
 
 const SPEED = 300.0
-const JUMP_VELOCITY = -400.0
-const MOVE_VELOCITY = 300.0  # Vertical movement speed
+const MOVE_VELOCITY = 300.0
+const DASH_SPEED = 600.0
+const DASH_DURATION = 0.2  # seconds
+const DASH_COOLDOWN = 1.0  # seconds
+
+var health: int = 100
+var max_health: int = 100
+var shield: int = 1
+var max_shield: int = 5
+
+var power_speed_multiplier: float = 1.0
+var power_duration: float = 0.0
+
+var is_dashing: bool = false
+var dash_time_left: float = 0.0
+var dash_cooldown_left: float = 0.0
+var dash_direction: Vector2 = Vector2.ZERO
 
 func died():
 	queue_free()
 
+func apply_damage(amount: int) -> void:
+	if shield > 0:
+		shield -= 1
+	else:
+		health -= amount
+
+	if health <= 0:
+		died()
+
+
+func heal(amount: int) -> void:
+	health = min(health + amount, max_health)
+
+func add_shield(amount: int) -> void:
+	shield = min(shield + amount, max_shield)
+
+func boost_speed(multiplier: float, duration: float) -> void:
+	power_speed_multiplier = multiplier
+	power_duration = duration
+
 func _physics_process(delta: float) -> void:
-	# Add the gravity. Uncomment if you need gravity
-	# if not is_on_floor():
-	#     velocity += get_gravity() * delta
+	# Power-up timer countdown
+	if power_duration > 0:
+		power_duration -= delta
+		if power_duration <= 0:
+			power_speed_multiplier = 1.0
 
-	# Handle jump (vertical movement with up arrow)
-	if Input.is_action_just_pressed("ui_accept") and is_on_floor():
-		velocity.y = JUMP_VELOCITY
+	# Dash cooldown countdown
+	if dash_cooldown_left > 0:
+		dash_cooldown_left -= delta
 
-	# Handle vertical movement (up and down) with custom actions
-	var vertical_direction := Input.get_axis("ui_up", "ui_down")
-	if vertical_direction:
-		velocity.y = vertical_direction * MOVE_VELOCITY
+	# Start dash
+	if Input.is_action_just_pressed("ui_dash") and not is_dashing and dash_cooldown_left <= 0:
+		var input_dir = Vector2(
+			Input.get_axis("ui_left", "ui_right"),
+			Input.get_axis("ui_up", "ui_down")
+		).normalized()
+		if input_dir != Vector2.ZERO:
+			is_dashing = true
+			dash_time_left = DASH_DURATION
+			dash_direction = input_dir
+			dash_cooldown_left = DASH_COOLDOWN
+
+	# Dash movement
+	if is_dashing:
+		velocity = dash_direction * DASH_SPEED
+		dash_time_left -= delta
+		if dash_time_left <= 0:
+			is_dashing = false
 	else:
-		velocity.y = move_toward(velocity.y, 0, MOVE_VELOCITY)
+		# Regular movement
+		var input_vector = Vector2(
+			Input.get_axis("ui_left", "ui_right"),
+			Input.get_axis("ui_up", "ui_down")
+		)
+		if input_vector != Vector2.ZERO:
+			velocity = input_vector.normalized() * SPEED * power_speed_multiplier
+		else:
+			velocity = velocity.move_toward(Vector2.ZERO, SPEED)
 
-	# Get the input direction and handle horizontal movement (left and right)
-	var horizontal_direction := Input.get_axis("ui_left", "ui_right")
-	if horizontal_direction:
-		velocity.x = horizontal_direction * SPEED
-	else:
-		velocity.x = move_toward(velocity.x, 0, SPEED)
-
-	# Move the player using move_and_slide
 	move_and_slide()

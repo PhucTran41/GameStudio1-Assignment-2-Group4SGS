@@ -17,7 +17,6 @@ func _on_enemy_spaw_timer_timeout() -> void:
 	e.global_position = Vector2(randf_range(0, 540),50)
 	enemy_container.add_child(e)
 	if e is creep2:
-		# Connect laser shot signal of Creep2 to the main function
 		e.laser_shot.connect(_on_creep_laser_shot)
 		
 func _on_creep_laser_shot(laser_scene, location):
