@@ -1,0 +1,27 @@
+[gd_scene load_steps=4 format=3 uid="uid://b44w02xplser4"]
+
+[ext_resource type="Texture2D" uid="uid://6rn2ni25oei0" path="res://PNG/Power-ups/powerupGreen_bolt.png" id="1_1whsr"]
+[ext_resource type="Script" uid="uid://bj5tqg8o52nb7" path="res://scene/scripts/speed__pickups.gd" id="1_8xcrw"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_lcakt"]
+radius = 13.0
+
+[node name="speed_pickups" type="Area2D"]
+script = ExtResource("1_8xcrw")
+
+[node name="VisibleOnScreenEnabler2D" type="VisibleOnScreenEnabler2D" parent="."]
+position = Vector2(1, 1)
+scale = Vector2(1.1, 1.2)
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+y_sort_enabled = true
+position = Vector2(1, 1)
+scale = Vector2(0.65, 0.705)
+texture = ExtResource("1_1whsr")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(1, 1)
+shape = SubResource("CircleShape2D_lcakt")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="screen_exited" from="VisibleOnScreenEnabler2D" to="." method="_on_visible_on_screen_enabler_2d_screen_exited"]

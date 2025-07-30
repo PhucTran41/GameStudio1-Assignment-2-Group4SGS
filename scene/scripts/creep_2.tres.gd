@@ -4,7 +4,7 @@ class_name creep2 extends "res://scene/scripts/creep.gd"
 signal laser_shot(laser_scene, location)
 
 var laser_scene = preload("res://scene/creep_laser.tscn")
-var shoot_interval = 0.5  # Interval in seconds between each shot
+var shoot_interval = 2  # Interval in seconds between each shot
 var time_since_last_shot = 0.0  # Time elapsed since the last shot
 
 # Called when the node enters the scene tree for the first time.

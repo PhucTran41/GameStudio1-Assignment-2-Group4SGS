@@ -1,24 +1,90 @@
-[gd_scene load_steps=6 format=3 uid="uid://ckfxl48qvgsnw"]
+[gd_scene load_steps=15 format=3 uid="uid://ckfxl48qvgsnw"]
 
 [ext_resource type="PackedScene" uid="uid://cn23rk5law4nm" path="res://scene/creep.tscn" id="1_80nbo"]
 [ext_resource type="Script" uid="uid://cyk4ij8xb2o5s" path="res://scene/scripts/game.tres.gd" id="1_p1ry8"]
 [ext_resource type="PackedScene" uid="uid://c5n5ckuv06csu" path="res://scene/player.tscn" id="2_dbls1"]
 [ext_resource type="Script" uid="uid://bqe1eh11n4b21" path="res://scene/scripts/player.gd" id="3_33cqm"]
+[ext_resource type="PackedScene" uid="uid://c3bv2juy3lojg" path="res://scene/shield__pickups.tscn" id="4_ll5lq"]
 [ext_resource type="PackedScene" uid="uid://c7vyqwcs86pm5" path="res://scene/creep_2.tscn" id="4_xwcet"]
+[ext_resource type="PackedScene" uid="uid://b44w02xplser4" path="res://scene/speed__pickups.tscn" id="5_17rxn"]
+[ext_resource type="PackedScene" uid="uid://b44ne5copaxg4" path="res://scene/health__pickups.tscn" id="6_yq8tf"]
+[ext_resource type="PackedScene" uid="uid://cpfampxatgvp5" path="res://scene/game_over_screen.tscn" id="9_17rxn"]
+[ext_resource type="Texture2D" uid="uid://c3cgvvbaoj8gs" path="res://PNG/purple.png" id="10_yq8tf"]
+[ext_resource type="Texture2D" uid="uid://dkq58i0bs2m5m" path="res://PNG/healthbarUnder.png" id="11_5g16k"]
+[ext_resource type="Texture2D" uid="uid://tu0dvklfau48" path="res://PNG/blue.png" id="11_ym5sv"]
+[ext_resource type="Script" uid="uid://cf1i7g6bi0cye" path="res://scene/scripts/texture_progress_bar.gd" id="12_81276"]
+[ext_resource type="Texture2D" uid="uid://dcrsdp3bb72hl" path="res://PNG/healthbarProgress.png" id="12_ve786"]
 
 [node name="Game" type="Node2D"]
 script = ExtResource("1_p1ry8")
 enemy_scenes = Array[PackedScene]([ExtResource("1_80nbo"), ExtResource("4_xwcet")])
+pickups_scenes = Array[PackedScene]([ExtResource("4_ll5lq"), ExtResource("5_17rxn"), ExtResource("6_yq8tf")])
 
-[node name="player" parent="." instance=ExtResource("2_dbls1")]
-position = Vector2(503, 545)
+[node name="player" parent="." groups=["Player"] instance=ExtResource("2_dbls1")]
+position = Vector2(221, 580)
 script = ExtResource("3_33cqm")
 
 [node name="EnemiesContainer" type="Node" parent="."]
 
 [node name="EnemySpawTimer" type="Timer" parent="."]
+wait_time = 2.0
 autostart = true
 
 [node name="LaserContainer" type="Node" parent="."]
 
+[node name="PickupsContainer" type="Node" parent="."]
+
+[node name="PickupsSpawTimer" type="Timer" parent="."]
+wait_time = 5.0
+autostart = true
+
+[node name="UILayer" type="CanvasLayer" parent="."]
+
+[node name="GameOverScreen" parent="UILayer" instance=ExtResource("9_17rxn")]
+visible = false
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="UILayer"]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 700.0
+offset_top = -48.0
+offset_right = -52.0
+offset_bottom = -28.0
+grow_horizontal = 2
+grow_vertical = 0
+nine_patch_stretch = true
+stretch_margin_left = 4
+stretch_margin_top = 4
+stretch_margin_right = 4
+stretch_margin_bottom = 4
+texture_under = ExtResource("11_5g16k")
+texture_progress = ExtResource("12_ve786")
+script = ExtResource("12_81276")
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="."]
+
+[node name="ParallaxLayerPurple" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_mirroring = Vector2(0, 960)
+
+[node name="Purple" type="Sprite2D" parent="ParallaxBackground/ParallaxLayerPurple"]
+texture_repeat = 2
+texture = ExtResource("10_yq8tf")
+centered = false
+region_enabled = true
+region_rect = Rect2(2, 4, 600, 1000)
+region_filter_clip_enabled = true
+
+[node name="ParallaxLayerBlue" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_mirroring = Vector2(0, 960)
+
+[node name="Blue" type="Sprite2D" parent="ParallaxBackground/ParallaxLayerBlue"]
+modulate = Color(1, 1, 1, 0)
+texture = ExtResource("11_ym5sv")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 600, 1000)
+
 [connection signal="timeout" from="EnemySpawTimer" to="." method="_on_enemy_spaw_timer_timeout"]
+[connection signal="timeout" from="PickupsSpawTimer" to="." method="_on_pickups_spaw_timer_timeout"]

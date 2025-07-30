@@ -1,17 +1,17 @@
 [gd_scene load_steps=3 format=3 uid="uid://c5n5ckuv06csu"]
 
-[ext_resource type="Texture2D" uid="uid://jq2mbheepex2" path="res://PNG/playerShip2_blue.png" id="1_xhfnw"]
+[ext_resource type="Texture2D" uid="uid://dwcncc12jw5vd" path="res://PNG/playerShip1_green.png" id="1_xo3ru"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_kpjcp"]
 radius = 25.0799
 
-[node name="CharacterBody2D" type="CharacterBody2D"]
+[node name="player" type="CharacterBody2D"]
 position = Vector2(-2, -2)
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 position = Vector2(2, 2)
 scale = Vector2(0.65, 0.65)
-texture = ExtResource("1_xhfnw")
+texture = ExtResource("1_xo3ru")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(2, 3)

@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3 uid="uid://cc0dd7b2xga4n"]
+
+[ext_resource type="PackedScene" uid="uid://cn0pel0v4dl4e" path="res://scene/laser.tscn" id="1_1ex3j"]
+[ext_resource type="Script" uid="uid://dn1mvjd2x2phx" path="res://scene/scripts/creep_laser.tres.gd" id="2_8p5u4"]
+
+[node name="Creep_Laser" instance=ExtResource("1_1ex3j")]
+script = ExtResource("2_8p5u4")
+
+[node name="VisibleOnScreenEnabler2D" parent="." index="2"]
+position = Vector2(0, -25)
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="screen_exited" from="VisibleOnScreenEnabler2D" to="." method="_on_visible_on_screen_enabler_2d_screen_exited"]

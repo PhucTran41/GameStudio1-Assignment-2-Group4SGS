@@ -1,29 +1,10 @@
 [gd_scene load_steps=3 format=3 uid="uid://cc0dd7b2xga4n"]
 
 [ext_resource type="PackedScene" uid="uid://cn0pel0v4dl4e" path="res://scene/laser.tscn" id="1_1ex3j"]
-
-[sub_resource type="GDScript" id="GDScript_1ex3j"]
-script/source = "extends Area2D
-
-@export var speed = 100
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _physics_process(delta) :
-	global_position.y += speed * delta
-
-func _on_visible_on_screen_enabler_2d_screen_exited() -> void:
-	queue_free() # Replace with function body.
-
-
-func _on_body_entered(body: Node2D) -> void:
-	if body is player:
-		body.died()
-	queue_free()
- # Replace with function body.
-"
+[ext_resource type="Script" uid="uid://dn1mvjd2x2phx" path="res://scene/scripts/creep_laser.tres.gd" id="2_8p5u4"]
 
 [node name="Creep_Laser" instance=ExtResource("1_1ex3j")]
-script = SubResource("GDScript_1ex3j")
+script = ExtResource("2_8p5u4")
 
 [node name="VisibleOnScreenEnabler2D" parent="." index="2"]
 position = Vector2(0, -25)

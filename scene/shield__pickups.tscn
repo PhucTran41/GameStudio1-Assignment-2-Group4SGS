@@ -1,0 +1,26 @@
+[gd_scene load_steps=4 format=3 uid="uid://c3bv2juy3lojg"]
+
+[ext_resource type="Script" uid="uid://dh88y7juuxaff" path="res://scene/scripts/shield__pickups.gd" id="1_gmcjb"]
+[ext_resource type="Texture2D" uid="uid://buidtfvwad8ep" path="res://PNG/Power-ups/shield_silver.png" id="2_gmcjb"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_lcakt"]
+radius = 10.198
+
+[node name="shield_pickups" type="Area2D"]
+script = ExtResource("1_gmcjb")
+
+[node name="VisibleOnScreenEnabler2D" type="VisibleOnScreenEnabler2D" parent="."]
+position = Vector2(4.76837e-07, -0.625)
+scale = Vector2(0.925, 0.9625)
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+y_sort_enabled = true
+position = Vector2(0, -1.19209e-07)
+scale = Vector2(0.599, 0.65)
+texture = ExtResource("2_gmcjb")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_lcakt")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="screen_exited" from="VisibleOnScreenEnabler2D" to="." method="_on_visible_on_screen_enabler_2d_screen_exited"]

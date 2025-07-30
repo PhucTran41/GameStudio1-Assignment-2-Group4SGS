@@ -1,16 +1,15 @@
-class_name Player
-extends CharacterBody2D
+class_name player extends CharacterBody2D
 
 const SPEED = 300.0
 const MOVE_VELOCITY = 300.0
 const DASH_SPEED = 600.0
-const DASH_DURATION = 0.2  # seconds
-const DASH_COOLDOWN = 1.0  # seconds
+const DASH_DURATION = 0.2  
+const DASH_COOLDOWN = 1.0  
 
-var health: int = 100
-var max_health: int = 100
+var health: int = 5
+var max_health: int = 5
 var shield: int = 1
-var max_shield: int = 5
+var max_shield: int = 2
 
 var power_speed_multiplier: float = 1.0
 var power_duration: float = 0.0
@@ -20,7 +19,11 @@ var dash_time_left: float = 0.0
 var dash_cooldown_left: float = 0.0
 var dash_direction: Vector2 = Vector2.ZERO
 
+signal killed 
+signal healthChanged
+
 func died():
+	killed.emit()
 	queue_free()
 
 func apply_damage(amount: int) -> void:
@@ -28,6 +31,7 @@ func apply_damage(amount: int) -> void:
 		shield -= 1
 	else:
 		health -= amount
+		healthChanged.emit()
 
 	if health <= 0:
 		died()
@@ -35,9 +39,11 @@ func apply_damage(amount: int) -> void:
 
 func heal(amount: int) -> void:
 	health = min(health + amount, max_health)
+	healthChanged.emit()
 
 func add_shield(amount: int) -> void:
 	shield = min(shield + amount, max_shield)
+	print("shield:", shield)
 
 func boost_speed(multiplier: float, duration: float) -> void:
 	power_speed_multiplier = multiplier

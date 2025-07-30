@@ -28,7 +28,7 @@ func _on_visible_on_screen_enabler_2d_screen_exited() -> void:
 	queue_free()
 
 func _on_body_entered(body: Node2D) -> void:
-	if body is Player:
+	if body is player:
 		# If player has shield, just absorb the hit (no HP loss)
 		if body.shield > 0:
 			body.add_shield(-1)  # reduce shield by 1

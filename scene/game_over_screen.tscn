@@ -1,0 +1,45 @@
+[gd_scene load_steps=3 format=3 uid="uid://cpfampxatgvp5"]
+
+[ext_resource type="Script" uid="uid://cogrvdtvlewbc" path="res://scene/scripts/game_over_screen.gd" id="1_qhku3"]
+[ext_resource type="Texture2D" uid="uid://6ggyx502kbnc" path="res://PNG/images.png" id="2_3ugjq"]
+
+[node name="GameOverScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_qhku3")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.205117, 0.205117, 0.205117, 1)
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 190.0
+offset_top = 44.0
+offset_right = 923.0
+offset_bottom = 419.0
+texture = ExtResource("2_3ugjq")
+
+[node name="ResetButton" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.401042
+anchor_top = 0.691358
+anchor_right = 0.557292
+anchor_bottom = 0.779321
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 35
+text = "Retry"
+metadata/_edit_use_anchors_ = true
+
+[connection signal="pressed" from="ResetButton" to="." method="_on_reset_button_pressed"]
