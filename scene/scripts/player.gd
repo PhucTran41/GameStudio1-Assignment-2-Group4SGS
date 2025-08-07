@@ -6,8 +6,8 @@ const DASH_SPEED = 600.0
 const DASH_DURATION = 0.2  
 const DASH_COOLDOWN = 1.0  
 
-var health: int = 5
-var max_health: int = 5
+var health: int = 10000
+var max_health: int = 100005
 var shield: int = 1
 var max_shield: int = 2
 

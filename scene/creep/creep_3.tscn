@@ -1,17 +1,18 @@
-[gd_scene load_steps=4 format=3 uid="uid://cn23rk5law4nm"]
+[gd_scene load_steps=4 format=3 uid="uid://k3vopqgvbi0t"]
 
-[ext_resource type="Script" uid="uid://dehyydxbsdjmp" path="res://scene/scripts/creep.gd" id="1_udrik"]
-[ext_resource type="Texture2D" uid="uid://d4h2kjt2svg75" path="res://PNG/Enemies/enemyBlack1.png" id="2_ieq50"]
+[ext_resource type="Script" uid="uid://dpdqj7uibaycv" path="res://scene/scripts/creep_3.gd" id="1_aojw0"]
+[ext_resource type="Texture2D" uid="uid://uvpje0jrkae5" path="res://PNG/Enemies/enemyRed2.png" id="2_aojw0"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_wmkwl"]
 radius = 22.0227
 
-[node name="Creep" type="Area2D"]
-script = ExtResource("1_udrik")
+[node name="Creep3" type="Area2D"]
+script = ExtResource("1_aojw0")
+speed = 100
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 scale = Vector2(0.65, 0.65)
-texture = ExtResource("2_ieq50")
+texture = ExtResource("2_aojw0")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(0, 1)

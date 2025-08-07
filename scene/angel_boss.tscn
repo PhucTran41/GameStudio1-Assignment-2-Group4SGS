@@ -1,0 +1,202 @@
+[gd_scene load_steps=24 format=3 uid="uid://b0mibfvnvoiip"]
+
+[ext_resource type="Texture2D" uid="uid://cssq3nj8e5001" path="res://PNG/Angel(3)-Sheet.png" id="1_8ymet"]
+[ext_resource type="Script" uid="uid://dmafuhfnby8te" path="res://scene/angel_boss.gd" id="1_btdjk"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_8ymet"]
+radius = 43.0
+height = 124.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_btdjk"]
+atlas = ExtResource("1_8ymet")
+region = Rect2(0, 0, 1280, 640)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nkc8i"]
+atlas = ExtResource("1_8ymet")
+region = Rect2(1280, 0, 1280, 640)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5135j"]
+atlas = ExtResource("1_8ymet")
+region = Rect2(2560, 0, 1280, 640)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n3nn5"]
+atlas = ExtResource("1_8ymet")
+region = Rect2(3840, 0, 1280, 640)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0rplr"]
+atlas = ExtResource("1_8ymet")
+region = Rect2(5120, 0, 1280, 640)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qcvpu"]
+atlas = ExtResource("1_8ymet")
+region = Rect2(6400, 0, 1280, 640)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5hceo"]
+atlas = ExtResource("1_8ymet")
+region = Rect2(7680, 0, 1280, 640)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_05ish"]
+atlas = ExtResource("1_8ymet")
+region = Rect2(8960, 0, 1280, 640)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8ymet"]
+atlas = ExtResource("1_8ymet")
+region = Rect2(0, 0, 1280, 640)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xcull"]
+atlas = ExtResource("1_8ymet")
+region = Rect2(1280, 0, 1280, 640)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lm1tl"]
+atlas = ExtResource("1_8ymet")
+region = Rect2(2560, 0, 1280, 640)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tss38"]
+atlas = ExtResource("1_8ymet")
+region = Rect2(3840, 0, 1280, 640)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5ljai"]
+atlas = ExtResource("1_8ymet")
+region = Rect2(5120, 0, 1280, 640)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bcupu"]
+atlas = ExtResource("1_8ymet")
+region = Rect2(6400, 0, 1280, 640)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6dx0f"]
+atlas = ExtResource("1_8ymet")
+region = Rect2(7680, 0, 1280, 640)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_glbj4"]
+atlas = ExtResource("1_8ymet")
+region = Rect2(8960, 0, 1280, 640)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_xcull"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_btdjk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nkc8i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5135j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n3nn5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0rplr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qcvpu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5hceo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_05ish")
+}],
+"loop": true,
+"name": &"default",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8ymet")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xcull")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lm1tl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tss38")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5ljai")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bcupu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6dx0f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_glbj4")
+}],
+"loop": true,
+"name": &"new_animation",
+"speed": 12.0
+}]
+
+[sub_resource type="Animation" id="Animation_8ymet"]
+resource_name = "angel_phase"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"new_animation"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.133333, 0.266667, 0.4, 0.533333, 0.666667, 0.8, 0.933333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7]
+}
+
+[sub_resource type="Animation" id="Animation_btdjk"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_btdjk"]
+_data = {
+&"RESET": SubResource("Animation_btdjk"),
+&"angel_phase": SubResource("Animation_8ymet")
+}
+
+[node name="Boss" type="CharacterBody2D"]
+position = Vector2(573, 150)
+script = ExtResource("1_btdjk")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+rotation = 1.5708
+shape = SubResource("CapsuleShape2D_8ymet")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(1, 2)
+scale = Vector2(0.25, 0.25)
+sprite_frames = SubResource("SpriteFrames_xcull")
+animation = &"new_animation"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_btdjk")
+}
+autoplay = "angel_phase"

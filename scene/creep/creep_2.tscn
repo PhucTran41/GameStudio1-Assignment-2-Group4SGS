@@ -1,14 +1,17 @@
 [gd_scene load_steps=4 format=3 uid="uid://c7vyqwcs86pm5"]
 
-[ext_resource type="PackedScene" uid="uid://cn23rk5law4nm" path="res://scene/creep.tscn" id="1_ht4oi"]
+[ext_resource type="PackedScene" uid="uid://cn23rk5law4nm" path="res://scene/creep/creep.tscn" id="1_ht4oi"]
 [ext_resource type="Texture2D" uid="uid://tw3mfo64df6j" path="res://PNG/Enemies/enemyBlue4.png" id="2_2no2j"]
 [ext_resource type="Script" uid="uid://djbxpxy5yjvg4" path="res://scene/scripts/creep_2.tres.gd" id="2_hosf4"]
 
 [node name="Creep 2" instance=ExtResource("1_ht4oi")]
 script = ExtResource("2_hosf4")
 speed = 50
+hp = 3
+score = 3
 
 [node name="Sprite2D" parent="." index="0"]
 texture = ExtResource("2_2no2j")
 
 [node name="Muzzle" type="Marker2D" parent="." index="3"]
+position = Vector2(0, 32)

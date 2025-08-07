@@ -1,9 +1,10 @@
 class_name creep1 extends Area2D
 
 @export var speed = 150
-@export var hp = 10
+@export var hp = 1
+@export var score = 1
 
-@onready var player = get_node("/root/Game/player")  # Correct the path if needed
+@onready var player = get_node("/root/Game/player") 
 
 var original_position = Vector2()
 

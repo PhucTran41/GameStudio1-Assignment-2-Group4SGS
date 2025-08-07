@@ -1,28 +1,35 @@
-[gd_scene load_steps=15 format=3 uid="uid://ckfxl48qvgsnw"]
+[gd_scene load_steps=19 format=3 uid="uid://ckfxl48qvgsnw"]
 
-[ext_resource type="PackedScene" uid="uid://cn23rk5law4nm" path="res://scene/creep.tscn" id="1_80nbo"]
+[ext_resource type="PackedScene" uid="uid://cn23rk5law4nm" path="res://scene/creep/creep.tscn" id="1_80nbo"]
 [ext_resource type="Script" uid="uid://cyk4ij8xb2o5s" path="res://scene/scripts/game.tres.gd" id="1_p1ry8"]
 [ext_resource type="PackedScene" uid="uid://c5n5ckuv06csu" path="res://scene/player.tscn" id="2_dbls1"]
 [ext_resource type="Script" uid="uid://bqe1eh11n4b21" path="res://scene/scripts/player.gd" id="3_33cqm"]
-[ext_resource type="PackedScene" uid="uid://c3bv2juy3lojg" path="res://scene/shield__pickups.tscn" id="4_ll5lq"]
-[ext_resource type="PackedScene" uid="uid://c7vyqwcs86pm5" path="res://scene/creep_2.tscn" id="4_xwcet"]
-[ext_resource type="PackedScene" uid="uid://b44w02xplser4" path="res://scene/speed__pickups.tscn" id="5_17rxn"]
-[ext_resource type="PackedScene" uid="uid://b44ne5copaxg4" path="res://scene/health__pickups.tscn" id="6_yq8tf"]
+[ext_resource type="PackedScene" uid="uid://c3bv2juy3lojg" path="res://scene/pickups/shield__pickups.tscn" id="4_ll5lq"]
+[ext_resource type="PackedScene" uid="uid://k3vopqgvbi0t" path="res://scene/creep/creep_3.tscn" id="4_ve786"]
+[ext_resource type="PackedScene" uid="uid://c7vyqwcs86pm5" path="res://scene/creep/creep_2.tscn" id="4_xwcet"]
+[ext_resource type="PackedScene" uid="uid://w2hfqd1e6cu1" path="res://scene/creep/creep_4.tscn" id="5_0lu6w"]
+[ext_resource type="PackedScene" uid="uid://b44w02xplser4" path="res://scene/pickups/speed__pickups.tscn" id="5_17rxn"]
+[ext_resource type="PackedScene" uid="uid://b44ne5copaxg4" path="res://scene/pickups/health__pickups.tscn" id="6_yq8tf"]
 [ext_resource type="PackedScene" uid="uid://cpfampxatgvp5" path="res://scene/game_over_screen.tscn" id="9_17rxn"]
+[ext_resource type="Texture2D" uid="uid://bbs37t67q3mtl" path="res://PNG/525349127_1922613688577784_48203208559044933_n.png" id="10_81276"]
 [ext_resource type="Texture2D" uid="uid://c3cgvvbaoj8gs" path="res://PNG/purple.png" id="10_yq8tf"]
-[ext_resource type="Texture2D" uid="uid://dkq58i0bs2m5m" path="res://PNG/healthbarUnder.png" id="11_5g16k"]
 [ext_resource type="Texture2D" uid="uid://tu0dvklfau48" path="res://PNG/blue.png" id="11_ym5sv"]
 [ext_resource type="Script" uid="uid://cf1i7g6bi0cye" path="res://scene/scripts/texture_progress_bar.gd" id="12_81276"]
-[ext_resource type="Texture2D" uid="uid://dcrsdp3bb72hl" path="res://PNG/healthbarProgress.png" id="12_ve786"]
+[ext_resource type="Texture2D" uid="uid://dhe24vba83p8f" path="res://PNG/523490492_614677227978227_8644623365916385976_n.png" id="13_0lu6w"]
+[ext_resource type="PackedScene" uid="uid://b0mibfvnvoiip" path="res://scene/angel_boss.tscn" id="17_i6gbm"]
+[ext_resource type="Texture2D" uid="uid://dvu3mpgccenvw" path="res://PNG/Map 3.png" id="17_ux4dc"]
 
 [node name="Game" type="Node2D"]
 script = ExtResource("1_p1ry8")
-enemy_scenes = Array[PackedScene]([ExtResource("1_80nbo"), ExtResource("4_xwcet")])
+enemy_scenes = Array[PackedScene]([ExtResource("1_80nbo"), ExtResource("4_xwcet"), ExtResource("4_ve786"), ExtResource("5_0lu6w")])
 pickups_scenes = Array[PackedScene]([ExtResource("4_ll5lq"), ExtResource("5_17rxn"), ExtResource("6_yq8tf")])
 
 [node name="player" parent="." groups=["Player"] instance=ExtResource("2_dbls1")]
-position = Vector2(221, 580)
+position = Vector2(577, 580)
 script = ExtResource("3_33cqm")
+
+[node name="Boss" parent="." instance=ExtResource("17_i6gbm")]
+position = Vector2(562, 125)
 
 [node name="EnemiesContainer" type="Node" parent="."]
 
@@ -43,24 +50,15 @@ autostart = true
 [node name="GameOverScreen" parent="UILayer" instance=ExtResource("9_17rxn")]
 visible = false
 
-[node name="TextureProgressBar" type="TextureProgressBar" parent="UILayer"]
-anchors_preset = 12
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 700.0
-offset_top = -48.0
-offset_right = -52.0
-offset_bottom = -28.0
-grow_horizontal = 2
-grow_vertical = 0
+[node name="TextureProgressBar2" type="TextureProgressBar" parent="UILayer"]
+offset_left = 959.0
+offset_top = 514.0
+offset_right = 999.0
+offset_bottom = 616.0
+fill_mode = 2
 nine_patch_stretch = true
-stretch_margin_left = 4
-stretch_margin_top = 4
-stretch_margin_right = 4
-stretch_margin_bottom = 4
-texture_under = ExtResource("11_5g16k")
-texture_progress = ExtResource("12_ve786")
+texture_under = ExtResource("10_81276")
+texture_progress = ExtResource("13_0lu6w")
 script = ExtResource("12_81276")
 
 [node name="ParallaxBackground" type="ParallaxBackground" parent="."]
@@ -70,7 +68,22 @@ motion_mirroring = Vector2(0, 960)
 
 [node name="Purple" type="Sprite2D" parent="ParallaxBackground/ParallaxLayerPurple"]
 texture_repeat = 2
+position = Vector2(290, 0)
+scale = Vector2(1, 1.301)
 texture = ExtResource("10_yq8tf")
+centered = false
+region_enabled = true
+region_rect = Rect2(2, 4, 600, 1000)
+region_filter_clip_enabled = true
+
+[node name="ParallaxLayerPurple2" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_mirroring = Vector2(0, 960)
+
+[node name="Purple" type="Sprite2D" parent="ParallaxBackground/ParallaxLayerPurple2"]
+texture_repeat = 2
+position = Vector2(290, 0)
+scale = Vector2(1, 1.301)
+texture = ExtResource("17_ux4dc")
 centered = false
 region_enabled = true
 region_rect = Rect2(2, 4, 600, 1000)
@@ -81,6 +94,8 @@ motion_mirroring = Vector2(0, 960)
 
 [node name="Blue" type="Sprite2D" parent="ParallaxBackground/ParallaxLayerBlue"]
 modulate = Color(1, 1, 1, 0)
+position = Vector2(290, -1)
+scale = Vector2(1.01667, 1.96)
 texture = ExtResource("11_ym5sv")
 centered = false
 region_enabled = true
