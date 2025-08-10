@@ -16,7 +16,9 @@ var player = null
 var enemy_spawn_counter := 0
 var next_wave_at := randi_range(10, 15) 
 var scroll_speed = 100
+var score: int = 0
 
+signal score_changed(new_score: int)
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	player = get_tree().get_first_node_in_group("Player")
@@ -36,6 +38,21 @@ func _process(delta: float):
 	if (bg.scroll_offset.y >= 960):
 		bg.scroll_offset.y = 0
 
+func _pick_enemy_scene() -> PackedScene:
+	var pool_size := 1
+	if score >= 65:
+		pool_size = 4
+	elif score >= 45:
+		pool_size = 3
+	elif score >= 20:
+		pool_size = 2
+	else:
+		pool_size = 1
+	# an toàn nếu mảng ngắn hơn kỳ vọng
+	pool_size = clamp(pool_size, 1, enemy_scenes.size())
+	var idx := randi_range(0, pool_size - 1)
+	return enemy_scenes[idx]
+	
 func _on_enemy_spaw_timer_timeout() -> void:
 	
 	enemy_spawn_counter += 1
@@ -48,44 +65,47 @@ func _on_enemy_spaw_timer_timeout() -> void:
 	var base_y = 30
 	var max_y = 100
 
-	# Chọn 1 loại enemy duy nhất cho cả wave
-	var selected_enemy_scene = enemy_scenes.pick_random()
+	var selected_enemy_scene = _pick_enemy_scene()
 
 	if spawn_wave:
-		enemy_spawn_counter = 0  # reset counter
-		next_wave_at = randi_range(10, 15)  # random cho lần sau
+		enemy_spawn_counter = 0
+		next_wave_at = randi_range(10, 15)
 
 		if is_w_pattern:
-			# W-pattern: zig-zag như chữ W
 			for i in range(creep_count):
 				var e = selected_enemy_scene.instantiate()
 				var x = base_x + i * 80
 				var y = base_y + ((-1) ** i) * 30
 				e.global_position = Vector2(clamp(x, base_x, max_x), clamp(y, base_y, max_y))
 				enemy_container.add_child(e)
-				if e is creep2 or e is creep4:
-					e.laser_shot.connect(_on_creep_laser_shot)
+				_wire_enemy(e)
 		else:
-			# Hàng ngang
 			var fixed_y = randf_range(base_y, base_y + 50)
 			for i in range(creep_count):
 				var e = selected_enemy_scene.instantiate()
 				var x = base_x + i * 100
 				e.global_position = Vector2(clamp(x, base_x, max_x), fixed_y)
 				enemy_container.add_child(e)
-				if e is creep2 or e is creep4:
-					e.laser_shot.connect(_on_creep_laser_shot)
+				_wire_enemy(e)
 	else:
 		var e = selected_enemy_scene.instantiate()
 		e.global_position = Vector2(randf_range(base_x, max_x), randf_range(base_y, base_y + 50))
 		enemy_container.add_child(e)
-		if e is creep2 or e is creep4:
-			e.laser_shot.connect(_on_creep_laser_shot)
+		_wire_enemy(e)
+
 			
 func _on_creep_laser_shot(location: Vector2) -> void:
 	var laser := enemy_laser_scene.instantiate()
 	laser.global_position = location
 	laser_container.add_child(laser)
+
+func _wire_enemy(e: Node) -> void:
+	# bắn
+	if e.has_signal("laser_shot"):
+		e.laser_shot.connect(_on_creep_laser_shot)
+	# điểm
+	if e.has_signal("died_with_score"):
+		e.died_with_score.connect(_on_enemy_died_with_score)
 
 var selected_pickup_scene : PackedScene
 func _on_pickups_spaw_timer_timeout() -> void:
@@ -111,3 +131,10 @@ func transition_to_boss_background():
 	var tween = create_tween()
 	tween.tween_property(blue_sprite, "modulate:a", 1.0, 2.0)  # Fade in blue
 	tween.tween_property(purple_sprite, "modulate:a", 0.0, 2.0)  # Fade out purple
+
+func _on_enemy_died_with_score(points: int) -> void:
+	add_score(points)
+	
+func add_score(points: int) -> void:
+	score += points
+	emit_signal("score_changed", score)

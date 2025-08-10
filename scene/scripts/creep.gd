@@ -5,6 +5,9 @@ class_name creep1 extends Area2D
 @onready var player = get_node("/root/Game/player") 
 var original_position = Vector2()
 
+signal died_with_score(points: int)
+
+
 func _ready():
 	original_position = global_position
 
@@ -19,7 +22,7 @@ func take_damage(amount = 1):
 		died()
 
 func died():
-	print("Creep died!")  # Debug print
+	emit_signal("died_with_score", score)
 	queue_free()
 
 func _on_visible_on_screen_enabler_2d_screen_exited() -> void:  # Fixed underscores

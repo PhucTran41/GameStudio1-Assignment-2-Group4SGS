@@ -6,6 +6,7 @@
 
 [node name="Creep 4" instance=ExtResource("1_lc7gs")]
 script = ExtResource("2_lc7gs")
+speed = 50
 hp = 1
 score = 1
 

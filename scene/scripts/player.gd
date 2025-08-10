@@ -12,7 +12,7 @@ var health: int = 10
 var max_health: int = 10
 var shield: int = 1
 var max_shield: int = 2
-var power_speed_multiplier: float = 1.0
+var power_speed_multiplier: float = 2
 var power_duration: float = 0.0
 var is_dashing: bool = false
 var dash_time_left: float = 0.0
@@ -72,7 +72,6 @@ func heal(amount: int) -> void:
 
 func add_shield(amount: int) -> void:
 	shield = min(shield + amount, max_shield)
-	print("shield:", shield)
 
 func boost_speed(multiplier: float, duration: float) -> void:
 	power_speed_multiplier = multiplier
@@ -114,4 +113,4 @@ func _physics_process(delta: float) -> void:
 			velocity = input_vector.normalized() * SPEED * power_speed_multiplier
 		else:
 			velocity = velocity.move_toward(Vector2.ZERO, SPEED)
-	move_and_slide()
+	move_and_slide()	
