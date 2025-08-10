@@ -51,10 +51,10 @@ autostart = true
 visible = false
 
 [node name="TextureProgressBar2" type="TextureProgressBar" parent="UILayer"]
-offset_left = 959.0
-offset_top = 514.0
-offset_right = 999.0
-offset_bottom = 616.0
+offset_left = 918.0
+offset_top = 105.0
+offset_right = 958.0
+offset_bottom = 207.0
 fill_mode = 2
 nine_patch_stretch = true
 texture_under = ExtResource("10_81276")
