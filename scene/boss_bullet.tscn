@@ -1,0 +1,20 @@
+[gd_scene load_steps=4 format=3 uid="uid://v3ippk3aegdq"]
+
+[ext_resource type="Script" uid="uid://calgrybsgn68a" path="res://scene/scripts/boss_bullet.gd" id="1_b1ymy"]
+[ext_resource type="Texture2D" uid="uid://5nch4p1q362f" path="res://PNG/Lasers/laserRed10.png" id="2_soxfd"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_5tkxl"]
+radius = 22.0227
+
+[node name="BossBullet" type="Area2D"]
+script = ExtResource("1_b1ymy")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_soxfd")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_5tkxl")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
+position = Vector2(0, 39)
+scale = Vector2(1.55, 1.45)
