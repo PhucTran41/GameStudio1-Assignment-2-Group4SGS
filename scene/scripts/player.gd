@@ -1,13 +1,15 @@
 class_name player extends CharacterBody2D
+
 const SPEED = 300.0
 const MOVE_VELOCITY = 300.0
 const DASH_SPEED = 600.0
 const DASH_DURATION = 0.2  
 const DASH_COOLDOWN = 1.0  
 @onready var muzzle = $Muzzle
+
 var laser_scene = preload("res://scene/player_laser.tscn")
-var health: int = 10000
-var max_health: int = 100005
+var health: int = 10
+var max_health: int = 10
 var shield: int = 1
 var max_shield: int = 2
 var power_speed_multiplier: float = 1.0
@@ -35,10 +37,8 @@ func _process(delta):
 	if Input.is_action_just_pressed("shoot"):
 		auto_shoot_enabled = !auto_shoot_enabled
 		if auto_shoot_enabled:
-			print("Auto-shoot started")
 			start_auto_shoot()
-		else:
-			print("Auto-shoot stopped")
+		
 
 func start_auto_shoot():
 	if auto_shoot_enabled and !shoot_cd:

@@ -14,7 +14,6 @@ func _physics_process(delta: float) -> void:  # Fixed underscores
 		global_position += direction * speed * delta
 
 func take_damage(amount = 1):
-	print("Creep taking damage!")  # Debug print
 	hp -= 1
 	if hp <= 0:
 		died()
@@ -27,12 +26,8 @@ func _on_visible_on_screen_enabler_2d_screen_exited() -> void:  # Fixed undersco
 	queue_free()
 
 func _on_area_entered(area: Area2D) -> void:
-	
 	if area.scene_file_path == "res://scene/player_laser.tscn":
-		print(">>> PLAYER LASER HIT! Taking damage <<<")
 		take_damage()
-	elif area.scene_file_path == "res://scene/creep_laser.tscn":
-		print(">>> Creep laser hit, ignoring <<<")
 
 func _on_body_entered(body: Node2D) -> void:  # Keep this for player collision
 	if body is player:

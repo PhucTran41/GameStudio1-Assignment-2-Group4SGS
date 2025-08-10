@@ -36,7 +36,6 @@ position = Vector2(562, 125)
 [node name="EnemiesContainer" type="Node" parent="."]
 
 [node name="EnemySpawTimer" type="Timer" parent="."]
-wait_time = 2.0
 autostart = true
 
 [node name="LaserContainer" type="Node" parent="."]
@@ -57,8 +56,7 @@ offset_left = 907.0
 offset_top = 384.0
 offset_right = 1002.0
 offset_bottom = 622.0
-max_value = 10.0
-fill_mode = 2
+fill_mode = 3
 nine_patch_stretch = true
 texture_under = ExtResource("13_ux4dc")
 texture_progress = ExtResource("14_ux4dc")
