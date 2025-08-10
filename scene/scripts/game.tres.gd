@@ -9,6 +9,7 @@ extends Node2D
 @onready var pickups_container = $PickupsContainer
 @onready var gos = $UILayer/GameOverScreen
 @onready var bg = $ParallaxBackground
+@onready var laser_container = $LaserContainer
 
 var player = null
 var enemy_spawn_counter := 0
@@ -21,6 +22,12 @@ func _ready() -> void:
 	player.killed.connect(_on_player_killed) 
 	await get_tree().create_timer(2.0).timeout
 	transition_to_boss_background()
+	player.laser_shot.connect(_on_player_laser_shot)
+	
+func _on_player_laser_shot(laser_scene, location):
+	var laser = laser_scene.instantiate()
+	laser.global_position = location
+	laser_container.add_child(laser)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float):
