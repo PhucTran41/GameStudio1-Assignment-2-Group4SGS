@@ -4,14 +4,15 @@
 [ext_resource type="Texture2D" uid="uid://uvpje0jrkae5" path="res://PNG/Enemies/enemyRed2.png" id="2_aojw0"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_wmkwl"]
-radius = 22.0227
+radius = 35.0143
 
 [node name="Creep3" type="Area2D"]
 script = ExtResource("1_aojw0")
 speed = 100
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
-scale = Vector2(0.65, 0.65)
+position = Vector2(0, 2.35)
+scale = Vector2(0.65, 0.705952)
 texture = ExtResource("2_aojw0")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
@@ -21,5 +22,6 @@ shape = SubResource("CircleShape2D_wmkwl")
 [node name="VisibleOnScreenEnabler2D" type="VisibleOnScreenEnabler2D" parent="."]
 position = Vector2(0, -37)
 
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="screen_exited" from="VisibleOnScreenEnabler2D" to="." method="_on_visible_on_screen_enabler_2d_screen_exited"]

@@ -1,0 +1,104 @@
+[gd_scene load_steps=18 format=3 uid="uid://ckfxl48qvgsnw"]
+
+[ext_resource type="Script" uid="uid://cyk4ij8xb2o5s" path="res://scene/scripts/game.tres.gd" id="1_p1ry8"]
+[ext_resource type="PackedScene" uid="uid://c5n5ckuv06csu" path="res://scene/player.tscn" id="2_dbls1"]
+[ext_resource type="Script" uid="uid://bqe1eh11n4b21" path="res://scene/scripts/player.gd" id="3_33cqm"]
+[ext_resource type="PackedScene" uid="uid://c3bv2juy3lojg" path="res://scene/pickups/shield__pickups.tscn" id="4_ll5lq"]
+[ext_resource type="PackedScene" uid="uid://k3vopqgvbi0t" path="res://scene/creep/creep_3.tscn" id="4_ve786"]
+[ext_resource type="PackedScene" uid="uid://c7vyqwcs86pm5" path="res://scene/creep/creep_2.tscn" id="4_xwcet"]
+[ext_resource type="PackedScene" uid="uid://w2hfqd1e6cu1" path="res://scene/creep/creep_4.tscn" id="5_0lu6w"]
+[ext_resource type="PackedScene" uid="uid://b44w02xplser4" path="res://scene/pickups/speed__pickups.tscn" id="5_17rxn"]
+[ext_resource type="PackedScene" uid="uid://b44ne5copaxg4" path="res://scene/pickups/health__pickups.tscn" id="6_yq8tf"]
+[ext_resource type="PackedScene" uid="uid://cpfampxatgvp5" path="res://scene/game_over_screen.tscn" id="9_17rxn"]
+[ext_resource type="Texture2D" uid="uid://c3cgvvbaoj8gs" path="res://PNG/purple.png" id="10_yq8tf"]
+[ext_resource type="Texture2D" uid="uid://tu0dvklfau48" path="res://PNG/blue.png" id="11_ym5sv"]
+[ext_resource type="Script" uid="uid://cf1i7g6bi0cye" path="res://scene/scripts/texture_progress_bar.gd" id="12_81276"]
+[ext_resource type="Texture2D" uid="uid://qqh6ypw0cc8j" path="res://PNG/healtlhbar_under.png" id="13_ux4dc"]
+[ext_resource type="Texture2D" uid="uid://o5r1vejj2t6m" path="res://PNG/525349127_1922613688577784_48203208559044933_n (1).png" id="14_ux4dc"]
+[ext_resource type="PackedScene" uid="uid://b0mibfvnvoiip" path="res://scene/angel_boss.tscn" id="17_i6gbm"]
+[ext_resource type="Texture2D" uid="uid://dvu3mpgccenvw" path="res://PNG/Map 3.png" id="17_ux4dc"]
+
+[node name="Game" type="Node2D"]
+script = ExtResource("1_p1ry8")
+enemy_scenes = Array[PackedScene]([ExtResource("4_ve786"), ExtResource("4_xwcet"), ExtResource("4_ve786"), ExtResource("5_0lu6w")])
+pickups_scenes = Array[PackedScene]([ExtResource("4_ll5lq"), ExtResource("5_17rxn"), ExtResource("6_yq8tf")])
+
+[node name="player" parent="." groups=["Player"] instance=ExtResource("2_dbls1")]
+position = Vector2(577, 580)
+script = ExtResource("3_33cqm")
+
+[node name="Boss" parent="." instance=ExtResource("17_i6gbm")]
+position = Vector2(562, 125)
+
+[node name="EnemiesContainer" type="Node" parent="."]
+
+[node name="EnemySpawTimer" type="Timer" parent="."]
+wait_time = 2.0
+autostart = true
+
+[node name="LaserContainer" type="Node" parent="."]
+
+[node name="PickupsContainer" type="Node" parent="."]
+
+[node name="PickupsSpawTimer" type="Timer" parent="."]
+wait_time = 5.0
+autostart = true
+
+[node name="UILayer" type="CanvasLayer" parent="."]
+
+[node name="GameOverScreen" parent="UILayer" instance=ExtResource("9_17rxn")]
+visible = false
+
+[node name="TextureProgressBar2" type="TextureProgressBar" parent="UILayer"]
+offset_left = 918.0
+offset_top = 105.0
+offset_right = 958.0
+offset_bottom = 207.0
+fill_mode = 2
+nine_patch_stretch = true
+texture_under = ExtResource("13_ux4dc")
+texture_progress = ExtResource("14_ux4dc")
+script = ExtResource("12_81276")
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="."]
+
+[node name="ParallaxLayerPurple" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_mirroring = Vector2(0, 960)
+
+[node name="Purple" type="Sprite2D" parent="ParallaxBackground/ParallaxLayerPurple"]
+texture_repeat = 2
+position = Vector2(290, 0)
+scale = Vector2(1, 1.301)
+texture = ExtResource("10_yq8tf")
+centered = false
+region_enabled = true
+region_rect = Rect2(2, 4, 600, 1000)
+region_filter_clip_enabled = true
+
+[node name="ParallaxLayerPurple2" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_mirroring = Vector2(0, 960)
+
+[node name="Purple" type="Sprite2D" parent="ParallaxBackground/ParallaxLayerPurple2"]
+texture_repeat = 2
+position = Vector2(290, 0)
+scale = Vector2(1, 1.301)
+texture = ExtResource("17_ux4dc")
+centered = false
+region_enabled = true
+region_rect = Rect2(2, 4, 600, 1000)
+region_filter_clip_enabled = true
+
+[node name="ParallaxLayerBlue" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_mirroring = Vector2(0, 960)
+
+[node name="Blue" type="Sprite2D" parent="ParallaxBackground/ParallaxLayerBlue"]
+modulate = Color(1, 1, 1, 0)
+position = Vector2(290, -1)
+scale = Vector2(1.01667, 1.96)
+texture = ExtResource("11_ym5sv")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 600, 1000)
+
+[connection signal="timeout" from="EnemySpawTimer" to="." method="_on_enemy_spaw_timer_timeout"]
+[connection signal="timeout" from="PickupsSpawTimer" to="." method="_on_pickups_spaw_timer_timeout"]

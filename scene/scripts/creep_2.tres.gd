@@ -1,9 +1,9 @@
 class_name creep2 extends "res://scene/scripts/creep.gd"
 
 @onready var muzzle = $Muzzle
-signal laser_shot(laser_scene, location)
+signal laser_shot(location: Vector2)
 
-var laser_scene = preload("res://scene/creep_laser.tscn")
+var laser_scene: PackedScene = preload("res://scene/creep_laser.tscn")
 var shoot_interval = 1
 var time_since_last_shot = 0.0  # Time elapsed since the last shot
 var direction := 1  # 1 là sang phải, -1 là sang trái
@@ -32,4 +32,4 @@ func _process(delta: float) -> void:
 		time_since_last_shot = 0.0  # Reset the shot timer
 
 func shoot():
-	laser_shot.emit(laser_scene, muzzle.global_position)  # Emit the laser shot signal
+	laser_shot.emit(muzzle.global_position)  # Emit the laser shot signal

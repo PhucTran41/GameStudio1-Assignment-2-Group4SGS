@@ -2,6 +2,7 @@ extends Node2D
 
 @export var enemy_scenes: Array[PackedScene] = []
 @export var pickups_scenes: Array[PackedScene] = []
+@export var enemy_laser_scene: PackedScene
 
 @onready var enemyTimer = $EnemySpawnTimer
 @onready var pickupsTimer = $PickupsSpawTimer
@@ -81,10 +82,10 @@ func _on_enemy_spaw_timer_timeout() -> void:
 		if e is creep2 or e is creep4:
 			e.laser_shot.connect(_on_creep_laser_shot)
 			
-func _on_creep_laser_shot(laser_scene, location):
-	var laser = laser_scene.instantiate() 
-	laser.global_position = location  
-	enemy_container.add_child(laser) 
+func _on_creep_laser_shot(location: Vector2) -> void:
+	var laser := enemy_laser_scene.instantiate()
+	laser.global_position = location
+	laser_container.add_child(laser)
 
 var selected_pickup_scene : PackedScene
 func _on_pickups_spaw_timer_timeout() -> void:
