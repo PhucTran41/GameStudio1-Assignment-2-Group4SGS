@@ -1,0 +1,27 @@
+[gd_scene load_steps=4 format=3 uid="uid://dnvawpuc38exk"]
+
+[ext_resource type="Script" uid="uid://dvm365ph8jm3v" path="res://scene/scripts/dragon.gd" id="1_ixt7j"]
+[ext_resource type="Texture2D" uid="uid://c3q3yj5ietsk5" path="res://PNG/Pets_Dragon.png" id="2_ixt7j"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_lcakt"]
+radius = 221.775
+
+[node name="dragon" type="Area2D"]
+script = ExtResource("1_ixt7j")
+
+[node name="VisibleOnScreenEnabler2D" type="VisibleOnScreenEnabler2D" parent="."]
+position = Vector2(-2.38419e-07, 0.375001)
+scale = Vector2(0.65, 1)
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+y_sort_enabled = true
+position = Vector2(1.19209e-07, 0)
+scale = Vector2(0.6, 0.816)
+texture = ExtResource("2_ixt7j")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-1, -1)
+shape = SubResource("CircleShape2D_lcakt")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="screen_exited" from="VisibleOnScreenEnabler2D" to="." method="_on_visible_on_screen_enabler_2d_screen_exited"]

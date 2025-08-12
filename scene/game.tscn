@@ -1,46 +1,60 @@
-[gd_scene load_steps=22 format=3 uid="uid://ckfxl48qvgsnw"]
+[gd_scene load_steps=32 format=3 uid="uid://ckfxl48qvgsnw"]
 
 [ext_resource type="PackedScene" uid="uid://cn23rk5law4nm" path="res://scene/creep/creep.tscn" id="1_80nbo"]
 [ext_resource type="Script" uid="uid://cyk4ij8xb2o5s" path="res://scene/scripts/game.tres.gd" id="1_p1ry8"]
 [ext_resource type="PackedScene" uid="uid://c5n5ckuv06csu" path="res://scene/player.tscn" id="2_dbls1"]
 [ext_resource type="Script" uid="uid://bqe1eh11n4b21" path="res://scene/scripts/player.gd" id="3_33cqm"]
-[ext_resource type="PackedScene" uid="uid://c3bv2juy3lojg" path="res://scene/pickups/shield__pickups.tscn" id="4_ll5lq"]
+[ext_resource type="PackedScene" uid="uid://c3bv2juy3lojg" path="res://scene/stats_pickups/shield__pickups.tscn" id="4_ll5lq"]
 [ext_resource type="PackedScene" uid="uid://k3vopqgvbi0t" path="res://scene/creep/creep_3.tscn" id="4_ve786"]
 [ext_resource type="PackedScene" uid="uid://c7vyqwcs86pm5" path="res://scene/creep/creep_2.tscn" id="4_xwcet"]
 [ext_resource type="PackedScene" uid="uid://w2hfqd1e6cu1" path="res://scene/creep/creep_4.tscn" id="5_0lu6w"]
-[ext_resource type="PackedScene" uid="uid://b44w02xplser4" path="res://scene/pickups/speed__pickups.tscn" id="5_17rxn"]
+[ext_resource type="PackedScene" uid="uid://b44w02xplser4" path="res://scene/stats_pickups/speed__pickups.tscn" id="5_17rxn"]
 [ext_resource type="PackedScene" uid="uid://cc0dd7b2xga4n" path="res://scene/creep_laser.tscn" id="6_0lu6w"]
-[ext_resource type="PackedScene" uid="uid://b44ne5copaxg4" path="res://scene/pickups/health__pickups.tscn" id="6_yq8tf"]
+[ext_resource type="PackedScene" uid="uid://b44ne5copaxg4" path="res://scene/stats_pickups/health__pickups.tscn" id="6_yq8tf"]
 [ext_resource type="PackedScene" uid="uid://cpfampxatgvp5" path="res://scene/game_over_screen.tscn" id="9_17rxn"]
-[ext_resource type="Texture2D" uid="uid://c3cgvvbaoj8gs" path="res://PNG/purple.png" id="10_yq8tf"]
-[ext_resource type="Texture2D" uid="uid://tu0dvklfau48" path="res://PNG/blue.png" id="11_ym5sv"]
+[ext_resource type="PackedScene" uid="uid://dnvawpuc38exk" path="res://scene/pets_piickups/dragon.tscn" id="9_he4o3"]
+[ext_resource type="PackedScene" uid="uid://rvfi5hwcimh8" path="res://scene/pets_piickups/horse.tscn" id="10_yk3to"]
+[ext_resource type="PackedScene" uid="uid://bib6ubcianuh7" path="res://scene/pets_piickups/pheonix.tscn" id="11_0halo"]
 [ext_resource type="Script" uid="uid://cf1i7g6bi0cye" path="res://scene/scripts/texture_progress_bar.gd" id="12_81276"]
 [ext_resource type="Texture2D" uid="uid://qqh6ypw0cc8j" path="res://PNG/healtlhbar_under.png" id="13_ux4dc"]
 [ext_resource type="Texture2D" uid="uid://o5r1vejj2t6m" path="res://PNG/525349127_1922613688577784_48203208559044933_n (1).png" id="14_ux4dc"]
+[ext_resource type="Script" uid="uid://cil4k4xoi7jek" path="res://scene/scripts/enemy_spaw_timer.gd" id="16_yk3to"]
 [ext_resource type="PackedScene" uid="uid://b0mibfvnvoiip" path="res://scene/angel_boss.tscn" id="17_i6gbm"]
 [ext_resource type="Script" uid="uid://ueu7l3s8coq4" path="res://scene/scripts/score_label.gd" id="17_jhlss"]
-[ext_resource type="Texture2D" uid="uid://dvu3mpgccenvw" path="res://PNG/Map 3.png" id="17_ux4dc"]
+[ext_resource type="Texture2D" uid="uid://dqig4158cca7s" path="res://PNG/Asset/Map_3_Background.png" id="18_ux4dc"]
+[ext_resource type="Texture2D" uid="uid://ctv1c2ff5vycp" path="res://PNG/DragonButton.png" id="18_ww6yf"]
+[ext_resource type="Texture2D" uid="uid://kstxgtuw2lux" path="res://PNG/White.png" id="19_1it6f"]
+[ext_resource type="Texture2D" uid="uid://c2to774bvckfb" path="res://PNG/Asset/Map 3 (1)-Photoroom.png" id="19_jrd6n"]
+[ext_resource type="Script" uid="uid://bq0l2g5yu2daq" path="res://scene/scripts/dragon_skill.gd" id="19_pp3pk"]
+[ext_resource type="Texture2D" uid="uid://cw8ij6nfsvlib" path="res://PNG/PhoenixButton.png" id="21_b8t8i"]
+[ext_resource type="Script" uid="uid://bbex4h8ek30il" path="res://scene/scripts/pheonix_skill.gd" id="22_355h4"]
+[ext_resource type="Texture2D" uid="uid://bgelt8pgbkxe2" path="res://PNG/Unicorn.png" id="23_ca6q5"]
+[ext_resource type="Script" uid="uid://b4y6jqk8huqyw" path="res://scene/scripts/horse_skill.gd" id="24_yerfe"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_jhlss"]
 font_size = 39
 
 [node name="Game" type="Node2D" groups=["game"]]
+position = Vector2(438, -5.36002)
 script = ExtResource("1_p1ry8")
 enemy_scenes = Array[PackedScene]([ExtResource("4_ve786"), ExtResource("5_0lu6w"), ExtResource("4_xwcet"), ExtResource("1_80nbo")])
 pickups_scenes = Array[PackedScene]([ExtResource("4_ll5lq"), ExtResource("5_17rxn"), ExtResource("6_yq8tf")])
+pets_scenes = Array[PackedScene]([ExtResource("11_0halo"), ExtResource("9_he4o3"), ExtResource("10_yk3to")])
 enemy_laser_scene = ExtResource("6_0lu6w")
 
 [node name="player" parent="." groups=["Player"] instance=ExtResource("2_dbls1")]
-position = Vector2(577, 580)
+position = Vector2(449, 902.36)
 script = ExtResource("3_33cqm")
 
 [node name="Boss" parent="." instance=ExtResource("17_i6gbm")]
-position = Vector2(562, 125)
+visible = false
+position = Vector2(440, 174.36)
 
 [node name="EnemiesContainer" type="Node" parent="."]
 
 [node name="EnemySpawTimer" type="Timer" parent="."]
 autostart = true
+script = ExtResource("16_yk3to")
 
 [node name="LaserContainer" type="Node" parent="."]
 
@@ -56,68 +70,235 @@ autostart = true
 visible = false
 
 [node name="TextureProgressBar2" type="TextureProgressBar" parent="UILayer"]
-offset_left = 903.0
-offset_top = 379.0
-offset_right = 998.0
-offset_bottom = 617.0
+anchors_preset = -1
+anchor_top = -0.0787037
+anchor_right = 0.0177083
+offset_left = 1397.0
+offset_top = 787.0
+offset_right = 1492.0
+offset_bottom = 1025.0
 fill_mode = 3
 nine_patch_stretch = true
 texture_under = ExtResource("13_ux4dc")
 texture_progress = ExtResource("14_ux4dc")
 script = ExtResource("12_81276")
+metadata/_edit_use_anchors_ = true
 
 [node name="ScoreLabel" type="Label" parent="UILayer" groups=["Player"]]
 texture_filter = 3
-offset_left = 915.0
-offset_top = 34.0
-offset_right = 1104.0
-offset_bottom = 91.0
+offset_left = 1353.0
+offset_top = 28.64
+offset_right = 1542.0
+offset_bottom = 85.64
 text = "Score: 0"
 label_settings = SubResource("LabelSettings_jhlss")
 justification_flags = 235
 text_overrun_behavior = 1
 structured_text_bidi_override = 4
 script = ExtResource("17_jhlss")
+metadata/_edit_use_anchors_ = true
+
+[node name="DragonSkill" type="TextureButton" parent="UILayer"]
+anchors_preset = -1
+anchor_right = 0.069
+anchor_bottom = 0.07
+offset_left = 38.0
+offset_top = 900.0
+offset_right = 4.51999
+offset_bottom = 926.4
+texture_normal = ExtResource("18_ww6yf")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("19_pp3pk")
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="UILayer/DragonSkill"]
+layout_mode = 0
+offset_right = 98.0
+offset_bottom = 103.0
+value = 50.0
+texture_progress = ExtResource("19_1it6f")
+tint_progress = Color(0, 0, 0, 0.647)
+
+[node name="Timer" type="Timer" parent="UILayer/DragonSkill"]
+wait_time = 20.0
+
+[node name="AccitveProccess" type="TextureProgressBar" parent="UILayer/DragonSkill"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.121
+anchor_top = 0.04
+anchor_right = 0.79
+anchor_bottom = 0.94
+offset_left = -11.1
+offset_right = 12.0
+grow_horizontal = 2
+grow_vertical = 2
+fill_mode = 3
+texture_progress = ExtResource("19_1it6f")
+tint_progress = Color(0.65, 0.65, 0.65, 0.304)
+
+[node name="PheonixSkill" type="TextureButton" parent="UILayer"]
+anchors_preset = -1
+anchor_right = 0.069
+anchor_bottom = 0.07
+offset_left = 179.0
+offset_top = 902.0
+offset_right = 146.52
+offset_bottom = 926.4
+texture_normal = ExtResource("21_b8t8i")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("22_355h4")
+
+[node name="CoolDownProccess" type="TextureProgressBar" parent="UILayer/PheonixSkill"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.01
+anchor_right = 0.99
+anchor_bottom = 1.0
+offset_left = 1.0
+offset_top = 2.0
+offset_right = -8.00001
+offset_bottom = -3.0
+grow_horizontal = 2
+grow_vertical = 2
+step = 0.05
+value = 50.0
+fill_mode = 5
+texture_progress = ExtResource("19_1it6f")
+tint_progress = Color(0, 0, 0, 0.701)
+
+[node name="AccitveProccess" type="TextureProgressBar" parent="UILayer/PheonixSkill"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.121
+anchor_top = 0.04
+anchor_right = 0.79
+anchor_bottom = 0.94
+offset_left = -11.1
+offset_right = 12.0
+grow_horizontal = 2
+grow_vertical = 2
+fill_mode = 3
+texture_progress = ExtResource("19_1it6f")
+tint_progress = Color(0.65, 0.65, 0.65, 0.304)
+
+[node name="Timer" type="Timer" parent="UILayer/PheonixSkill"]
+wait_time = 15.0
+
+[node name="HorseSkill" type="TextureButton" parent="UILayer"]
+anchors_preset = -1
+anchor_right = 0.069
+anchor_bottom = 0.07
+offset_left = 319.0
+offset_top = 902.0
+offset_right = 285.52
+offset_bottom = 928.4
+texture_normal = ExtResource("23_ca6q5")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("24_yerfe")
+
+[node name="Timer" type="Timer" parent="UILayer/HorseSkill"]
+wait_time = 15.0
+
+[node name="AccitveProccess" type="TextureProgressBar" parent="UILayer/HorseSkill"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.121
+anchor_top = 0.04
+anchor_right = 0.79
+anchor_bottom = 0.94
+offset_left = -11.1
+offset_right = 12.0
+grow_horizontal = 2
+grow_vertical = 2
+fill_mode = 3
+texture_progress = ExtResource("19_1it6f")
+tint_progress = Color(0.65, 0.65, 0.65, 0.304)
+
+[node name="CoolDownProccess" type="TextureProgressBar" parent="UILayer/HorseSkill"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.01
+anchor_right = 0.99
+anchor_bottom = 1.0
+offset_left = 1.0
+offset_top = 2.0
+offset_right = -8.00001
+offset_bottom = -3.0
+grow_horizontal = 2
+grow_vertical = 2
+step = 0.05
+value = 50.0
+fill_mode = 5
+texture_progress = ExtResource("19_1it6f")
+tint_progress = Color(0, 0, 0, 0.701)
+
+[node name="PickupAnnouncement" type="Label" parent="UILayer"]
+visible = false
+anchors_preset = -1
+anchor_right = 0.125
+offset_left = 677.0
+offset_top = 313.0
+offset_right = 853.0
+offset_bottom = 552.0
+text = "Annouce
+"
+
+[node name="PetPickupDialog" type="ConfirmationDialog" parent="UILayer"]
+initial_position = 1
+ok_button_text = "Activate"
+cancel_button_text = "Skip"
+
+[node name="PauseOverlay" type="ColorRect" parent="UILayer"]
+visible = false
+offset_left = 443.0
+offset_top = -20.0
+offset_right = 1340.0
+offset_bottom = 1290.0
+color = Color(1, 1, 1, 0.409)
+
+[node name="Label" type="Label" parent="UILayer/PauseOverlay"]
+layout_mode = 0
+offset_left = 34.0
+offset_top = 345.0
+offset_right = 886.0
+offset_bottom = 526.0
+theme_override_font_sizes/font_size = 50
+text = "PAUSED"
+horizontal_alignment = 1
+vertical_alignment = 1
+visible_characters_behavior = 1
 
 [node name="ParallaxBackground" type="ParallaxBackground" parent="."]
 
-[node name="ParallaxLayerPurple" type="ParallaxLayer" parent="ParallaxBackground"]
-motion_mirroring = Vector2(0, 960)
-
-[node name="Purple" type="Sprite2D" parent="ParallaxBackground/ParallaxLayerPurple"]
-texture_repeat = 2
-position = Vector2(290, 0)
-scale = Vector2(1, 1.301)
-texture = ExtResource("10_yq8tf")
-centered = false
-region_enabled = true
-region_rect = Rect2(2, 4, 600, 1000)
-region_filter_clip_enabled = true
-
 [node name="ParallaxLayerPurple2" type="ParallaxLayer" parent="ParallaxBackground"]
+position = Vector2(438, -5.36002)
 motion_mirroring = Vector2(0, 960)
 
-[node name="Purple" type="Sprite2D" parent="ParallaxBackground/ParallaxLayerPurple2"]
+[node name="Map3" type="Sprite2D" parent="ParallaxBackground/ParallaxLayerPurple2"]
 texture_repeat = 2
-position = Vector2(290, 0)
-scale = Vector2(1, 1.301)
-texture = ExtResource("17_ux4dc")
+position = Vector2(28, -34.64)
+scale = Vector2(2.425, 9.75599)
+texture = ExtResource("18_ux4dc")
 centered = false
-region_enabled = true
-region_rect = Rect2(2, 4, 600, 1000)
+region_rect = Rect2(2, 4, 365.901, 483.161)
 region_filter_clip_enabled = true
 
-[node name="ParallaxLayerBlue" type="ParallaxLayer" parent="ParallaxBackground"]
-motion_mirroring = Vector2(0, 960)
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground"]
+position = Vector2(902, 505.67)
+scale = Vector2(2.42217, 2.42638)
+texture = ExtResource("19_jrd6n")
 
-[node name="Blue" type="Sprite2D" parent="ParallaxBackground/ParallaxLayerBlue"]
-modulate = Color(1, 1, 1, 0)
-position = Vector2(290, -1)
-scale = Vector2(1.01667, 1.96)
-texture = ExtResource("11_ym5sv")
-centered = false
-region_enabled = true
-region_rect = Rect2(0, 0, 600, 1000)
+[node name="SpawnBegin" type="Marker2D" parent="." groups=["SpawnBegin"]]
+position = Vector2(54, 43.36)
+
+[node name="SpawnEnd" type="Marker2D" parent="." groups=["SpawnEnd"]]
+position = Vector2(869, 63.36)
 
 [connection signal="timeout" from="EnemySpawTimer" to="." method="_on_enemy_spaw_timer_timeout"]
 [connection signal="timeout" from="PickupsSpawTimer" to="." method="_on_pickups_spaw_timer_timeout"]
+[connection signal="canceled" from="UILayer/PetPickupDialog" to="." method="_on_pet_pickup_dialog_canceled"]
+[connection signal="confirmed" from="UILayer/PetPickupDialog" to="." method="_on_pet_pickup_dialog_confirmed"]
+[connection signal="custom_action" from="UILayer/PetPickupDialog" to="." method="_on_pet_pickup_dialog_custom_action"]

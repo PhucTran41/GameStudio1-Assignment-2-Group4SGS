@@ -4,8 +4,8 @@
 [ext_resource type="Script" uid="uid://dmafuhfnby8te" path="res://scene/angel_boss.gd" id="1_btdjk"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_8ymet"]
-radius = 43.0
-height = 124.0
+radius = 86.0
+height = 230.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_btdjk"]
 atlas = ExtResource("1_8ymet")
@@ -132,6 +132,21 @@ animations = [{
 "speed": 12.0
 }]
 
+[sub_resource type="Animation" id="Animation_btdjk"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1]
+}
+
 [sub_resource type="Animation" id="Animation_8ymet"]
 resource_name = "angel_phase"
 loop_mode = 1
@@ -160,21 +175,6 @@ tracks/1/keys = {
 "values": [0, 1, 2, 3, 4, 5, 6, 7]
 }
 
-[sub_resource type="Animation" id="Animation_btdjk"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("AnimatedSprite2D:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [1]
-}
-
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_btdjk"]
 _data = {
 &"RESET": SubResource("Animation_btdjk"),
@@ -191,9 +191,10 @@ shape = SubResource("CapsuleShape2D_8ymet")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 position = Vector2(1, 2)
-scale = Vector2(0.25, 0.25)
+scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_xcull")
 animation = &"new_animation"
+frame = 1
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {

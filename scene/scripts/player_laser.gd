@@ -14,3 +14,8 @@ func _on_area_entered(area):
 	if area is creep1 or area is creep2 or area is creep3 or area is creep4:
 		area.take_damage(damage)
 		queue_free()
+
+
+func _on_visible_on_screen_enabler_2d_2_screen_exited() -> void:
+	queue_free()
+ # Replace with function body.

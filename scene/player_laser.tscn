@@ -1,13 +1,13 @@
 [gd_scene load_steps=4 format=3 uid="uid://bmy5liqr422c"]
 
-[ext_resource type="Script" uid="uid://bwsq4yi62wpec" path="res://scene/player_laser.gd" id="1_7ut5s"]
+[ext_resource type="Script" uid="uid://bwsq4yi62wpec" path="res://scene/scripts/player_laser.gd" id="1_7ut5s"]
 [ext_resource type="Texture2D" uid="uid://c6b80si61dm3x" path="res://PNG/Lasers/laserBlue01.png" id="2_7ut5s"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_8sewo"]
 radius = 5.0
 height = 44.0
 
-[node name="Laser" type="Area2D"]
+[node name="Player_Laser" type="Area2D"]
 script = ExtResource("1_7ut5s")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
@@ -22,3 +22,9 @@ shape = SubResource("CapsuleShape2D_8sewo")
 [node name="VisibleOnScreenEnabler2D" type="VisibleOnScreenEnabler2D" parent="."]
 position = Vector2(0, 25)
 scale = Vector2(0.375, 0.325)
+
+[node name="VisibleOnScreenEnabler2D2" type="VisibleOnScreenEnabler2D" parent="."]
+position = Vector2(0, -30)
+scale = Vector2(0.375, 0.325)
+
+[connection signal="screen_exited" from="VisibleOnScreenEnabler2D2" to="." method="_on_visible_on_screen_enabler_2d_2_screen_exited"]

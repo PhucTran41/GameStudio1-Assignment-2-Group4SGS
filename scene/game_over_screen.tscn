@@ -1,7 +1,7 @@
 [gd_scene load_steps=3 format=3 uid="uid://cpfampxatgvp5"]
 
 [ext_resource type="Script" uid="uid://cogrvdtvlewbc" path="res://scene/scripts/game_over_screen.gd" id="1_qhku3"]
-[ext_resource type="Texture2D" uid="uid://6ggyx502kbnc" path="res://PNG/images.png" id="2_3ugjq"]
+[ext_resource type="Texture2D" uid="uid://6ggyx502kbnc" path="res://PNG/white.png" id="2_3ugjq"]
 
 [node name="GameOverScreen" type="Control"]
 layout_mode = 3
