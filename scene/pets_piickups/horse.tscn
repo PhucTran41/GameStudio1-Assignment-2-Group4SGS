@@ -1,11 +1,11 @@
 [gd_scene load_steps=4 format=3 uid="uid://rvfi5hwcimh8"]
 
 [ext_resource type="Script" uid="uid://yudhjhoqk7jn" path="res://scene/scripts/horse.gd" id="1_tjl56"]
-[ext_resource type="Texture2D" uid="uid://kjpxwip5flxg" path="res://PNG/Pets_Horse.png" id="2_tjl56"]
+[ext_resource type="Texture2D" uid="uid://bx314k7vgur5" path="res://PNG/Pets/Uni_Egg.png" id="2_tjl56"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_tjl56"]
-radius = 31.0
-height = 254.0
+radius = 22.0
+height = 76.0
 
 [node name="horse" type="Area2D"]
 script = ExtResource("1_tjl56")
@@ -17,11 +17,11 @@ scale = Vector2(0.65, 1)
 [node name="Sprite2D" type="Sprite2D" parent="."]
 y_sort_enabled = true
 position = Vector2(1.19209e-07, 0)
-scale = Vector2(0.5, 0.68)
+scale = Vector2(0.17, 0.231)
 texture = ExtResource("2_tjl56")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(0, -21)
+position = Vector2(0, 1)
 shape = SubResource("CapsuleShape2D_tjl56")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

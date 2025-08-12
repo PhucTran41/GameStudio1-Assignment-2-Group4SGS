@@ -22,50 +22,69 @@ extends Node2D
 @onready var pet_dialog: ConfirmationDialog = $UILayer/PetPickupDialog
 @onready var pause_overlay: ColorRect = $UILayer/PauseOverlay
 
-var player = null
+var player: Node = null
 var enemy_spawn_counter := 0
-var next_wave_at := randi_range(10, 15) 
-var scroll_speed = 100
+var next_wave_at := randi_range(10, 15)
+var scroll_speed := 100
 var score: int = 0
 var boss_phase_started := false
 
 var _pet_decided := false
 var _pet_ok := false
 
+# FIX: trạng thái game over + giữ tween
+var _is_game_over := false
+var _bg_tween: Tween = null
+
 signal score_changed(new_score: int)
 
 func _ready() -> void:
+	# FIX: lấy player an toàn + reconnect nếu cần sau khi respawn
 	player = get_tree().get_first_node_in_group("Player")
-	player.killed.connect(_on_player_killed) 
-	await get_tree().create_timer(2.0).timeout
-	transition_to_boss_background()
-	player.laser_shot.connect(_on_player_laser_shot)
-	
+	if player:
+		if not player.killed.is_connected(_on_player_killed):
+			player.killed.connect(_on_player_killed)
+		if not player.laser_shot.is_connected(_on_player_laser_shot):
+			player.laser_shot.connect(_on_player_laser_shot)
+	else:
+		push_warning("Game: Player not found at _ready().")
+
+	# KHÔNG gọi transition ngay khi start (tạo race khi chết sớm)
+	# await get_tree().create_timer(2.0).timeout
+	# transition_to_boss_background()
+
 	var m = _spawn_minmax()
 	boss.visible = false
-	boss.hold_position()
+	if boss.has_method("hold_position"):
+		boss.hold_position()
 	boss.global_position = Vector2((m.minx + m.maxx) * 0.5, m.miny - 200.0)
 
-	pet_dialog.confirmed.connect(_on_pet_pickup_dialog_confirmed)
-	pet_dialog.canceled.connect(_on_pet_pickup_dialog_canceled)
-	pet_dialog.close_requested.connect(_on_pet_pickup_dialog_canceled)
-	pet_dialog.visibility_changed.connect(func ():
-		if not pet_dialog.visible and not _pet_decided:
-			_pet_ok = false
-			_pet_decided = true )
-	
-func _on_player_laser_shot(laser_scene, location):
-	var laser = laser_scene.instantiate()
-	laser.global_position = location
-	laser_container.add_child(laser)
+	# FIX: kết nối signal hộp thoại chỉ 1 lần
+	if not pet_dialog.confirmed.is_connected(_on_pet_pickup_dialog_confirmed):
+		pet_dialog.confirmed.connect(_on_pet_pickup_dialog_confirmed)
+	if not pet_dialog.canceled.is_connected(_on_pet_pickup_dialog_canceled):
+		pet_dialog.canceled.connect(_on_pet_pickup_dialog_canceled)
+	if not pet_dialog.close_requested.is_connected(_on_pet_pickup_dialog_canceled):
+		pet_dialog.close_requested.connect(_on_pet_pickup_dialog_canceled)
 
-func _process(delta: float):
+	if not pet_dialog.visibility_changed.is_connected(_on_pet_dialog_visibility_changed):
+		pet_dialog.visibility_changed.connect(_on_pet_dialog_visibility_changed)
+
+func _on_pet_dialog_visibility_changed() -> void:
+	if not pet_dialog.visible and not _pet_decided:
+		_pet_ok = false
+		_pet_decided = true
+
+func _process(_delta: float) -> void:
+	# FIX: nếu game over thì dừng update nền (tránh giật tween)
+	if _is_game_over:
+		return
 	bg.scroll_offset.y += scroll_speed * 0.03
 	if (bg.scroll_offset.y >= 960):
 		bg.scroll_offset.y = 0
 
 # =========================================
-#            SPANWING FUNCTIONS
+#            SPAWNING FUNCTIONS
 # =========================================
 
 func _pick_enemy_scene() -> PackedScene:
@@ -78,7 +97,6 @@ func _pick_enemy_scene() -> PackedScene:
 		pool_size = 2
 	else:
 		pool_size = 1
-	# an toàn nếu mảng ngắn hơn kỳ vọng
 	pool_size = clamp(pool_size, 1, enemy_scenes.size())
 	var idx := randi_range(0, pool_size - 1)
 	return enemy_scenes[idx]
@@ -97,8 +115,9 @@ func _rand_in_spawn_rect() -> Vector2:
 func _clamp_to_spawn_rect(p: Vector2) -> Vector2:
 	var m = _spawn_minmax()
 	return Vector2(clamp(p.x, m.minx, m.maxx), clamp(p.y, m.miny, m.maxy))
-	
+
 func _on_enemy_spaw_timer_timeout() -> void:
+	if _is_game_over: return
 	enemy_spawn_counter += 1
 	var spawn_wave = enemy_spawn_counter >= next_wave_at
 	var is_w_pattern = randf() > 0.5
@@ -132,27 +151,26 @@ func _on_enemy_spaw_timer_timeout() -> void:
 		e.global_position = _rand_in_spawn_rect()
 		enemy_container.add_child(e)
 		_wire_enemy(e)
-			
+
 func _on_creep_laser_shot(location: Vector2) -> void:
+	if _is_game_over: return
 	var laser := enemy_laser_scene.instantiate()
 	laser.global_position = location
-	laser.add_to_group("EnemyLaser")     
+	laser.add_to_group("EnemyLaser")
 	laser_container.add_child(laser)
 
 func _wire_enemy(e: Node) -> void:
-	e.add_to_group("Enemy") 
-	if e.has_signal("laser_shot"):
+	e.add_to_group("Enemy")
+	if e.has_signal("laser_shot") and not e.laser_shot.is_connected(_on_creep_laser_shot):
 		e.laser_shot.connect(_on_creep_laser_shot)
-	# điểm
-	if e.has_signal("died_with_score"):
+	if e.has_signal("died_with_score") and not e.died_with_score.is_connected(_on_enemy_died_with_score):
 		e.died_with_score.connect(_on_enemy_died_with_score)
 
 var selected_pickup_scene : PackedScene
 func _on_pickups_spaw_timer_timeout() -> void:
-	
+	if _is_game_over: return
 	var pickups_to_spawn = 1
 	selected_pickup_scene = pickups_scenes.pick_random()
-
 	for i in range(pickups_to_spawn):
 		var pickup = selected_pickup_scene.instantiate()
 		pickup.global_position = _rand_in_spawn_rect()
@@ -163,29 +181,56 @@ func _on_pickups_spaw_timer_timeout() -> void:
 # =========================================
 
 func _on_player_killed():
+	# FIX: chặn mọi transition/tween/timer khi chết
+	_is_game_over = true
+	enemyTimer.stop()
+	pickupsTimer.stop()
+	if _bg_tween and _bg_tween.is_valid():
+		_bg_tween.kill()
+		_bg_tween = null
+	# dọn enemy laser đang bay (tránh kẹt wait)
+	_force_clear_enemies_gs1()
 	await get_tree().create_timer(0.5).timeout
 	gos.visible = true
 
+func _on_player_laser_shot(laser_scene, location):
+	if _is_game_over: return
+	var laser = laser_scene.instantiate()
+	laser.global_position = location
+	laser.add_to_group("PlayerLaser")
+	laser_container.add_child(laser)
+
 func _on_enemy_died_with_score(points: int) -> void:
+	if _is_game_over: return
 	add_score(points)
+	# player có thể đã bị free
+	if player == null or !is_instance_valid(player):
+		player = get_tree().get_first_node_in_group("Player")
 	if player and player.has_method("on_enemy_killed"):
 		player.on_enemy_killed()
-	
+
 func add_score(points: int) -> void:
+	if _is_game_over: return
 	score += points
 	emit_signal("score_changed", score)
-	
-	if not boss_phase_started and score >= 10:
+
+	# FIX: debounce boss phase
+	if not boss_phase_started and score >= 100:
 		boss_phase_started = true
 		_begin_boss_phase_gs1()
-	
-	if score % 5 == 0: # every 50 points
+		return
+
+	# FIX: không spawn pet nếu đang boss phase
+	if boss_phase_started:
+		return
+
+	if score % 50 == 0:
 		var available := []
-		if not player.has_phoenix_unlocked():
+		if player and player.has_method("has_phoenix_unlocked") and not player.has_phoenix_unlocked():
 			available.append("phoenix")
-		if not player.has_dragon_unlocked():
+		if player and player.has_method("has_dragon_unlocked") and not player.has_dragon_unlocked():
 			available.append("dragon")
-		if not player.has_horse_unlocked():
+		if player and player.has_method("has_horse_unlocked") and not player.has_horse_unlocked():
 			available.append("horse")
 
 		if not available.is_empty():
@@ -200,18 +245,29 @@ func add_score(points: int) -> void:
 #             Transition FUNCTIONS
 # =========================================
 
-func transition_to_boss_background():
-	var purple_sprite = $ParallaxBackground/ParallaxLayerPurple/Purple
-	var blue_sprite = $ParallaxBackground/ParallaxLayerBlue/Blue
-	var tween = create_tween()
-	tween.tween_property(blue_sprite, "modulate:a", 1.0, 2.0)  # Fade in blue
-	tween.tween_property(purple_sprite, "modulate:a", 0.0, 2.0)  # Fade out purple
+func transition_to_boss_background() -> void:
+	# FIX: lấy node an toàn, thoát nếu thiếu (tránh lỗi Node not found)
+	var purple_sprite := get_node_or_null("ParallaxBackground/ParallaxLayerPurple/Purple")
+	var blue_sprite   := get_node_or_null("ParallaxBackground/ParallaxLayerBlue/Blue")
+	if purple_sprite == null or blue_sprite == null:
+		push_warning("Boss BG transition: required layers missing, abort.")
+		return
+	if _is_game_over or !is_inside_tree():
+		return
+
+	# Tạo tween sau khi chắc chắn có node
+	if _bg_tween and _bg_tween.is_valid():
+		_bg_tween.kill()
+	_bg_tween = create_tween()
+	if _bg_tween == null:
+		return
+	_bg_tween.tween_property(blue_sprite, "modulate:a", 1.0, 0.5)
+	_bg_tween.tween_property(purple_sprite, "modulate:a", 0.0, 0.5)
 
 func _begin_boss_phase_gs1() -> void:
-	
+	if _is_game_over: return
 	enemyTimer.stop()
 	pickupsTimer.stop()
-
 	transition_to_boss_background()
 	await _wait_clear_enemies_gs1()
 	await _summon_boss_gs1()
@@ -219,6 +275,8 @@ func _begin_boss_phase_gs1() -> void:
 func _wait_clear_enemies_gs1() -> void:
 	var start_ms := Time.get_ticks_msec()
 	while true:
+		if _is_game_over:
+			return
 		var has_enemy := false
 		for n in get_tree().get_nodes_in_group("Enemy"):
 			if n.is_inside_tree() and not n.is_queued_for_deletion():
@@ -234,7 +292,6 @@ func _wait_clear_enemies_gs1() -> void:
 		if not has_enemy and not has_laser:
 			break
 
-		# watchdog: tránh kẹt vĩnh viễn, 8s thì ép dọn
 		if Time.get_ticks_msec() - start_ms > 10000:
 			_force_clear_enemies_gs1()
 			break
@@ -250,15 +307,15 @@ func _force_clear_enemies_gs1() -> void:
 			l.queue_free()
 
 func _summon_boss_gs1() -> void:
+	if _is_game_over: return
 	var m = _spawn_minmax()
-	var center = Vector2((m.minx + m.maxx) * 0.5, (m.miny + m.maxy) )
-
-	var target_y = lerp(m.miny, m.maxy, 0.6)
-
-	var from   = Vector2(center.x, m.miny - 100.0)   
-	await boss.gs1_intro_fly_in(from, center, 1.6)
-	#boss.hold_position()
-	boss.activate_patrol(m.minx, m.maxx)
+	var center = Vector2((m.minx + m.maxx) * 0.5, (m.miny + m.maxy))
+	var from = Vector2(center.x, m.miny - 100.0)
+	if boss.has_method("gs1_intro_fly_in"):
+		await boss.gs1_intro_fly_in(from, center, 1.6)
+	if boss.has_method("activate_patrol"):
+		boss.activate_patrol(m.minx, m.maxx)
+	boss.visible = true
 
 # =========================================
 #               PET FUNCTIONS
@@ -270,16 +327,16 @@ func _find_pet_scene_by_kind(kind: String) -> PackedScene:
 		var tmp = s.instantiate()
 		var ok := (
 			(kind == "phoenix" and tmp is Phoenix) or
-			(kind == "dragon"  and tmp is Dragon) or  
+			(kind == "dragon"  and tmp is Dragon) or
 			(kind == "horse"   and tmp is Horse)
 		)
 		tmp.queue_free()
 		if ok:
-			print('here')
 			return s
 	return null
 
 func ask_pick_pet(title_text: String, body_text: String, pause_game := true) -> bool:
+	if _is_game_over: return false
 	pet_dialog.title = title_text
 	pet_dialog.dialog_text = body_text
 	pet_dialog.get_ok_button().text = "Activate"
@@ -294,42 +351,26 @@ func ask_pick_pet(title_text: String, body_text: String, pause_game := true) -> 
 	if pause_game:
 		$UILayer.process_mode = Node.PROCESS_MODE_WHEN_PAUSED
 		get_tree().paused = true
-		# (optional overlay)
-		if has_node("UILayer/PauseOverlay"):
-			var overlay: ColorRect = $UILayer/PauseOverlay
-			overlay.process_mode = Node.PROCESS_MODE_WHEN_PAUSED
-			overlay.visible = true
-			overlay.modulate.a = 0.0
+		if pause_overlay:
+			pause_overlay.process_mode = Node.PROCESS_MODE_WHEN_PAUSED
+			pause_overlay.visible = true
+			pause_overlay.modulate.a = 0.0
 			var tw_in = create_tween()
-			tw_in.tween_property(overlay, "modulate:a", 1.0, 0.12)
-
-	pet_dialog.confirmed.connect(func():
-		_pet_ok = true
-		_pet_decided = true
-	, CONNECT_ONE_SHOT)
-	pet_dialog.canceled.connect(func():
-		_pet_ok = false
-		_pet_decided = true
-	, CONNECT_ONE_SHOT)
-	pet_dialog.close_requested.connect(func():
-		_pet_ok = false
-		_pet_decided = true
-	, CONNECT_ONE_SHOT)
+			tw_in.tween_property(pause_overlay, "modulate:a", 1.0, 0.12)
 
 	pet_dialog.popup_centered()
 
 	while not _pet_decided:
 		await get_tree().process_frame
+		if _is_game_over:
+			break
 
 	if pause_game:
-		# fade out overlay if present
-		if has_node("UILayer/PauseOverlay"):
-			var overlay: ColorRect = $UILayer/PauseOverlay
-			if overlay.visible:
-				var tw_out = create_tween()
-				tw_out.tween_property(overlay, "modulate:a", 0.0, 0.12)
-				await tw_out.finished
-				overlay.visible = false
+		if pause_overlay and pause_overlay.visible:
+			var tw_out = create_tween()
+			tw_out.tween_property(pause_overlay, "modulate:a", 0.0, 0.12)
+			await tw_out.finished
+			pause_overlay.visible = false
 		get_tree().paused = was_paused
 		$UILayer.process_mode = prev_ui
 

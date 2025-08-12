@@ -1,5 +1,4 @@
-class_name player
-extends CharacterBody2D
+class_name player extends CharacterBody2D
 
 # =======================
 #          CONSTS
@@ -8,7 +7,7 @@ extends CharacterBody2D
 const SPEED              := 300.0
 const DASH_SPEED         := 600.0
 const DASH_DURATION      := 0.2
-const DASH_COOLDOWN      := 1.0
+const DASH_COOLDOWN      := 5.0
 
 # SKILL DURATIONS
 const DUR_PHOENIX := 20.0
@@ -368,3 +367,6 @@ func get_horse_max() -> float: return DUR_HORSE
 func get_horse_cooldown() -> float: return cd_horse
 func get_horse_cooldown_max() -> float: return CD_HORSE
 func has_horse_unlocked() -> bool: return has_horse
+
+func get_dash_cooldown() -> float: return max(dash_cooldown_left, 0.0)
+func get_dash_cooldown_max() -> float: return DASH_COOLDOWN

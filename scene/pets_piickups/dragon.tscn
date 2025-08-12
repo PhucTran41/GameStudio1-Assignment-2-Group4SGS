@@ -1,10 +1,10 @@
 [gd_scene load_steps=4 format=3 uid="uid://dnvawpuc38exk"]
 
 [ext_resource type="Script" uid="uid://dvm365ph8jm3v" path="res://scene/scripts/dragon.gd" id="1_ixt7j"]
-[ext_resource type="Texture2D" uid="uid://c3q3yj5ietsk5" path="res://PNG/Pets_Dragon.png" id="2_ixt7j"]
+[ext_resource type="Texture2D" uid="uid://dsv214h2xyhqg" path="res://PNG/Pets/Dragon_Egg.png" id="2_ixt7j"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_lcakt"]
-radius = 221.775
+radius = 36.1386
 
 [node name="dragon" type="Area2D"]
 script = ExtResource("1_ixt7j")
@@ -16,11 +16,11 @@ scale = Vector2(0.65, 1)
 [node name="Sprite2D" type="Sprite2D" parent="."]
 y_sort_enabled = true
 position = Vector2(1.19209e-07, 0)
-scale = Vector2(0.6, 0.816)
+scale = Vector2(0.17, 0.231)
 texture = ExtResource("2_ixt7j")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(-1, -1)
+position = Vector2(0, -2)
 shape = SubResource("CircleShape2D_lcakt")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

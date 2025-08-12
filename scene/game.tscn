@@ -1,4 +1,4 @@
-[gd_scene load_steps=32 format=3 uid="uid://ckfxl48qvgsnw"]
+[gd_scene load_steps=44 format=3 uid="uid://ckfxl48qvgsnw"]
 
 [ext_resource type="PackedScene" uid="uid://cn23rk5law4nm" path="res://scene/creep/creep.tscn" id="1_80nbo"]
 [ext_resource type="Script" uid="uid://cyk4ij8xb2o5s" path="res://scene/scripts/game.tres.gd" id="1_p1ry8"]
@@ -30,6 +30,18 @@
 [ext_resource type="Script" uid="uid://bbex4h8ek30il" path="res://scene/scripts/pheonix_skill.gd" id="22_355h4"]
 [ext_resource type="Texture2D" uid="uid://bgelt8pgbkxe2" path="res://PNG/Unicorn.png" id="23_ca6q5"]
 [ext_resource type="Script" uid="uid://b4y6jqk8huqyw" path="res://scene/scripts/horse_skill.gd" id="24_yerfe"]
+[ext_resource type="Texture2D" uid="uid://dohyeby7a1dlv" path="res://PNG/KeyBoards/X-Button.png" id="29_kv4hp"]
+[ext_resource type="Texture2D" uid="uid://wtxagct1j7qi" path="res://PNG/DASHING.png" id="29_lip20"]
+[ext_resource type="Texture2D" uid="uid://b2hcnhadsngi8" path="res://PNG/KeyBoards/Z-Button.png" id="30_0jy4g"]
+[ext_resource type="Script" uid="uid://cd2ro7jb7fknc" path="res://scene/scripts/dashing.gd" id="30_efr1a"]
+[ext_resource type="Texture2D" uid="uid://cdg6n67jnhytd" path="res://PNG/KeyBoards/keyboard_73.png" id="31_0pyxt"]
+[ext_resource type="Texture2D" uid="uid://blphotvk61txe" path="res://PNG/KeyBoards/Space.png" id="32_o16ra"]
+[ext_resource type="Texture2D" uid="uid://bq7e7mwmdbyum" path="res://PNG/KeyBoards/keyboard_72.png" id="33_imfdu"]
+[ext_resource type="Texture2D" uid="uid://dykwcu2ykkmva" path="res://PNG/KeyBoards/C-Button.png" id="33_mm2a7"]
+[ext_resource type="Texture2D" uid="uid://8ogwki0dcjk" path="res://PNG/KeyBoards/keyboard_71.png" id="34_400sm"]
+[ext_resource type="Texture2D" uid="uid://cy2slm84wjll2" path="res://PNG/KeyBoards/keyboard_70.png" id="35_lip20"]
+[ext_resource type="Texture2D" uid="uid://bk08k6f4ouk54" path="res://PNG/KeyBoards/keyboard_213.png" id="39_x3x2e"]
+[ext_resource type="Texture2D" uid="uid://bioejwgqhyeli" path="res://PNG/KeyBoards/keyboard_162.png" id="40_c3n0e"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_jhlss"]
 font_size = 39
@@ -44,6 +56,7 @@ enemy_laser_scene = ExtResource("6_0lu6w")
 
 [node name="player" parent="." groups=["Player"] instance=ExtResource("2_dbls1")]
 position = Vector2(449, 902.36)
+collision_layer = 3
 script = ExtResource("3_33cqm")
 
 [node name="Boss" parent="." instance=ExtResource("17_i6gbm")]
@@ -72,11 +85,12 @@ visible = false
 [node name="TextureProgressBar2" type="TextureProgressBar" parent="UILayer"]
 anchors_preset = -1
 anchor_top = -0.0787037
-anchor_right = 0.0177083
-offset_left = 1397.0
-offset_top = 787.0
-offset_right = 1492.0
-offset_bottom = 1025.0
+anchor_right = 0.0302083
+anchor_bottom = 0.0333333
+offset_left = 1331.0
+offset_top = 775.0
+offset_right = 1426.0
+offset_bottom = 1013.0
 fill_mode = 3
 nine_patch_stretch = true
 texture_under = ExtResource("13_ux4dc")
@@ -86,10 +100,12 @@ metadata/_edit_use_anchors_ = true
 
 [node name="ScoreLabel" type="Label" parent="UILayer" groups=["Player"]]
 texture_filter = 3
-offset_left = 1353.0
-offset_top = 28.64
-offset_right = 1542.0
-offset_bottom = 85.64
+anchors_preset = -1
+anchor_right = 0.0177083
+offset_left = 1388.0
+offset_top = 26.0
+offset_right = 1577.0
+offset_bottom = 83.0
 text = "Score: 0"
 label_settings = SubResource("LabelSettings_jhlss")
 justification_flags = 235
@@ -102,10 +118,10 @@ metadata/_edit_use_anchors_ = true
 anchors_preset = -1
 anchor_right = 0.069
 anchor_bottom = 0.07
-offset_left = 38.0
-offset_top = 900.0
-offset_right = 4.51999
-offset_bottom = 926.4
+offset_left = 53.0
+offset_top = 869.0
+offset_right = 19.52
+offset_bottom = 895.4
 texture_normal = ExtResource("18_ww6yf")
 ignore_texture_size = true
 stretch_mode = 0
@@ -141,10 +157,10 @@ tint_progress = Color(0.65, 0.65, 0.65, 0.304)
 anchors_preset = -1
 anchor_right = 0.069
 anchor_bottom = 0.07
-offset_left = 179.0
-offset_top = 902.0
-offset_right = 146.52
-offset_bottom = 926.4
+offset_left = 194.0
+offset_top = 871.0
+offset_right = 161.52
+offset_bottom = 895.4
 texture_normal = ExtResource("21_b8t8i")
 ignore_texture_size = true
 stretch_mode = 0
@@ -190,10 +206,10 @@ wait_time = 15.0
 anchors_preset = -1
 anchor_right = 0.069
 anchor_bottom = 0.07
-offset_left = 319.0
-offset_top = 902.0
-offset_right = 285.52
-offset_bottom = 928.4
+offset_left = 334.0
+offset_top = 871.0
+offset_right = 300.52
+offset_bottom = 897.4
 texture_normal = ExtResource("23_ca6q5")
 ignore_texture_size = true
 stretch_mode = 0
@@ -235,6 +251,38 @@ fill_mode = 5
 texture_progress = ExtResource("19_1it6f")
 tint_progress = Color(0, 0, 0, 0.701)
 
+[node name="Dashing" type="TextureButton" parent="UILayer"]
+anchors_preset = -1
+anchor_right = 0.069
+anchor_bottom = 0.07
+offset_left = 1527.0
+offset_top = 887.0
+offset_right = 1502.52
+offset_bottom = 899.4
+texture_normal = ExtResource("29_lip20")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("30_efr1a")
+
+[node name="Timer" type="Timer" parent="UILayer/Dashing"]
+wait_time = 5.0
+
+[node name="CooldownBar" type="TextureProgressBar" parent="UILayer/Dashing"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.416
+anchor_bottom = 1.0
+offset_left = 8.00001
+offset_right = -54.928
+offset_bottom = 2.0
+grow_horizontal = 2
+grow_vertical = 2
+step = 0.05
+value = 0.05
+fill_mode = 5
+texture_progress = ExtResource("19_1it6f")
+tint_progress = Color(0, 0, 0, 0.701)
+
 [node name="PickupAnnouncement" type="Label" parent="UILayer"]
 visible = false
 anchors_preset = -1
@@ -270,6 +318,105 @@ text = "PAUSED"
 horizontal_alignment = 1
 vertical_alignment = 1
 visible_characters_behavior = 1
+
+[node name="X-button" type="Sprite2D" parent="UILayer"]
+position = Vector2(247, 1009)
+scale = Vector2(1.3125, 1.3125)
+texture = ExtResource("29_kv4hp")
+
+[node name="C-button" type="Sprite2D" parent="UILayer"]
+position = Vector2(388, 1009)
+scale = Vector2(1.25, 1.25)
+texture = ExtResource("33_mm2a7")
+
+[node name="Left-Button" type="Sprite2D" parent="UILayer"]
+position = Vector2(87.1667, 435.75)
+scale = Vector2(2.69792, 2.28125)
+texture = ExtResource("31_0pyxt")
+
+[node name="Label" type="Label" parent="UILayer/Left-Button"]
+offset_left = -18.2239
+offset_top = 23.7808
+offset_right = 21.7761
+offset_bottom = 46.7808
+text = "LEFT"
+metadata/_edit_use_anchors_ = true
+
+[node name="Space" type="Sprite2D" parent="UILayer"]
+position = Vector2(240.167, 696.75)
+scale = Vector2(2.69792, 2.28125)
+texture = ExtResource("32_o16ra")
+
+[node name="Label" type="Label" parent="UILayer/Space"]
+offset_left = -58.9344
+offset_top = 21.9178
+offset_right = 59.0656
+offset_bottom = 70.9178
+text = "Shoot/UnShoot
+"
+metadata/_edit_use_anchors_ = true
+
+[node name="Right-Button" type="Sprite2D" parent="UILayer"]
+position = Vector2(379.167, 430.75)
+scale = Vector2(2.79688, 2.46997)
+texture = ExtResource("33_imfdu")
+
+[node name="Label" type="Label" parent="UILayer/Right-Button"]
+offset_left = -21.1546
+offset_top = 22.7736
+offset_right = 26.8454
+offset_bottom = 45.7736
+text = "RIGHT"
+metadata/_edit_use_anchors_ = true
+
+[node name="Down-Button" type="Sprite2D" parent="UILayer"]
+position = Vector2(233.167, 488.75)
+scale = Vector2(2.625, 2.46875)
+texture = ExtResource("34_400sm")
+
+[node name="Label" type="Label" parent="UILayer/Down-Button"]
+offset_left = -26.7302
+offset_top = 23.5949
+offset_right = 26.2698
+offset_bottom = 46.5949
+text = "DOWN"
+metadata/_edit_use_anchors_ = true
+
+[node name="Up-Button" type="Sprite2D" parent="UILayer"]
+position = Vector2(234.167, 369.75)
+scale = Vector2(2.54688, 2.29687)
+texture = ExtResource("35_lip20")
+
+[node name="Label" type="Label" parent="UILayer/Up-Button"]
+offset_left = -12.2372
+offset_top = -45.6055
+offset_right = 12.7628
+offset_bottom = -22.6055
+text = "UP"
+metadata/_edit_use_anchors_ = true
+
+[node name="Z-Button" type="Sprite2D" parent="UILayer"]
+position = Vector2(107, 1010)
+scale = Vector2(1.46875, 1.375)
+texture = ExtResource("30_0jy4g")
+
+[node name="Shift" type="Sprite2D" parent="UILayer"]
+position = Vector2(1752.38, 945.187)
+scale = Vector2(2.62109, 2.07421)
+texture = ExtResource("39_x3x2e")
+
+[node name="ESC" type="Sprite2D" parent="UILayer"]
+position = Vector2(108, 96)
+scale = Vector2(3.01563, 2.32813)
+texture = ExtResource("40_c3n0e")
+
+[node name="Label" type="Label" parent="UILayer/ESC"]
+offset_left = 27.1059
+offset_top = -10.8308
+offset_right = 78.1059
+offset_bottom = 38.1692
+text = "PAUSE
+"
 
 [node name="ParallaxBackground" type="ParallaxBackground" parent="."]
 
