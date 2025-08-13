@@ -5,7 +5,7 @@ class_name creep2 extends "res://scene/scripts/creep.gd"
 signal laser_shot(location: Vector2)
 
 var laser_scene: PackedScene = preload("res://scene/creep_laser.tscn")
-var shoot_interval = 0.5
+var shoot_interval = 1
 var time_since_last_shot = 0.0 
 var direction := 1 
 

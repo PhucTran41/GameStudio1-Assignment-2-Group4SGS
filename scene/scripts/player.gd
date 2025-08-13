@@ -232,7 +232,6 @@ func boost_speed(multiplier: float, duration: float) -> void:
 	power_speed_multiplier = multiplier
 	power_duration = duration
 
-# Phoenix trừ máu/giây mượt
 func _health_drain_tick(delta: float) -> void:
 	if health_drain_per_sec <= 0: return
 	_hp_accum += delta
@@ -266,7 +265,7 @@ func activate_phoenix() -> void:
 	if not is_phoenix_ready(): return
 	t_phoenix = DUR_PHOENIX
 	multi_beam = 3
-	health_drain_per_sec = 2
+	health_drain_per_sec = 1
 	_emit_timers_changed()
 
 func _end_phoenix() -> void:

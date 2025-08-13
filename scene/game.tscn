@@ -426,6 +426,19 @@ offset_bottom = 38.1692
 text = "PAUSE
 "
 
+[node name="FinalBossAnnoucement" type="Label" parent="UILayer"]
+visible = false
+modulate = Color(0.43, 0, 0, 1)
+offset_left = 570.0
+offset_top = 395.0
+offset_right = 1251.0
+offset_bottom = 450.0
+theme_type_variation = &"GraphFrameTitleLabel"
+theme_override_font_sizes/font_size = 40
+text = "Are you ready to face the final boss"
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="ParallaxBackground" type="ParallaxBackground" parent="."]
 
 [node name="ParallaxLayerPurple2" type="ParallaxLayer" parent="ParallaxBackground"]
