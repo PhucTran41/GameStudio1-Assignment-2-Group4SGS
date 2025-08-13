@@ -215,7 +215,7 @@ func add_score(points: int) -> void:
 	emit_signal("score_changed", score)
 
 	# FIX: debounce boss phase
-	if not boss_phase_started and score >= 100:
+	if not boss_phase_started and score >= 10:
 		boss_phase_started = true
 		_begin_boss_phase_gs1()
 		return
@@ -270,8 +270,40 @@ func _begin_boss_phase_gs1() -> void:
 	pickupsTimer.stop()
 	transition_to_boss_background()
 	await _wait_clear_enemies_gs1()
+
+	# 1) MOMDA rơi xuống (tween), rồi ẩn
+	var momda := get_node_or_null("ParallaxBackground/Momda")
+	if momda:
+		var tw_m := create_tween()
+		# rơi xuống 600px trong 1.2s (điều chỉnh tuỳ map)
+		tw_m.tween_property(momda, "position:y", momda.position.y + 600.0, 1.2) \
+			.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+		await tw_m.finished
+		momda.visible = false
+
+	# 2) Tắt giới hạn đi lại ở Player
+	if player and player.has_method("set_walk_area_enabled"):
+		player.set_walk_area_enabled(false)
+
+	# 3) Xoá WalkArea khỏi scene (xem mục B để đảm bảo node được gắn group)
+	_remove_walk_area_nodes()
+
 	await _summon_boss_gs1()
 
+func _remove_walk_area_nodes() -> void:
+	# Ưu tiên tìm theo group 'walk_area' (ổn định nhất)
+	var found := false
+	for n in get_tree().get_nodes_in_group("walk_area"):
+		if n and n.is_inside_tree():
+			n.queue_free()
+			found = true
+	if found:
+		return
+
+	# Fallback: nếu bạn đặt tên node là "WalkArea" mà chưa gắn group
+	var wa := get_node_or_null("WalkArea")
+	if wa:
+		wa.queue_free()
 func _wait_clear_enemies_gs1() -> void:
 	var start_ms := Time.get_ticks_msec()
 	while true:

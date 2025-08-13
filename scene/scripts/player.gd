@@ -23,6 +23,7 @@ const DUR_HORSE   := 15.0
 @export var fire_rate := 4.0
 @export var laser_scene: PackedScene = preload("res://scene/player_laser.tscn")
 @export var explosive_laser_scene: PackedScene
+@export var walk_area_path: NodePath 
 
 # Cooldowns (có thể khác duration)
 @export var CD_PHOENIX := 20.0
@@ -77,6 +78,12 @@ var speed_mul := 1.0                # Horse: (ví dụ) giảm speed 30%
 # Health drain tích lũy/giây cho Phoenix
 var _hp_accum := 0.0
 
+# --- Walk-area control ---
+var _walk_enabled := true
+var _walk_node: Polygon2D
+var _poly_global: PackedVector2Array
+var _walk_xform_cache: Transform2D
+
 # =======================
 #        SIGNALS
 # =======================
@@ -92,6 +99,10 @@ signal power_timers_changed(phoenix_time: float, dragon_time: float, horse_time:
 #        LIFECYCLE
 # =======================
 func _ready() -> void:
+	_walk_node = get_node_or_null(walk_area_path)
+	if _walk_node:
+		print('yes')
+		reload_walk_polygon()
 	start_auto_shoot()
 	_emit_timers_changed()
 
@@ -154,6 +165,17 @@ func _process(delta: float) -> void:
 	if changed:
 		_emit_timers_changed()
 
+func set_walk_area_enabled(on: bool) -> void:
+	_walk_enabled = on
+
+func reload_walk_polygon() -> void:
+	if _walk_node == null: return
+	var xf := _walk_node.get_global_transform()
+	_poly_global = []
+	for v in _walk_node.polygon:
+		_poly_global.append(xf * v)
+	_walk_xform_cache = xf
+	
 # =======================
 #       SHOOTING
 # =======================
@@ -284,48 +306,79 @@ func _end_horse() -> void:
 # =======================
 #     PHYSICS / MOVE
 # =======================
+
 func _physics_process(delta: float) -> void:
-	# Legacy power countdown
 	if power_duration > 0.0:
 		power_duration -= delta
 		if power_duration <= 0.0:
 			power_speed_multiplier = 1.0
-
 	# Dash cooldown
 	if dash_cooldown_left > 0.0:
 		dash_cooldown_left -= delta
+	# ======== INPUT ========
+	var input_vec := Vector2(
+		Input.get_axis("ui_left", "ui_right"),
+		Input.get_axis("ui_up", "ui_down")
+	)
 
 	# Start dash
 	if Input.is_action_just_pressed("ui_dash") and not is_dashing and dash_cooldown_left <= 0.0:
-		var input_dir = Vector2(
-			Input.get_axis("ui_left", "ui_right"),
-			Input.get_axis("ui_up", "ui_down")
-		).normalized()
-		if input_dir != Vector2.ZERO:
+		var dir := input_vec.normalized()
+		if dir != Vector2.ZERO:
 			is_dashing = true
 			dash_time_left = DASH_DURATION
-			dash_direction = input_dir
+			dash_direction = dir
 			dash_cooldown_left = DASH_COOLDOWN
 
-	# Dash movement
+	# Set base velocity
 	if is_dashing:
 		velocity = dash_direction * DASH_SPEED
 		dash_time_left -= delta
 		if dash_time_left <= 0.0:
 			is_dashing = false
 	else:
-		# Movement chịu ảnh hưởng Horse + legacy boost
-		var input_vector = Vector2(
-			Input.get_axis("ui_left", "ui_right"),
-			Input.get_axis("ui_up", "ui_down")
-		)
-		if input_vector != Vector2.ZERO:
-			velocity = input_vector.normalized() * SPEED * power_speed_multiplier * speed_mul
+		if input_vec != Vector2.ZERO:
+			velocity = input_vec.normalized() * SPEED * power_speed_multiplier * speed_mul
 		else:
 			velocity = velocity.move_toward(Vector2.ZERO, SPEED)
 
-	move_and_slide()
+	# ======== HẠN CHẾ THEO WALK-AREA (nếu bật) ========
+	var need_clamp := _walk_enabled and _walk_node != null
 
+	# Nếu walk-area có transform thay đổi (hiếm), reload đa giác
+	if need_clamp and _walk_node.get_global_transform() != _walk_xform_cache:
+		reload_walk_polygon()
+
+	if need_clamp and velocity != Vector2.ZERO:
+		# vị trí muốn tới trong frame này
+		var target := global_position + velocity * delta
+
+		if Geometry2D.is_point_in_polygon(target, _poly_global):
+			# OK: để slide bình thường
+			move_and_slide()
+		else:
+			# Kẹp về mép gần nhất → tạo cảm giác "trượt" theo biên
+			var clipped := _closest_point_on_polygon(target, _poly_global)
+			# chuyển lại thành vận tốc cho 1 frame để move_and_slide không đi quá
+			velocity = (clipped - global_position) / max(delta, 0.000001)
+			move_and_slide()
+	else:
+		# Không hạn chế (boss phase) hoặc không có polygon
+		move_and_slide()
+
+func _closest_point_on_polygon(p: Vector2, poly: PackedVector2Array) -> Vector2:
+	var best := poly[0]
+	var best_d2 := INF
+	var n := poly.size()
+	for i in n:
+		var a := poly[i]
+		var b := poly[(i + 1) % n]
+		var q := Geometry2D.get_closest_point_to_segment(p, a, b)
+		var d2 := p.distance_squared_to(q)
+		if d2 < best_d2:
+			best_d2 = d2
+			best = q
+	return best
 # =======================
 #       UI HELPERS
 # =======================

@@ -54,10 +54,18 @@ pickups_scenes = Array[PackedScene]([ExtResource("4_ll5lq"), ExtResource("5_17rx
 pets_scenes = Array[PackedScene]([ExtResource("11_0halo"), ExtResource("9_he4o3"), ExtResource("10_yk3to")])
 enemy_laser_scene = ExtResource("6_0lu6w")
 
+[node name="Map3_WalkArea" type="Polygon2D" parent="."]
+visible = false
+position = Vector2(464, 511.03)
+scale = Vector2(2.42217, 2.42638)
+color = Color(1, 1, 1, 0.354)
+polygon = PackedVector2Array(-88.3505, 146.857, -126.333, 153.039, -179.591, 184.361, -181.242, 210.326, 0.412872, 207.441, 182.481, 208.677, 177.114, 176.118, 166.793, 165.403, 135.829, 158.809, 116.012, 143.972, 78.8549, 138.202, 9.90848, 66.49, -20.2298, 67.3143, -56.9737, 115.946, -66.8822, 130.371)
+
 [node name="player" parent="." groups=["Player"] instance=ExtResource("2_dbls1")]
 position = Vector2(449, 902.36)
 collision_layer = 3
 script = ExtResource("3_33cqm")
+walk_area_path = NodePath("../Map3_WalkArea")
 
 [node name="Boss" parent="." instance=ExtResource("17_i6gbm")]
 visible = false
@@ -433,7 +441,7 @@ centered = false
 region_rect = Rect2(2, 4, 365.901, 483.161)
 region_filter_clip_enabled = true
 
-[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground"]
+[node name="Momda" type="Sprite2D" parent="ParallaxBackground"]
 position = Vector2(902, 505.67)
 scale = Vector2(2.42217, 2.42638)
 texture = ExtResource("19_jrd6n")
