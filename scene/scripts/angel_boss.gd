@@ -31,6 +31,10 @@ var direction := 1
 var original_position = Vector2()
 var player: CharacterBody2D
 
+var active := false           
+var patrol_min_x := 400.0
+var patrol_max_x := 800.0
+
 # Health system
 var max_health = 120
 var current_health = 120
@@ -75,7 +79,52 @@ func _ready():
 	# Emit initial health for UI
 	health_changed.emit(current_health, max_health)
 
+func hold_position() -> void:
+	active = false
+
+func activate_patrol(min_x: float = 400.0, max_x: float = 800.0) -> void:
+	patrol_min_x = min_x
+	patrol_max_x = max_x
+	active = true
+	_reset_timers_and_state(BossState.PATROL)
+
+func activate_following() -> void:
+	active = true
+	_reset_timers_and_state(BossState.FOLLOWING)
+
+func _reset_timers_and_state(start_state: BossState) -> void:
+	# reset per-fight & per-state timers so schedules start fresh
+	state_timer = 0.0
+	# let global_timer keep counting if you want “scripted” schedule,
+	# or reset it if you want schedules to start right now:
+	global_timer = 0.0
+
+	simple_bullet_timer = 0.0
+	is_shooting_bullets = false
+	has_fired_circle_bombs = false
+	circle_bomb_timer = 0.0
+
+	# restart attack schedules from now
+	next_beam_attack = beam_cooldown
+	next_bullet_attack = bullet_cooldown
+
+	current_state = start_state
+
+func gs1_intro_fly_in(from: Vector2, to: Vector2, duration := 1.5) -> void:
+	visible = true
+	active = false
+	global_position = from
+	var tw = create_tween()
+	tw.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	tw.tween_property(self, "global_position", to, duration)
+	await tw.finished
+	emit_signal("intro_finished")
+	
 func _on_area_entered(area):
+	
+	if not active:
+		return 
+		
 	print("Something hit the boss: ", area.name, " from: ", area.scene_file_path)
 	if area.scene_file_path == "res://scene/player_laser.tscn":
 		# Check if boss is invincible during transition
@@ -87,6 +136,9 @@ func _on_area_entered(area):
 		take_damage(1)
 
 func _physics_process(delta: float) -> void:
+	if not active:
+		return 
+		
 	state_timer += delta
 	global_timer += delta  # This timer never resets
 	simple_bullet_timer += delta  # Timer for simple bullets

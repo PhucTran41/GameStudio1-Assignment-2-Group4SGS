@@ -15,7 +15,7 @@ extends Node2D
 @onready var bg = $ParallaxBackground
 @onready var spawn_begin: Node2D = $SpawnBegin
 @onready var spawn_end: Node2D = $SpawnEnd
-@onready var boss: CharacterBody2D = $Boss
+@onready var angel_boss: Area2D = $Boss
 
 @onready var gos = $UILayer/GameOverScreen
 @onready var pickup_announcement: Label = $UILayer/PickupAnnouncement
@@ -54,10 +54,10 @@ func _ready() -> void:
 	# transition_to_boss_background()
 
 	var m = _spawn_minmax()
-	boss.visible = false
-	if boss.has_method("hold_position"):
-		boss.hold_position()
-	boss.global_position = Vector2((m.minx + m.maxx) * 0.5, m.miny - 200.0)
+	angel_boss.visible = false
+	if angel_boss.has_method("hold_position"):
+		angel_boss.hold_position()
+	angel_boss.global_position = Vector2((m.minx + m.maxx) * 0.5, m.miny - 200.0)
 
 	# FIX: kết nối signal hộp thoại chỉ 1 lần
 	if not pet_dialog.confirmed.is_connected(_on_pet_pickup_dialog_confirmed):
@@ -298,6 +298,7 @@ func _remove_walk_area_nodes() -> void:
 	var wa := get_node_or_null("WalkArea")
 	if wa:
 		wa.queue_free()
+		
 func _wait_clear_enemies_gs1() -> void:
 	var start_ms := Time.get_ticks_msec()
 	while true:
@@ -337,11 +338,11 @@ func _summon_boss_gs1() -> void:
 	var m = _spawn_minmax()
 	var center = Vector2((m.minx + m.maxx) * 0.5, (m.miny + m.maxy))
 	var from = Vector2(center.x, m.miny - 100.0)
-	if boss.has_method("gs1_intro_fly_in"):
-		await boss.gs1_intro_fly_in(from, center, 1.6)
-	if boss.has_method("activate_patrol"):
-		boss.activate_patrol(m.minx, m.maxx)
-	boss.visible = true
+	if angel_boss.has_method("gs1_intro_fly_in"):
+		await angel_boss.gs1_intro_fly_in(from, center, 1.6)
+	if angel_boss.has_method("activate_patrol"):
+		angel_boss.activate_patrol(m.minx, m.maxx)
+	angel_boss.visible = true
 
 # =========================================
 #               PET FUNCTIONS
