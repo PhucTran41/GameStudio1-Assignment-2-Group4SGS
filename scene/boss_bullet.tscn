@@ -16,5 +16,5 @@ texture = ExtResource("2_soxfd")
 shape = SubResource("CircleShape2D_5tkxl")
 
 [node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
-position = Vector2(0, 39)
-scale = Vector2(1.55, 1.45)
+position = Vector2(1.25, 0.750002)
+scale = Vector2(2.375, 2.325)

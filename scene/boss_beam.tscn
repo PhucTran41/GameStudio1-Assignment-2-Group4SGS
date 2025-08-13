@@ -20,8 +20,8 @@ position = Vector2(1, 343)
 shape = SubResource("RectangleShape2D_riena")
 
 [node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
-position = Vector2(-10.5, 92.5)
-scale = Vector2(-0.05, 13.75)
+position = Vector2(1, 551)
+scale = Vector2(-2.33088, 13.75)
 
 [connection signal="area_entered" from="." to="." method="_on_area_entered"]
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

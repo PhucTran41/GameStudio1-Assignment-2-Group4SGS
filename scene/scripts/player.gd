@@ -8,7 +8,7 @@ const DASH_COOLDOWN = 1.0
 @onready var muzzle = $Muzzle
 
 var laser_scene = preload("res://scene/player_laser.tscn")
-var health: int = 10
+var health: int = 10000000000
 var max_health: int = 10
 var shield: int = 1
 var max_shield: int = 2
