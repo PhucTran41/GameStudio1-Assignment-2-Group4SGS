@@ -23,8 +23,4 @@ shape = SubResource("CapsuleShape2D_8sewo")
 position = Vector2(0, 25)
 scale = Vector2(0.375, 0.325)
 
-[node name="VisibleOnScreenEnabler2D2" type="VisibleOnScreenEnabler2D" parent="."]
-position = Vector2(0, -30)
-scale = Vector2(0.375, 0.325)
-
-[connection signal="screen_exited" from="VisibleOnScreenEnabler2D2" to="." method="_on_visible_on_screen_enabler_2d_2_screen_exited"]
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
