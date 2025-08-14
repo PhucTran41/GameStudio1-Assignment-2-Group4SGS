@@ -23,7 +23,7 @@ const DUR_HORSE   := 15.0
 @export var fire_rate := 4.0
 @export var laser_scene: PackedScene = preload("res://scene/player_laser.tscn")
 @export var explosive_laser_scene: PackedScene
-@export var walk_area_path: NodePath 
+@export var walkable_area_node = null
 
 # Cooldowns (có thể khác duration)
 @export var CD_PHOENIX := 20.0
@@ -99,10 +99,7 @@ signal power_timers_changed(phoenix_time: float, dragon_time: float, horse_time:
 #        LIFECYCLE
 # =======================
 func _ready() -> void:
-	_walk_node = get_node_or_null(walk_area_path)
-	if _walk_node:
-		print('yes')
-		reload_walk_polygon()
+	_reload_walk_polygon()
 	start_auto_shoot()
 	_emit_timers_changed()
 
@@ -165,8 +162,10 @@ func _process(delta: float) -> void:
 	if changed:
 		_emit_timers_changed()
 
-func set_walk_area_enabled(on: bool) -> void:
+func set_walkable_area_enabled(on: bool) -> void:
 	_walk_enabled = on
+	print(_walk_node)
+	_reload_walk_polygon()
 
 func reload_walk_polygon() -> void:
 	if _walk_node == null: return
@@ -306,6 +305,15 @@ func _end_horse() -> void:
 #     PHYSICS / MOVE
 # =======================
 
+func _reload_walk_polygon() -> void:
+	if _walk_node == null: return
+	
+	var xf = _walk_node.get_global_transform()
+	_poly_global = []
+	for v in _walk_node.polygon:
+		_poly_global.append(xf * v)
+	_walk_xform_cache = xf
+	
 func _physics_process(delta: float) -> void:
 	if power_duration > 0.0:
 		power_duration -= delta

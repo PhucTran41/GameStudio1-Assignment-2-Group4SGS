@@ -3,18 +3,16 @@ extends Node2D
 @export var enemy_scenes: Array[PackedScene] = []
 @export var pickups_scenes: Array[PackedScene] = []
 @export var pets_scenes: Array[PackedScene] = []
+@export var rounds : Array[PackedScene] = []
+
 @export var enemy_laser_scene: PackedScene
 
 @onready var enemyTimer: Timer = $EnemySpawTimer
 @onready var pickupsTimer: Timer = $PickupsSpawTimer
-
 @onready var enemy_container = $EnemiesContainer
 @onready var pickups_container = $PickupsContainer
 @onready var laser_container = $LaserContainer
 
-@onready var bg = $Map3_ParallaxBackground
-@onready var spawn_begin: Node2D = $Map3_ParallaxBackground/SpawnBegin
-@onready var spawn_end: Node2D = $Map3_ParallaxBackground/SpawnEnd
 @onready var angel_boss: Area2D = $Map3_ParallaxBackground/Boss
 
 @onready var gos = $UILayer/GameOverScreen
@@ -23,61 +21,100 @@ extends Node2D
 @onready var pause_overlay: ColorRect = $UILayer/PauseOverlay
 
 var player: Node = null
-var enemy_spawn_counter := 0
-var next_wave_at := randi_range(10, 15)
-var scroll_speed := 100
+var boss: Node = null
+
 var score: int = 0
+var current_round := 3
 var boss_phase_started := false
-
-var _pet_decided := false
+var round_instance: Node = null
+var spawn_begin: Node = null
+var spawn_end: Node = null
+var enemy_spawn_counter := 0 
+var next_wave_at := randi_range(10, 15)
+var _pet_decided := false 
 var _pet_ok := false
-
-# FIX: trạng thái game over + giữ tween
-var _is_game_over := false
+var bg: ParallaxBackground = null
 var _bg_tween: Tween = null
+var _is_game_over := false 
+# Preload the scenes
 
 signal score_changed(new_score: int)
 
 func _ready() -> void:
-	# FIX: lấy player an toàn + reconnect nếu cần sau khi respawn
+	_start_round(current_round - 1)
+
+	# Player initialization
 	player = get_tree().get_first_node_in_group("Player")
 	if player:
 		if not player.killed.is_connected(_on_player_killed):
 			player.killed.connect(_on_player_killed)
 		if not player.laser_shot.is_connected(_on_player_laser_shot):
 			player.laser_shot.connect(_on_player_laser_shot)
-	else:
-		push_warning("Game: Player not found at _ready().")
 
+	_set_walkable_area(current_round)
+
+	# Initialize boss position for the round
 	var m = _spawn_minmax()
-	angel_boss.visible = false
-	if angel_boss.has_method("hold_position"):
-		angel_boss.hold_position()
-	angel_boss.global_position = Vector2((m.minx + m.maxx) * 0.5, m.miny - 200.0)
+	
+	boss.visible = false
+	if boss.has_method("hold_position"):
+			boss.hold_position()
+	boss.global_position = Vector2((m.minx + m.maxx) * 0.5, m.miny - 200.0)
 
-	# FIX: kết nối signal hộp thoại chỉ 1 lần
+	# Setup pet dialog signals
 	if not pet_dialog.confirmed.is_connected(_on_pet_pickup_dialog_confirmed):
 		pet_dialog.confirmed.connect(_on_pet_pickup_dialog_confirmed)
 	if not pet_dialog.canceled.is_connected(_on_pet_pickup_dialog_canceled):
 		pet_dialog.canceled.connect(_on_pet_pickup_dialog_canceled)
-	if not pet_dialog.close_requested.is_connected(_on_pet_pickup_dialog_canceled):
-		pet_dialog.close_requested.connect(_on_pet_pickup_dialog_canceled)
 
-	if not pet_dialog.visibility_changed.is_connected(_on_pet_dialog_visibility_changed):
-		pet_dialog.visibility_changed.connect(_on_pet_dialog_visibility_changed)
+func _start_round(round_index: int) -> void:
+	if round_instance:
+		round_instance.queue_free()
+	round_instance = rounds[round_index].instantiate()  
+	add_child(round_instance)
+	_initialize_round()
 
-func _on_pet_dialog_visibility_changed() -> void:
-	if not pet_dialog.visible and not _pet_decided:
-		_pet_ok = false
-		_pet_decided = true
-
-func _process(_delta: float) -> void:
-	# FIX: nếu game over thì dừng update nền (tránh giật tween)
-	if _is_game_over:
+func _initialize_round() -> void:
+	print("Initializing Round " + str(current_round))
+	#if current_round == 0:
+		#round_instance.get_node("WalkableAreaNode").set("walkable_area_enabled", true)
+	#elif current_round == 1:
+		#round_instance.get_node("WalkableAreaNode").set("walkable_area_enabled", true)
+	if current_round == 3:
+		spawn_begin = round_instance.get_node("Map3_ParallaxBackground/SpawnBegin")
+		spawn_end = round_instance.get_node("Map3_ParallaxBackground/SpawnEnd")
+		boss = round_instance.get_node("Map3_ParallaxBackground/Boss")
+		bg = round_instance.get_node("Map3_ParallaxBackground")  
+		print("Round 3 initialization complete!")
+	
+	player = get_tree().get_first_node_in_group("Player")
+	
+	
+func _adjust_for_round() -> void:
+	# Set specific spawn rates, enemies, and other game settings
+	if current_round == 2:  # Special conditions for round 3
+		enemyTimer.start(1.0)  # Adjust timer to be faster/slower
+		
+func _set_walkable_area(round: int) -> void:
+	var walkable_area_path = ""
+	
+	# Define the walkable area for each round
+	if round == 1:
+		walkable_area_path = "Map1_ParallaxBackground/WalkArea"  # Set path for round 1
+	elif round == 2:
+		walkable_area_path = "Map2_ParallaxBackground/WalkArea"  # Set path for round 2
+	elif round == 3:
+		walkable_area_path = "Map3_ParallaxBackground/WalkArea"  # Set path for round 3
+	else:
+		print("Invalid round for setting walkable area!")
 		return
-	bg.scroll_offset.y += scroll_speed * 0.03
-	if (bg.scroll_offset.y >= 960):
-		bg.scroll_offset.y = 0
+
+	# Set the player walkable area node path
+	var walkable_area_node = round_instance.get_node(walkable_area_path)
+	if walkable_area_node:
+		player._walk_node = walkable_area_node
+		player.set_walkable_area_enabled(true)
+
 
 # =========================================
 #            SPAWNING FUNCTIONS
@@ -177,7 +214,6 @@ func _on_pickups_spaw_timer_timeout() -> void:
 # =========================================
 
 func _on_player_killed():
-	# FIX: chặn mọi transition/tween/timer khi chết
 	_is_game_over = true
 	enemyTimer.stop()
 	pickupsTimer.stop()
@@ -216,7 +252,6 @@ func add_score(points: int) -> void:
 		round3_begin_boss_phase_gs1()
 		return
 
-	# FIX: không spawn pet nếu đang boss phase
 	if boss_phase_started:
 		return
 
@@ -238,7 +273,7 @@ func add_score(points: int) -> void:
 				pickups_container.add_child(egg)
 
 # =========================================
-#             Transition FUNCTIONS
+#             Round 3 FUNCTIONS
 # =========================================
 
 func round3_begin_boss_phase_gs1() -> void:
@@ -247,7 +282,7 @@ func round3_begin_boss_phase_gs1() -> void:
 	pickupsTimer.stop()
 	await _wait_clear_enemies_gs1()
 	
-	var momda := get_node("Map3_ParallaxBackground/Momda")
+	var momda := round_instance.get_node("Map3_ParallaxBackground/Momda")
 	
 	if momda:
 		var tw_m := create_tween()
@@ -260,7 +295,7 @@ func round3_begin_boss_phase_gs1() -> void:
 
 	_remove_walk_area_nodes()
 
-	await _summon_boss_gs1()
+	await round3_summon_boss_gs1()
 
 func _remove_walk_area_nodes() -> void:
 	var found := false
@@ -309,16 +344,16 @@ func _force_clear_enemies_gs1() -> void:
 		if l and l.is_inside_tree():
 			l.queue_free()
 
-func _summon_boss_gs1() -> void:
+func round3_summon_boss_gs1() -> void:
 	if _is_game_over: return
 	var m = _spawn_minmax()
 	var center = Vector2((m.minx + m.maxx) * 0.5, (m.miny + m.maxy))
 	var from = Vector2(center.x, m.miny - 100.0)
-	if angel_boss.has_method("gs1_intro_fly_in"):
-		await angel_boss.gs1_intro_fly_in(from, center, 1.6)
-	if angel_boss.has_method("activate_patrol"):
-		angel_boss.activate_patrol(m.minx, m.maxx)
-	angel_boss.visible = true
+	if boss.has_method("gs1_intro_fly_in"):
+		await boss.gs1_intro_fly_in(from, center, 1.6)
+	if boss.has_method("activate_patrol"):
+		boss.activate_patrol(m.minx, m.maxx)
+	boss.visible = true
 
 # =========================================
 #               PET FUNCTIONS
