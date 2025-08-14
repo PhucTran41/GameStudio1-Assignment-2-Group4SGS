@@ -1,4 +1,4 @@
-[gd_scene load_steps=44 format=3 uid="uid://ckfxl48qvgsnw"]
+[gd_scene load_steps=45 format=3 uid="uid://ckfxl48qvgsnw"]
 
 [ext_resource type="PackedScene" uid="uid://cn23rk5law4nm" path="res://scene/creep/creep.tscn" id="1_80nbo"]
 [ext_resource type="Script" uid="uid://cyk4ij8xb2o5s" path="res://scene/scripts/game.tres.gd" id="1_p1ry8"]
@@ -42,6 +42,7 @@
 [ext_resource type="Texture2D" uid="uid://cy2slm84wjll2" path="res://PNG/KeyBoards/keyboard_70.png" id="35_lip20"]
 [ext_resource type="Texture2D" uid="uid://bk08k6f4ouk54" path="res://PNG/KeyBoards/keyboard_213.png" id="39_x3x2e"]
 [ext_resource type="Texture2D" uid="uid://bioejwgqhyeli" path="res://PNG/KeyBoards/keyboard_162.png" id="40_c3n0e"]
+[ext_resource type="Script" uid="uid://b878txxld8x0v" path="res://scene/scripts/map_3_parallax_background.gd" id="40_efr1a"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_jhlss"]
 font_size = 39
@@ -54,22 +55,11 @@ pickups_scenes = Array[PackedScene]([ExtResource("4_ll5lq"), ExtResource("5_17rx
 pets_scenes = Array[PackedScene]([ExtResource("11_0halo"), ExtResource("9_he4o3"), ExtResource("10_yk3to")])
 enemy_laser_scene = ExtResource("6_0lu6w")
 
-[node name="Map3_WalkArea" type="Polygon2D" parent="."]
-visible = false
-position = Vector2(464, 511.03)
-scale = Vector2(2.42217, 2.42638)
-color = Color(1, 1, 1, 0.354)
-polygon = PackedVector2Array(-88.3505, 146.857, -126.333, 153.039, -179.591, 184.361, -181.242, 210.326, 0.412872, 207.441, 182.481, 208.677, 177.114, 176.118, 166.793, 165.403, 135.829, 158.809, 116.012, 143.972, 78.8549, 138.202, 9.90848, 66.49, -20.2298, 67.3143, -56.9737, 115.946, -66.8822, 130.371)
-
 [node name="player" parent="." groups=["Player"] instance=ExtResource("2_dbls1")]
 position = Vector2(449, 902.36)
 collision_layer = 3
 script = ExtResource("3_33cqm")
-walk_area_path = NodePath("../Map3_WalkArea")
-
-[node name="Boss" parent="." instance=ExtResource("17_i6gbm")]
-visible = false
-position = Vector2(440, 174.36)
+walk_area_path = NodePath("../Map3_ParallaxBackground/WalkArea")
 
 [node name="EnemiesContainer" type="Node" parent="."]
 
@@ -439,13 +429,27 @@ text = "Are you ready to face the final boss"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="ParallaxBackground" type="ParallaxBackground" parent="."]
+[node name="Map3_ParallaxBackground" type="ParallaxBackground" parent="."]
+script = ExtResource("40_efr1a")
 
-[node name="ParallaxLayerPurple2" type="ParallaxLayer" parent="ParallaxBackground"]
+[node name="SpawnEnd" type="Marker2D" parent="Map3_ParallaxBackground" groups=["SpawnEnd"]]
+position = Vector2(1307, 58)
+
+[node name="SpawnBegin" type="Marker2D" parent="Map3_ParallaxBackground" groups=["SpawnBegin"]]
+position = Vector2(492, 38)
+
+[node name="WalkArea" type="Polygon2D" parent="Map3_ParallaxBackground"]
+visible = false
+position = Vector2(902, 505.67)
+scale = Vector2(2.42217, 2.42638)
+color = Color(1, 1, 1, 0.354)
+polygon = PackedVector2Array(-88.3505, 146.857, -126.333, 153.039, -179.591, 184.361, -181.242, 210.326, 0.412872, 207.441, 182.481, 208.677, 177.114, 176.118, 166.793, 165.403, 135.829, 158.809, 116.012, 143.972, 78.8549, 138.202, 9.90848, 66.49, -20.2298, 67.3143, -56.9737, 115.946, -66.8822, 130.371)
+
+[node name="Map3_ParallaxLayerPurple" type="ParallaxLayer" parent="Map3_ParallaxBackground"]
 position = Vector2(438, -5.36002)
 motion_mirroring = Vector2(0, 960)
 
-[node name="Map3" type="Sprite2D" parent="ParallaxBackground/ParallaxLayerPurple2"]
+[node name="Map3" type="Sprite2D" parent="Map3_ParallaxBackground/Map3_ParallaxLayerPurple"]
 texture_repeat = 2
 position = Vector2(28, -34.64)
 scale = Vector2(2.425, 9.75599)
@@ -454,16 +458,14 @@ centered = false
 region_rect = Rect2(2, 4, 365.901, 483.161)
 region_filter_clip_enabled = true
 
-[node name="Momda" type="Sprite2D" parent="ParallaxBackground"]
+[node name="Momda" type="Sprite2D" parent="Map3_ParallaxBackground"]
 position = Vector2(902, 505.67)
 scale = Vector2(2.42217, 2.42638)
 texture = ExtResource("19_jrd6n")
 
-[node name="SpawnBegin" type="Marker2D" parent="." groups=["SpawnBegin"]]
-position = Vector2(54, 43.36)
-
-[node name="SpawnEnd" type="Marker2D" parent="." groups=["SpawnEnd"]]
-position = Vector2(869, 63.36)
+[node name="Boss" parent="Map3_ParallaxBackground" instance=ExtResource("17_i6gbm")]
+visible = false
+position = Vector2(878, 169)
 
 [connection signal="timeout" from="EnemySpawTimer" to="." method="_on_enemy_spaw_timer_timeout"]
 [connection signal="timeout" from="PickupsSpawTimer" to="." method="_on_pickups_spaw_timer_timeout"]

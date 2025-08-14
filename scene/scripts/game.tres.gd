@@ -12,10 +12,10 @@ extends Node2D
 @onready var pickups_container = $PickupsContainer
 @onready var laser_container = $LaserContainer
 
-@onready var bg = $ParallaxBackground
-@onready var spawn_begin: Node2D = $SpawnBegin
-@onready var spawn_end: Node2D = $SpawnEnd
-@onready var angel_boss: Area2D = $Boss
+@onready var bg = $Map3_ParallaxBackground
+@onready var spawn_begin: Node2D = $Map3_ParallaxBackground/SpawnBegin
+@onready var spawn_end: Node2D = $Map3_ParallaxBackground/SpawnEnd
+@onready var angel_boss: Area2D = $Map3_ParallaxBackground/Boss
 
 @onready var gos = $UILayer/GameOverScreen
 @onready var pickup_announcement: Label = $UILayer/PickupAnnouncement
@@ -48,10 +48,6 @@ func _ready() -> void:
 			player.laser_shot.connect(_on_player_laser_shot)
 	else:
 		push_warning("Game: Player not found at _ready().")
-
-	# KHÔNG gọi transition ngay khi start (tạo race khi chết sớm)
-	# await get_tree().create_timer(2.0).timeout
-	# transition_to_boss_background()
 
 	var m = _spawn_minmax()
 	angel_boss.visible = false
@@ -215,9 +211,9 @@ func add_score(points: int) -> void:
 	emit_signal("score_changed", score)
 
 	# FIX: debounce boss phase
-	if not boss_phase_started and score >= 100:
+	if not boss_phase_started and score >= 1:
 		boss_phase_started = true
-		_begin_boss_phase_gs1()
+		round3_begin_boss_phase_gs1()
 		return
 
 	# FIX: không spawn pet nếu đang boss phase
@@ -245,40 +241,20 @@ func add_score(points: int) -> void:
 #             Transition FUNCTIONS
 # =========================================
 
-func transition_to_boss_background() -> void:
-	# FIX: lấy node an toàn, thoát nếu thiếu (tránh lỗi Node not found)
-	var purple_sprite := get_node_or_null("ParallaxBackground/ParallaxLayerPurple/Purple")
-	var blue_sprite   := get_node_or_null("ParallaxBackground/ParallaxLayerBlue/Blue")
-	if purple_sprite == null or blue_sprite == null:
-		push_warning("Boss BG transition: required layers missing, abort.")
-		return
-	if _is_game_over or !is_inside_tree():
-		return
-
-	# Tạo tween sau khi chắc chắn có node
-	if _bg_tween and _bg_tween.is_valid():
-		_bg_tween.kill()
-	_bg_tween = create_tween()
-	if _bg_tween == null:
-		return
-	_bg_tween.tween_property(blue_sprite, "modulate:a", 1.0, 0.5)
-	_bg_tween.tween_property(purple_sprite, "modulate:a", 0.0, 0.5)
-
-func _begin_boss_phase_gs1() -> void:
+func round3_begin_boss_phase_gs1() -> void:
 	if _is_game_over: return
 	enemyTimer.stop()
 	pickupsTimer.stop()
-	transition_to_boss_background()
 	await _wait_clear_enemies_gs1()
-
-	var momda := get_node_or_null("ParallaxBackground/Momda")
+	
+	var momda := get_node("Map3_ParallaxBackground/Momda")
+	
 	if momda:
 		var tw_m := create_tween()
 		tw_m.tween_property(momda, "position:y", momda.position.y + 600.0, 2) \
 			.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 		await tw_m.finished
 		momda.visible = false
-
 	if player and player.has_method("set_walk_area_enabled"):
 		player.set_walk_area_enabled(false)
 

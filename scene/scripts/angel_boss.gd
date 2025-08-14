@@ -224,9 +224,7 @@ func handle_shooting_bullets_state(delta: float):
 		fire_bullets()
 
 func handle_charging_beam_state(delta: float):
-	# Stop moving and prepare beam (no velocity for Area2D)
 	print("Charging beam... ", BEAM_CHARGE_TIME - state_timer, " seconds left")
-	# You can add visual effects here later
 
 func handle_firing_beam_state(delta: float):
 	# Stay still and fire beam (no velocity for Area2D)

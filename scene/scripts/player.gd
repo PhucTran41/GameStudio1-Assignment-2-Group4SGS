@@ -190,20 +190,20 @@ func start_auto_shoot() -> void:
 
 func shoot() -> void:
 	var scene_to_emit: PackedScene = explosive_laser_scene if (explosive_rounds and explosive_laser_scene != null) else laser_scene
-	# Phoenix fan 3 tia ±8°
 	if multi_beam > 1:
-		var base_dir := Vector2(0, -1)
-		var a := deg_to_rad(8.0)
-		var dirs := [base_dir.rotated(-a), base_dir, base_dir.rotated(a)]
-		var offs := [Vector2(-6, 0), Vector2(0, 0), Vector2(6, 0)]
+		var base_dir := Vector2(0, -1) 
+		var angle_variation := deg_to_rad(12.0)  
+		var directions := [base_dir.rotated(-angle_variation), base_dir, base_dir.rotated(angle_variation)]
+		var offsets := [Vector2(-15, 0), Vector2(0, 0), Vector2(15, 0)]  
+
 		for i in range(3):
-			laser_shot.emit(scene_to_emit, muzzle.global_position + offs[i])
-			laser_shot_ex.emit(scene_to_emit, muzzle.global_position + offs[i], dirs[i])
+			var start_pos = muzzle.global_position + offsets[i] 
+			laser_shot.emit(scene_to_emit, start_pos)
+			laser_shot_ex.emit(scene_to_emit, start_pos, directions[i])  
 		return
 
 	laser_shot.emit(scene_to_emit, muzzle.global_position)
 	laser_shot_ex.emit(scene_to_emit, muzzle.global_position, Vector2(0, -1))
-
 # =======================
 #         HEALTH
 # =======================
