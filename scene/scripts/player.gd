@@ -176,6 +176,9 @@ func reload_walk_polygon() -> void:
 # =======================
 #       SHOOTING
 # =======================
+func stop_auto_shoot() -> void:
+	auto_shoot_enabled = !auto_shoot_enabled
+	
 func start_auto_shoot() -> void:
 	if auto_shoot_enabled and !shoot_cd:
 		shoot_cd = true

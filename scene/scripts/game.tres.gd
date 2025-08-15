@@ -153,6 +153,9 @@ func _on_player_move_finished() -> void:
 	_adjust_for_round() 
 	
 func on_boss_round_killed():
+	
+	player.stop_auto_shoot()
+	
 	if current_round == 3:
 		print('YOU ARE VICTORY!!!')
 		
@@ -290,7 +293,7 @@ func add_score(points: int) -> void:
 	score += points
 	emit_signal("score_changed", score)
 
-	if not boss_phase_started and score >= 150 and current_round == 2: 
+	if not boss_phase_started and score >= 2 and current_round == 2: 
 		boss_phase_started = true
 		round2_begin_boss_phase_gs1()
 		return 
@@ -329,7 +332,7 @@ func round3_begin_boss_phase_gs1() -> void:
 	enemyTimer.stop()
 	pickupsTimer.stop()
 	await _wait_clear_enemies_gs1()
-	
+		
 	var momda := round_instance.get_node("Map3_ParallaxBackground/Momda")
 	
 	if momda:
@@ -340,6 +343,7 @@ func round3_begin_boss_phase_gs1() -> void:
 		momda.visible = false
 	if player and player.has_method("set_walk_area_enabled"):
 		player.set_walk_area_enabled(false)
+		player.stop_auto_shoot()
 
 	_remove_walk_area_nodes()
 
@@ -412,9 +416,10 @@ func round2_begin_boss_phase_gs1() -> void:
 	enemyTimer.stop()
 	pickupsTimer.stop()
 	await _wait_clear_enemies_gs1()
-
+	
 	# Move player to the boss area (along the X-axis)
 	var player_tween = create_tween()
+	player.stop_auto_shoot()
 	var middle_x = (spawn_begin.global_position.x + spawn_end.global_position.x) / 2
 	player_tween.tween_property(player, "global_position", Vector2(middle_x, player.global_position.y), 3.0)
 	player_tween.finished.connect(Callable(self, "_on_player_movement_finished"))
