@@ -1,9 +1,301 @@
-[gd_scene load_steps=5 format=3 uid="uid://dkv3rciures3u"]
+[gd_scene load_steps=49 format=3 uid="uid://dkv3rciures3u"]
 
 [ext_resource type="Script" uid="uid://v35r1qu0m32g" path="res://scene/scripts/Round2.gd" id="1_f7tq3"]
-[ext_resource type="Texture2D" uid="uid://dqig4158cca7s" path="res://PNG/Asset/Map_3_Background.png" id="2_6470u"]
-[ext_resource type="Texture2D" uid="uid://c2to774bvckfb" path="res://PNG/Asset/Map 3 (1)-Photoroom.png" id="3_hcloo"]
+[ext_resource type="Texture2D" uid="uid://bxih0jxgdo424" path="res://PNG/Map_Asset/water animation (1).png" id="3_f7tq3"]
+[ext_resource type="Texture2D" uid="uid://csxbnd468i5wh" path="res://PNG/Asset/tentacle_throw-Sheet.png" id="4_6470u"]
 [ext_resource type="PackedScene" uid="uid://b0mibfvnvoiip" path="res://scene/angel_boss.tscn" id="4_da6ww"]
+[ext_resource type="Script" uid="uid://bbki01gb07y5l" path="res://scene/scripts/map_2_tentacle.gd" id="4_hcloo"]
+[ext_resource type="Texture2D" uid="uid://das8024r44e4p" path="res://PNG/Asset/tentacle_idle-Sheet.png" id="5_hcloo"]
+[ext_resource type="Texture2D" uid="uid://dpsagobexk23g" path="res://PNG/Map_Asset/Map 2.png" id="7_da6ww"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6470u"]
+atlas = ExtResource("3_f7tq3")
+region = Rect2(0, 0, 1450, 2560)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hcloo"]
+atlas = ExtResource("3_f7tq3")
+region = Rect2(1450, 0, 1450, 2560)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_da6ww"]
+atlas = ExtResource("3_f7tq3")
+region = Rect2(2900, 0, 1450, 2560)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a3eux"]
+atlas = ExtResource("3_f7tq3")
+region = Rect2(4350, 0, 1450, 2560)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ckmpq"]
+atlas = ExtResource("3_f7tq3")
+region = Rect2(5800, 0, 1450, 2560)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l36rx"]
+atlas = ExtResource("3_f7tq3")
+region = Rect2(7250, 0, 1450, 2560)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_um1ri"]
+atlas = ExtResource("3_f7tq3")
+region = Rect2(8700, 0, 1450, 2560)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r6t7u"]
+atlas = ExtResource("3_f7tq3")
+region = Rect2(10150, 0, 1450, 2560)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5husd"]
+atlas = ExtResource("3_f7tq3")
+region = Rect2(11600, 0, 1450, 2560)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5g3in"]
+atlas = ExtResource("3_f7tq3")
+region = Rect2(13050, 0, 1450, 2560)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3rr61"]
+atlas = ExtResource("3_f7tq3")
+region = Rect2(14500, 0, 1450, 2560)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hfky7"]
+atlas = ExtResource("3_f7tq3")
+region = Rect2(15950, 0, 1450, 2560)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_inoc0"]
+atlas = ExtResource("3_f7tq3")
+region = Rect2(17400, 0, 1450, 2560)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ha0l1"]
+atlas = ExtResource("3_f7tq3")
+region = Rect2(18850, 0, 1450, 2560)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v0i46"]
+atlas = ExtResource("3_f7tq3")
+region = Rect2(20300, 0, 1450, 2560)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yqraa"]
+atlas = ExtResource("3_f7tq3")
+region = Rect2(21750, 0, 1450, 2560)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_jn7e2"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6470u")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hcloo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_da6ww")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a3eux")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ckmpq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l36rx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_um1ri")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r6t7u")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5husd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5g3in")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3rr61")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hfky7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_inoc0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ha0l1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v0i46")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yqraa")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": true,
+"name": &"new_animation",
+"speed": 5.0
+}]
+
+[sub_resource type="Animation" id="Animation_4dxtj"]
+resource_name = "new_animation"
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_qc21b"]
+_data = {
+&"new_animation": SubResource("Animation_4dxtj")
+}
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jn7e2"]
+atlas = ExtResource("4_6470u")
+region = Rect2(0, 0, 960, 960)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4dxtj"]
+atlas = ExtResource("4_6470u")
+region = Rect2(960, 0, 960, 960)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qc21b"]
+atlas = ExtResource("4_6470u")
+region = Rect2(1920, 0, 960, 960)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mjg35"]
+atlas = ExtResource("4_6470u")
+region = Rect2(2880, 0, 960, 960)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_684xh"]
+atlas = ExtResource("4_6470u")
+region = Rect2(3840, 0, 960, 960)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lrphf"]
+atlas = ExtResource("4_6470u")
+region = Rect2(4800, 0, 960, 960)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a6ucy"]
+atlas = ExtResource("4_6470u")
+region = Rect2(5760, 0, 960, 960)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5mwij"]
+atlas = ExtResource("4_6470u")
+region = Rect2(6720, 0, 960, 960)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yy2bt"]
+atlas = ExtResource("4_6470u")
+region = Rect2(7680, 0, 960, 960)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b153p"]
+atlas = ExtResource("4_6470u")
+region = Rect2(8640, 0, 960, 960)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2rwqy"]
+atlas = ExtResource("4_6470u")
+region = Rect2(9600, 0, 960, 960)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_38ihj"]
+atlas = ExtResource("4_6470u")
+region = Rect2(10560, 0, 960, 960)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jnr4b"]
+atlas = ExtResource("5_hcloo")
+region = Rect2(0, 0, 480, 480)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qfnix"]
+atlas = ExtResource("5_hcloo")
+region = Rect2(480, 0, 480, 480)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w813i"]
+atlas = ExtResource("5_hcloo")
+region = Rect2(960, 0, 480, 480)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3kr4r"]
+atlas = ExtResource("5_hcloo")
+region = Rect2(1440, 0, 480, 480)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1mgha"]
+atlas = ExtResource("5_hcloo")
+region = Rect2(1920, 0, 480, 480)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xvqa2"]
+atlas = ExtResource("5_hcloo")
+region = Rect2(2400, 0, 480, 480)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8eldv"]
+atlas = ExtResource("5_hcloo")
+region = Rect2(2880, 0, 480, 480)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_62mvo"]
+atlas = ExtResource("5_hcloo")
+region = Rect2(3360, 0, 480, 480)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_tw6wd"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jn7e2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4dxtj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qc21b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mjg35")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_684xh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lrphf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a6ucy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5mwij")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yy2bt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b153p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2rwqy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_38ihj")
+}],
+"loop": true,
+"name": &"attack",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jnr4b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qfnix")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w813i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3kr4r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1mgha")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xvqa2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8eldv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_62mvo")
+}],
+"loop": true,
+"name": &"holding",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_hcloo"]
+radius = 71.5681
 
 [node name="Round2" type="Node2D"]
 
@@ -17,30 +309,122 @@ position = Vector2(1307, 58)
 position = Vector2(492, 38)
 
 [node name="WalkArea" type="Polygon2D" parent="Map2_ParallaxBackground"]
-visible = false
-position = Vector2(902, 505.67)
-scale = Vector2(2.42217, 2.42638)
+position = Vector2(905.623, 752.789)
+scale = Vector2(2.33739, 1.02346)
 color = Color(1, 1, 1, 0.354)
-polygon = PackedVector2Array(-88.3505, 146.857, -126.333, 153.039, -179.591, 184.361, -181.242, 210.326, 0.412872, 207.441, 182.481, 208.677, 177.114, 176.118, 166.793, 165.403, 135.829, 158.809, 116.012, 143.972, 78.8549, 138.202, 9.90848, 66.49, -20.2298, 67.3143, -56.9737, 115.946, -66.8822, 130.371)
+polygon = PackedVector2Array(1.23282, 54.8571, -182.097, 64.241, -183.805, 201.485, -181.238, 195.622, 0.589325, 181.943, 94.7115, 183.898, 183.272, 204.416, 184.574, 137.407, 184.155, 140.175, 185.411, 133.947, 184.574, 67.5206, 2.15082, 52.6769, 1.15082, 53.677, 1.15082, 50.677, 3.15082, 53.677)
 
-[node name="Map3_ParallaxLayerPurple" type="ParallaxLayer" parent="Map2_ParallaxBackground"]
+[node name="Map2_ParallaxLayerPurple" type="ParallaxLayer" parent="Map2_ParallaxBackground"]
 position = Vector2(438, -5.36002)
 motion_mirroring = Vector2(0, 960)
 
-[node name="Map3" type="Sprite2D" parent="Map2_ParallaxBackground/Map3_ParallaxLayerPurple"]
-texture_repeat = 2
-position = Vector2(28, -34.64)
-scale = Vector2(2.425, 9.75599)
-texture = ExtResource("2_6470u")
-centered = false
-region_rect = Rect2(2, 4, 365.901, 483.161)
-region_filter_clip_enabled = true
+[node name="Map2" type="Sprite2D" parent="Map2_ParallaxBackground/Map2_ParallaxLayerPurple"]
+position = Vector2(903, 521.968)
+scale = Vector2(0.608333, 0.412525)
 
-[node name="Momda" type="Sprite2D" parent="Map2_ParallaxBackground"]
-position = Vector2(902, 505.67)
-scale = Vector2(2.42217, 2.42638)
-texture = ExtResource("3_hcloo")
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Map2_ParallaxBackground/Map2_ParallaxLayerPurple/Map2"]
+position = Vector2(-718.357, 2323.23)
+scale = Vector2(1.00789, 2.79156)
+sprite_frames = SubResource("SpriteFrames_jn7e2")
+autoplay = "default"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Map2_ParallaxBackground/Map2_ParallaxLayerPurple/Map2"]
+libraries = {
+&"": SubResource("AnimationLibrary_qc21b")
+}
+autoplay = "new_animation"
+
+[node name="Map2_Tentacle3" type="Area2D" parent="Map2_ParallaxBackground/Map2_ParallaxLayerPurple"]
+position = Vector2(1087, 971.36)
+script = ExtResource("4_hcloo")
+
+[node name="Tentacle_AnimatedSprite2D" type="AnimatedSprite2D" parent="Map2_ParallaxBackground/Map2_ParallaxLayerPurple/Map2_Tentacle3"]
+position = Vector2(-408.5, -460.987)
+scale = Vector2(0.427083, 0.333389)
+sprite_frames = SubResource("SpriteFrames_tw6wd")
+animation = &"holding"
+frame_progress = 0.425629
+
+[node name="Tentacle_AnimationPlayer" type="AnimationPlayer" parent="Map2_ParallaxBackground/Map2_ParallaxLayerPurple/Map2_Tentacle3"]
+
+[node name="Tantacle_CollisionShape2D" type="CollisionShape2D" parent="Map2_ParallaxBackground/Map2_ParallaxLayerPurple/Map2_Tentacle3"]
+position = Vector2(-409, -415)
+shape = SubResource("CircleShape2D_hcloo")
+
+[node name="Map2_Tentacle" type="Area2D" parent="Map2_ParallaxBackground/Map2_ParallaxLayerPurple"]
+position = Vector2(606, 787.36)
+script = ExtResource("4_hcloo")
+
+[node name="Tentacle_AnimatedSprite2D" type="AnimatedSprite2D" parent="Map2_ParallaxBackground/Map2_ParallaxLayerPurple/Map2_Tentacle"]
+position = Vector2(-407, -423)
+scale = Vector2(0.427083, 0.333389)
+sprite_frames = SubResource("SpriteFrames_tw6wd")
+animation = &"attack"
+
+[node name="Tentacle_AnimationPlayer" type="AnimationPlayer" parent="Map2_ParallaxBackground/Map2_ParallaxLayerPurple/Map2_Tentacle"]
+
+[node name="Tantacle_CollisionShape2D" type="CollisionShape2D" parent="Map2_ParallaxBackground/Map2_ParallaxLayerPurple/Map2_Tentacle"]
+position = Vector2(-411, -412)
+shape = SubResource("CircleShape2D_hcloo")
+
+[node name="Map2_Tentacle2" type="Area2D" parent="Map2_ParallaxBackground/Map2_ParallaxLayerPurple"]
+position = Vector2(719, 1234.36)
+script = ExtResource("4_hcloo")
+
+[node name="Tentacle_AnimatedSprite2D" type="AnimatedSprite2D" parent="Map2_ParallaxBackground/Map2_ParallaxLayerPurple/Map2_Tentacle2"]
+position = Vector2(-408.5, -460.987)
+scale = Vector2(0.427083, 0.333389)
+sprite_frames = SubResource("SpriteFrames_tw6wd")
+animation = &"holding"
+frame_progress = 0.425629
+
+[node name="Tentacle_AnimationPlayer" type="AnimationPlayer" parent="Map2_ParallaxBackground/Map2_ParallaxLayerPurple/Map2_Tentacle2"]
+
+[node name="Tantacle_CollisionShape2D" type="CollisionShape2D" parent="Map2_ParallaxBackground/Map2_ParallaxLayerPurple/Map2_Tentacle2"]
+position = Vector2(-409, -415)
+shape = SubResource("CircleShape2D_hcloo")
+
+[node name="Map2_Tentacle4" type="Area2D" parent="Map2_ParallaxBackground/Map2_ParallaxLayerPurple"]
+position = Vector2(998, 602.36)
+script = ExtResource("4_hcloo")
+
+[node name="Tentacle_AnimatedSprite2D" type="AnimatedSprite2D" parent="Map2_ParallaxBackground/Map2_ParallaxLayerPurple/Map2_Tentacle4"]
+position = Vector2(-408.5, -460.987)
+scale = Vector2(0.427083, 0.333389)
+sprite_frames = SubResource("SpriteFrames_tw6wd")
+animation = &"holding"
+frame_progress = 0.425629
+
+[node name="Tentacle_AnimationPlayer" type="AnimationPlayer" parent="Map2_ParallaxBackground/Map2_ParallaxLayerPurple/Map2_Tentacle4"]
+
+[node name="Tantacle_CollisionShape2D" type="CollisionShape2D" parent="Map2_ParallaxBackground/Map2_ParallaxLayerPurple/Map2_Tentacle4"]
+position = Vector2(-409, -415)
+shape = SubResource("CircleShape2D_hcloo")
 
 [node name="Boss" parent="Map2_ParallaxBackground" instance=ExtResource("4_da6ww")]
-visible = false
 position = Vector2(878, 169)
+
+[node name="Map2_BossPhase" type="Node2D" parent="Map2_ParallaxBackground"]
+
+[node name="Sprite2D" type="Sprite2D" parent="Map2_ParallaxBackground/Map2_BossPhase"]
+position = Vector2(908, 526)
+scale = Vector2(0.620833, 0.416406)
+texture = ExtResource("7_da6ww")
+
+[connection signal="area_shape_entered" from="Map2_ParallaxBackground/Map2_ParallaxLayerPurple/Map2_Tentacle3" to="Map2_ParallaxBackground/Map2_ParallaxLayerPurple/Map2_Tentacle3" method="_on_area_shape_entered"]
+[connection signal="body_entered" from="Map2_ParallaxBackground/Map2_ParallaxLayerPurple/Map2_Tentacle3" to="Map2_ParallaxBackground/Map2_ParallaxLayerPurple/Map2_Tentacle3" method="_on_body_entered"]
+[connection signal="body_exited" from="Map2_ParallaxBackground/Map2_ParallaxLayerPurple/Map2_Tentacle3" to="Map2_ParallaxBackground/Map2_ParallaxLayerPurple/Map2_Tentacle3" method="_on_body_exited"]
+[connection signal="body_shape_entered" from="Map2_ParallaxBackground/Map2_ParallaxLayerPurple/Map2_Tentacle3" to="Map2_ParallaxBackground/Map2_ParallaxLayerPurple/Map2_Tentacle3" method="_on_body_shape_entered"]
+[connection signal="area_shape_entered" from="Map2_ParallaxBackground/Map2_ParallaxLayerPurple/Map2_Tentacle" to="Map2_ParallaxBackground/Map2_ParallaxLayerPurple/Map2_Tentacle" method="_on_area_shape_entered"]
+[connection signal="body_entered" from="Map2_ParallaxBackground/Map2_ParallaxLayerPurple/Map2_Tentacle" to="Map2_ParallaxBackground/Map2_ParallaxLayerPurple/Map2_Tentacle" method="_on_body_entered"]
+[connection signal="body_exited" from="Map2_ParallaxBackground/Map2_ParallaxLayerPurple/Map2_Tentacle" to="Map2_ParallaxBackground/Map2_ParallaxLayerPurple/Map2_Tentacle" method="_on_body_exited"]
+[connection signal="body_shape_entered" from="Map2_ParallaxBackground/Map2_ParallaxLayerPurple/Map2_Tentacle" to="Map2_ParallaxBackground/Map2_ParallaxLayerPurple/Map2_Tentacle" method="_on_body_shape_entered"]
+[connection signal="area_shape_entered" from="Map2_ParallaxBackground/Map2_ParallaxLayerPurple/Map2_Tentacle2" to="Map2_ParallaxBackground/Map2_ParallaxLayerPurple/Map2_Tentacle2" method="_on_area_shape_entered"]
+[connection signal="body_entered" from="Map2_ParallaxBackground/Map2_ParallaxLayerPurple/Map2_Tentacle2" to="Map2_ParallaxBackground/Map2_ParallaxLayerPurple/Map2_Tentacle2" method="_on_body_entered"]
+[connection signal="body_exited" from="Map2_ParallaxBackground/Map2_ParallaxLayerPurple/Map2_Tentacle2" to="Map2_ParallaxBackground/Map2_ParallaxLayerPurple/Map2_Tentacle2" method="_on_body_exited"]
+[connection signal="body_shape_entered" from="Map2_ParallaxBackground/Map2_ParallaxLayerPurple/Map2_Tentacle2" to="Map2_ParallaxBackground/Map2_ParallaxLayerPurple/Map2_Tentacle2" method="_on_body_shape_entered"]
+[connection signal="animation_finished" from="Map2_ParallaxBackground/Map2_ParallaxLayerPurple/Map2_Tentacle2/Tentacle_AnimatedSprite2D" to="Map2_ParallaxBackground/Map2_ParallaxLayerPurple/Map2_Tentacle" method="_on_tentacle_animated_sprite_2d_animation_finished"]
+[connection signal="area_shape_entered" from="Map2_ParallaxBackground/Map2_ParallaxLayerPurple/Map2_Tentacle4" to="Map2_ParallaxBackground/Map2_ParallaxLayerPurple/Map2_Tentacle4" method="_on_area_shape_entered"]
+[connection signal="body_entered" from="Map2_ParallaxBackground/Map2_ParallaxLayerPurple/Map2_Tentacle4" to="Map2_ParallaxBackground/Map2_ParallaxLayerPurple/Map2_Tentacle4" method="_on_body_entered"]
+[connection signal="body_exited" from="Map2_ParallaxBackground/Map2_ParallaxLayerPurple/Map2_Tentacle4" to="Map2_ParallaxBackground/Map2_ParallaxLayerPurple/Map2_Tentacle4" method="_on_body_exited"]
+[connection signal="body_shape_entered" from="Map2_ParallaxBackground/Map2_ParallaxLayerPurple/Map2_Tentacle4" to="Map2_ParallaxBackground/Map2_ParallaxLayerPurple/Map2_Tentacle4" method="_on_body_shape_entered"]

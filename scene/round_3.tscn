@@ -45,5 +45,4 @@ scale = Vector2(2.42217, 2.42638)
 texture = ExtResource("3_hsw5t")
 
 [node name="Boss" parent="Map3_ParallaxBackground" instance=ExtResource("4_5b86u")]
-visible = false
 position = Vector2(878, 169)

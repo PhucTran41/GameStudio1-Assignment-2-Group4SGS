@@ -24,11 +24,13 @@ var player: Node = null
 var boss: Node = null
 
 var score: int = 0
-var current_round := 3
+var current_round := 2
 var boss_phase_started := false
 var round_instance: Node = null
 var spawn_begin: Node = null
 var spawn_end: Node = null
+var round2_boss_phase: Node = null
+var	round2_normal_phase: ParallaxLayer = null
 var enemy_spawn_counter := 0 
 var next_wave_at := randi_range(10, 15)
 var _pet_decided := false 
@@ -50,10 +52,10 @@ func _ready() -> void:
 			player.killed.connect(_on_player_killed)
 		if not player.laser_shot.is_connected(_on_player_laser_shot):
 			player.laser_shot.connect(_on_player_laser_shot)
+	
+	if current_round == 3:
+		_set_walkable_area(current_round)
 
-	_set_walkable_area(current_round)
-
-	# Initialize boss position for the round
 	var m = _spawn_minmax()
 	
 	boss.visible = false
@@ -76,10 +78,18 @@ func _start_round(round_index: int) -> void:
 
 func _initialize_round() -> void:
 	print("Initializing Round " + str(current_round))
-	#if current_round == 0:
-		#round_instance.get_node("WalkableAreaNode").set("walkable_area_enabled", true)
-	#elif current_round == 1:
-		#round_instance.get_node("WalkableAreaNode").set("walkable_area_enabled", true)
+	if current_round == 1:
+		round_instance.get_node("WalkableAreaNode").set("walkable_area_enabled", true)
+	elif current_round == 2:
+		spawn_begin = round_instance.get_node("Map2_ParallaxBackground/SpawnBegin")
+		spawn_end = round_instance.get_node("Map2_ParallaxBackground/SpawnEnd")
+		boss = round_instance.get_node("Map2_ParallaxBackground/Boss")
+		bg = round_instance.get_node("Map2_ParallaxBackground")  
+		round2_normal_phase = round_instance.get_node("Map2_ParallaxBackground/Map2_ParallaxLayerPurple")  
+		round2_boss_phase = round_instance.get_node("Map2_ParallaxBackground/Map2_BossPhase")  
+		round2_boss_phase.visible = false
+		print("Round 2 initialization complete!")
+		
 	if current_round == 3:
 		spawn_begin = round_instance.get_node("Map3_ParallaxBackground/SpawnBegin")
 		spawn_end = round_instance.get_node("Map3_ParallaxBackground/SpawnEnd")
@@ -246,8 +256,12 @@ func add_score(points: int) -> void:
 	score += points
 	emit_signal("score_changed", score)
 
-	# FIX: debounce boss phase
-	if not boss_phase_started and score >= 1:
+	if not boss_phase_started and score >= 1 and current_round == 2: 
+		boss_phase_started = true
+		round2_begin_boss_phase_gs1()
+		return 
+
+	if not boss_phase_started and score >= 500 and current_round == 3: 
 		boss_phase_started = true
 		round3_begin_boss_phase_gs1()
 		return
@@ -354,6 +368,57 @@ func round3_summon_boss_gs1() -> void:
 	if boss.has_method("activate_patrol"):
 		boss.activate_patrol(m.minx, m.maxx)
 	boss.visible = true
+
+# =========================================
+#             Round 2 FUNCTIONS
+# =========================================
+
+func round2_begin_boss_phase_gs1() -> void:
+	if _is_game_over: return
+	enemyTimer.stop()
+	pickupsTimer.stop()
+	await _wait_clear_enemies_gs1()
+
+	# Move player to the boss area (along the X-axis)
+	var player_tween = create_tween()
+	var middle_x = (spawn_begin.global_position.x + spawn_end.global_position.x) / 2
+	player_tween.tween_property(player, "global_position", Vector2(middle_x, player.global_position.y), 3.0)
+	player_tween.finished.connect(Callable(self, "_on_player_movement_finished"))
+
+# Called when the player reaches the target position (boss area)
+func _on_player_movement_finished() -> void:
+	# Fade out the normal phase
+	var fade_out_tween = create_tween()
+	fade_out_tween.tween_property(round2_normal_phase, "modulate:a", 0.0, 1.0)
+	fade_out_tween.set_trans(Tween.TRANS_SINE)  # Sine transition
+	fade_out_tween.set_ease(Tween.EASE_IN_OUT)  # In-Out easing
+	fade_out_tween.finished.connect(Callable(self, "_on_fade_out_finished"))
+
+	# Move the walkable area upwards to follow the player
+	var walkable_area_tween = create_tween()
+	walkable_area_tween.tween_property(player._walk_node, "global_position:y", spawn_begin.global_position.y + 200, 3.0)
+
+func _on_fade_out_finished() -> void:
+	# Fade in the boss phase
+	var fade_in_tween = create_tween()
+	fade_in_tween.tween_property(round2_boss_phase, "modulate:a", 1.0, 1.0)
+	fade_in_tween.set_trans(Tween.TRANS_SINE)
+	fade_in_tween.set_ease(Tween.EASE_IN_OUT)    
+	fade_in_tween.finished.connect(Callable(self, "_on_fade_in_finished"))
+
+func _on_fade_in_finished() -> void:
+	round2_normal_phase.visible = false
+	round2_boss_phase.visible = true
+	
+	# Enable the boss phase's walkable area
+	_set_walkable_area(2)
+	player.set_walkable_area_enabled(true)
+
+	# Activate the boss and make it visible
+	boss.visible = true
+	boss.activate_patrol(spawn_begin.global_position.x - 200, spawn_end.global_position.x + 200)
+	print("Boss phase started!")
+
 
 # =========================================
 #               PET FUNCTIONS
