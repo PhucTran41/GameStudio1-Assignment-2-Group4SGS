@@ -92,7 +92,6 @@ signal healthChanged
 signal laser_shot(laser_scene: PackedScene, location: Vector2)
 signal laser_shot_ex(laser_scene: PackedScene, location: Vector2, dir: Vector2)
 signal request_spawn_rate_multiplier(mult: float)
-# Giữ nguyên signature để không vỡ UI đang nghe
 signal power_timers_changed(phoenix_time: float, dragon_time: float, horse_time: float)
 
 # =======================
@@ -164,7 +163,6 @@ func _process(delta: float) -> void:
 
 func set_walkable_area_enabled(on: bool) -> void:
 	_walk_enabled = on
-	print(_walk_node)
 	_reload_walk_polygon()
 
 func reload_walk_polygon() -> void:

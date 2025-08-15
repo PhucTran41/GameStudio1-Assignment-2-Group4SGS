@@ -11,7 +11,6 @@ func _on_visible_on_screen_enabler_2d_screen_exited() -> void:  # Fixed: _ not *
 func _on_area_entered(area: Area2D) -> void:  # Changed from body_entered to area_entered
 	# Check if it's the player
 	if area.has_method("apply_damage"):  # Safe check
-		print("Creep laser hit player!")
 		if area.has_method("add_shield") and area.shield > 0:
 			area.add_shield(-1)  # reduce shield by 1
 		else:
@@ -20,7 +19,6 @@ func _on_area_entered(area: Area2D) -> void:  # Changed from body_entered to are
 	
 	# Also check for player lasers (destroy both projectiles)
 	elif area.scene_file_path == "res://scene/player_laser.tscn":
-		print("Creep laser destroyed by player laser!")
 		queue_free()
 
 func _on_body_entered(body: Node2D) -> void:  # Keep as backup

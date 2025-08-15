@@ -17,9 +17,7 @@ func _ready() -> void:
 	body_entered.connect(_on_body_entered)
 
 func _physics_process(delta: float) -> void:
-	# fall
 	global_position.y += fall_speed * delta
-	# distance fallback in case body_entered/layers are off
 	if not _picked and player and player.global_position.distance_to(global_position) <= pickup_radius:
 		_on_body_entered(player)
 
@@ -28,7 +26,6 @@ func _on_body_entered(body: Node2D) -> void:
 		return
 	_picked = true
 
-	# stop retriggers + hide immediately
 	set_deferred("monitoring", false)
 	if has_node("CollisionShape2D"):
 		$CollisionShape2D.set_deferred("disabled", true)

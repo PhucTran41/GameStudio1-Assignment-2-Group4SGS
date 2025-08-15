@@ -15,5 +15,4 @@ func _ready() -> void:
 		push_warning("HealthBar: player not found. Check group 'Player' or scene order.")
 
 func _on_health_changed() -> void:
-	print(player.health)
 	value = float(player.health) / float(player.max_health) * 100.0

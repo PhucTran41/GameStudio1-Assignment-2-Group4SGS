@@ -77,33 +77,44 @@ func _start_round(round_index: int) -> void:
 	_initialize_round()
 
 func _initialize_round() -> void:
-	print("Initializing Round " + str(current_round))
 	if current_round == 1:
 		round_instance.get_node("WalkableAreaNode").set("walkable_area_enabled", true)
+		
 	elif current_round == 2:
 		spawn_begin = round_instance.get_node("Map2_ParallaxBackground/SpawnBegin")
 		spawn_end = round_instance.get_node("Map2_ParallaxBackground/SpawnEnd")
-		boss = round_instance.get_node("Map2_ParallaxBackground/Boss")
+		boss = round_instance.get_node("Boss")
 		bg = round_instance.get_node("Map2_ParallaxBackground")  
 		round2_normal_phase = round_instance.get_node("Map2_ParallaxBackground/Map2_ParallaxLayerPurple")  
 		round2_boss_phase = round_instance.get_node("Map2_ParallaxBackground/Map2_BossPhase")  
 		round2_boss_phase.visible = false
-		print("Round 2 initialization complete!")
-		
+
+		if boss:
+			if not boss.killed.is_connected(on_boss_round_killed):
+				boss.killed.connect(on_boss_round_killed)		
+			
 	if current_round == 3:
 		spawn_begin = round_instance.get_node("Map3_ParallaxBackground/SpawnBegin")
 		spawn_end = round_instance.get_node("Map3_ParallaxBackground/SpawnEnd")
 		boss = round_instance.get_node("Map3_ParallaxBackground/Boss")
+		boss.visible = false
 		bg = round_instance.get_node("Map3_ParallaxBackground")  
-		print("Round 3 initialization complete!")
-	
+		_set_walkable_area(3)
+		
+		if boss:
+			if not boss.killed.is_connected(on_boss_round_killed):
+				boss.killed.connect(on_boss_round_killed)		
+			
+				
 	player = get_tree().get_first_node_in_group("Player")
 	
 	
 func _adjust_for_round() -> void:
-	# Set specific spawn rates, enemies, and other game settings
-	if current_round == 2:  # Special conditions for round 3
-		enemyTimer.start(1.0)  # Adjust timer to be faster/slower
+	if current_round == 2: 
+		enemyTimer.start(1.0) 
+		
+	if current_round == 3: 
+		enemyTimer.start(2.0) 
 		
 func _set_walkable_area(round: int) -> void:
 	var walkable_area_path = ""
@@ -116,7 +127,6 @@ func _set_walkable_area(round: int) -> void:
 	elif round == 3:
 		walkable_area_path = "Map3_ParallaxBackground/WalkArea"  # Set path for round 3
 	else:
-		print("Invalid round for setting walkable area!")
 		return
 
 	# Set the player walkable area node path
@@ -125,7 +135,31 @@ func _set_walkable_area(round: int) -> void:
 		player._walk_node = walkable_area_node
 		player.set_walkable_area_enabled(true)
 
+func changing_round():
+	# Set the player position to the middle of the screen (X)
+	var middle_x = get_viewport().size.x / 2
+	var player_tween = create_tween()
+	var target_y = player.global_position.y - 200  
+	player_tween.set_ease(Tween.EASE_IN_OUT)  
+	player_tween.tween_property(player, "global_position", Vector2(middle_x, target_y), 3.0)
+	player_tween.finished.connect(Callable(self, "_on_player_move_finished"))
+	await player_tween.finished
 
+	
+func _on_player_move_finished() -> void:
+	# Initialize the new round
+	_start_round(current_round - 1)
+	_initialize_round()
+	_adjust_for_round() 
+	
+func on_boss_round_killed():
+	if current_round == 3:
+		print('YOU ARE VICTORY!!!')
+		
+	else:
+		current_round += 1
+		await changing_round()
+		
 # =========================================
 #            SPAWNING FUNCTIONS
 # =========================================
@@ -256,12 +290,12 @@ func add_score(points: int) -> void:
 	score += points
 	emit_signal("score_changed", score)
 
-	if not boss_phase_started and score >= 1 and current_round == 2: 
+	if not boss_phase_started and score >= 150 and current_round == 2: 
 		boss_phase_started = true
 		round2_begin_boss_phase_gs1()
 		return 
 
-	if not boss_phase_started and score >= 500 and current_round == 3: 
+	if not boss_phase_started and score >= 250 and current_round == 3: 
 		boss_phase_started = true
 		round3_begin_boss_phase_gs1()
 		return
@@ -385,7 +419,6 @@ func round2_begin_boss_phase_gs1() -> void:
 	player_tween.tween_property(player, "global_position", Vector2(middle_x, player.global_position.y), 3.0)
 	player_tween.finished.connect(Callable(self, "_on_player_movement_finished"))
 
-# Called when the player reaches the target position (boss area)
 func _on_player_movement_finished() -> void:
 	# Fade out the normal phase
 	var fade_out_tween = create_tween()
@@ -413,12 +446,15 @@ func _on_fade_in_finished() -> void:
 	# Enable the boss phase's walkable area
 	_set_walkable_area(2)
 	player.set_walkable_area_enabled(true)
-
-	# Activate the boss and make it visible
+	var m = _spawn_minmax()
+	var center = Vector2((m.minx + m.maxx) * 0.5, (m.miny + m.maxy))
+	var from = Vector2(center.x, m.miny - 100.0)
+	if boss.has_method("gs1_intro_fly_in"):
+		await boss.gs1_intro_fly_in(from, center, 1.6)
+	if boss.has_method("activate_patrol"):
+		boss.activate_patrol(m.minx, m.maxx)
 	boss.visible = true
 	boss.activate_patrol(spawn_begin.global_position.x - 200, spawn_end.global_position.x + 200)
-	print("Boss phase started!")
-
 
 # =========================================
 #               PET FUNCTIONS
@@ -440,6 +476,7 @@ func _find_pet_scene_by_kind(kind: String) -> PackedScene:
 
 func ask_pick_pet(title_text: String, body_text: String, pause_game := true) -> bool:
 	if _is_game_over: return false
+	print(body_text)
 	pet_dialog.title = title_text
 	pet_dialog.dialog_text = body_text
 	pet_dialog.get_ok_button().text = "Activate"

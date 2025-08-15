@@ -35,7 +35,7 @@ func _on_body_entered(body: Node2D) -> void:
 	visible = false
 
 	# already owned?
-	if player.has_phoenix_unlocked():
+	if player.has_horse_unlocked():
 		_show_toast("You already own the %s!" % display_name)
 		queue_free()
 		return

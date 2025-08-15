@@ -19,7 +19,6 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	# fall
 	global_position.y += fall_speed * delta
-	# distance fallback in case body_entered/layers are off
 	if not _picked and player and player.global_position.distance_to(global_position) <= pickup_radius:
 		_on_body_entered(player)
 
@@ -34,8 +33,7 @@ func _on_body_entered(body: Node2D) -> void:
 		$CollisionShape2D.set_deferred("disabled", true)
 	visible = false
 
-	# already owned?
-	if player.has_phoenix_unlocked():
+	if player.has_dragon_unlocked():
 		_show_toast("You already own the %s!" % display_name)
 		queue_free()
 		return

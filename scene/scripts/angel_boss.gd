@@ -37,10 +37,11 @@ var patrol_max_x := 800.0
 
 # Health system
 var max_health = 120
-var current_health = 120
+var current_health = 1
 var current_phase = BossPhase.PHASE_1
 signal health_changed(new_health, max_health)
 signal phase_changed(new_phase)
+signal killed
 
 # Projectile scenes (your designer will create these)
 var beam_scene = preload("res://scene/boss_beam.tscn")  # Create this .tscn file
@@ -430,7 +431,9 @@ func teleport_to_player():
 func take_damage(amount: int):
 	print("Boss taking ", amount, " damage!")
 	
-	# Check for phase transition BEFORE taking damage
+	if current_health <= 0:
+		boss_died()
+			# Check for phase transition BEFORE taking damage
 	if current_health <= 60 and current_phase == BossPhase.PHASE_1:
 		print("=== PHASE TRANSITION TRIGGERED ===")
 		trigger_phase_transition()
@@ -439,7 +442,7 @@ func take_damage(amount: int):
 	# Check if boss is invincible during transition
 	if current_phase == BossPhase.TRANSITION:
 		print("Boss is invincible during transition phase!")
-		return  # Don't take damage
+		return 
 	
 	current_health -= amount
 	current_health = max(0, current_health)  # Don't go below 0
@@ -448,8 +451,6 @@ func take_damage(amount: int):
 	health_changed.emit(current_health, max_health)
 	
 	# Check for death
-	if current_health <= 0:
-		boss_died()
 
 func trigger_phase_transition():
 	current_phase = BossPhase.TRANSITION
@@ -474,7 +475,7 @@ func enter_phase_2():
 	change_state(BossState.PATROL)
 	print("Boss entered Phase 2 - attacks are now more frequent!")
 
-func boss_died():
+func boss_died() -> void:
 	print("=== BOSS DEFEATED ===")
-	# Add death animation/effects here
+	killed.emit()
 	queue_free()

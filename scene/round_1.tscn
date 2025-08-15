@@ -7,6 +7,10 @@
 
 [node name="Round1" type="Node2D"]
 
+[node name="Boss" parent="." instance=ExtResource("4_qxf3l")]
+visible = false
+position = Vector2(878, 169)
+
 [node name="Map1_ParallaxBackground" type="ParallaxBackground" parent="."]
 script = ExtResource("1_a1764")
 
@@ -40,7 +44,3 @@ region_filter_clip_enabled = true
 position = Vector2(902, 505.67)
 scale = Vector2(2.42217, 2.42638)
 texture = ExtResource("3_dqlci")
-
-[node name="Boss" parent="Map1_ParallaxBackground" instance=ExtResource("4_qxf3l")]
-visible = false
-position = Vector2(878, 169)

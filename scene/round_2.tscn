@@ -1,6 +1,7 @@
-[gd_scene load_steps=49 format=3 uid="uid://dkv3rciures3u"]
+[gd_scene load_steps=50 format=3 uid="uid://dkv3rciures3u"]
 
 [ext_resource type="Script" uid="uid://v35r1qu0m32g" path="res://scene/scripts/Round2.gd" id="1_f7tq3"]
+[ext_resource type="Script" uid="uid://bgflghi0bc03r" path="res://scene/scripts/kraken_boss.gd" id="2_a3eux"]
 [ext_resource type="Texture2D" uid="uid://bxih0jxgdo424" path="res://PNG/Map_Asset/water animation (1).png" id="3_f7tq3"]
 [ext_resource type="Texture2D" uid="uid://csxbnd468i5wh" path="res://PNG/Asset/tentacle_throw-Sheet.png" id="4_6470u"]
 [ext_resource type="PackedScene" uid="uid://b0mibfvnvoiip" path="res://scene/angel_boss.tscn" id="4_da6ww"]
@@ -295,9 +296,14 @@ animations = [{
 }]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_hcloo"]
-radius = 71.5681
+radius = 79.1581
 
 [node name="Round2" type="Node2D"]
+
+[node name="Boss" parent="." instance=ExtResource("4_da6ww")]
+top_level = true
+position = Vector2(878, 169)
+script = ExtResource("2_a3eux")
 
 [node name="Map2_ParallaxBackground" type="ParallaxBackground" parent="."]
 script = ExtResource("1_f7tq3")
@@ -401,10 +407,8 @@ frame_progress = 0.425629
 position = Vector2(-409, -415)
 shape = SubResource("CircleShape2D_hcloo")
 
-[node name="Boss" parent="Map2_ParallaxBackground" instance=ExtResource("4_da6ww")]
-position = Vector2(878, 169)
-
 [node name="Map2_BossPhase" type="Node2D" parent="Map2_ParallaxBackground"]
+visible = false
 
 [node name="Sprite2D" type="Sprite2D" parent="Map2_ParallaxBackground/Map2_BossPhase"]
 position = Vector2(908, 526)
