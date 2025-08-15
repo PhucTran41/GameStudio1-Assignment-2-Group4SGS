@@ -1,6 +1,6 @@
 [gd_scene load_steps=5 format=3 uid="uid://caxd3j1nu1o3v"]
 
-[ext_resource type="Script" uid="uid://b3xsx7si82h08" path="res://scene/scripts/Round1.gd" id="1_a1764"]
+[ext_resource type="Script" path="res://scene/scripts/Round1.gd" id="1_a1764"]
 [ext_resource type="Texture2D" uid="uid://dqig4158cca7s" path="res://PNG/Asset/Map_3_Background.png" id="2_nnnpm"]
 [ext_resource type="Texture2D" uid="uid://c2to774bvckfb" path="res://PNG/Asset/Map 3 (1)-Photoroom.png" id="3_dqlci"]
 [ext_resource type="PackedScene" uid="uid://b0mibfvnvoiip" path="res://scene/angel_boss.tscn" id="4_qxf3l"]

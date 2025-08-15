@@ -21,19 +21,19 @@
 [ext_resource type="Texture2D" uid="uid://qqh6ypw0cc8j" path="res://PNG/healtlhbar_under.png" id="13_ux4dc"]
 [ext_resource type="Texture2D" uid="uid://o5r1vejj2t6m" path="res://PNG/525349127_1922613688577784_48203208559044933_n (1).png" id="14_ux4dc"]
 [ext_resource type="PackedScene" uid="uid://cqww1y42ph41" path="res://scene/round_3.tscn" id="14_x3x2e"]
-[ext_resource type="Script" uid="uid://cil4k4xoi7jek" path="res://scene/scripts/enemy_spaw_timer.gd" id="16_yk3to"]
+[ext_resource type="Script" path="res://scene/scripts/enemy_spaw_timer.gd" id="16_yk3to"]
 [ext_resource type="Script" uid="uid://ueu7l3s8coq4" path="res://scene/scripts/score_label.gd" id="17_jhlss"]
 [ext_resource type="Texture2D" uid="uid://ctv1c2ff5vycp" path="res://PNG/DragonButton.png" id="18_ww6yf"]
 [ext_resource type="Texture2D" uid="uid://kstxgtuw2lux" path="res://PNG/White.png" id="19_1it6f"]
-[ext_resource type="Script" uid="uid://bq0l2g5yu2daq" path="res://scene/scripts/dragon_skill.gd" id="19_pp3pk"]
+[ext_resource type="Script" path="res://scene/scripts/dragon_skill.gd" id="19_pp3pk"]
 [ext_resource type="Texture2D" uid="uid://cw8ij6nfsvlib" path="res://PNG/PhoenixButton.png" id="21_b8t8i"]
-[ext_resource type="Script" uid="uid://bbex4h8ek30il" path="res://scene/scripts/pheonix_skill.gd" id="22_355h4"]
+[ext_resource type="Script" path="res://scene/scripts/pheonix_skill.gd" id="22_355h4"]
 [ext_resource type="Texture2D" uid="uid://bgelt8pgbkxe2" path="res://PNG/Unicorn.png" id="23_ca6q5"]
-[ext_resource type="Script" uid="uid://b4y6jqk8huqyw" path="res://scene/scripts/horse_skill.gd" id="24_yerfe"]
+[ext_resource type="Script" path="res://scene/scripts/horse_skill.gd" id="24_yerfe"]
 [ext_resource type="Texture2D" uid="uid://dohyeby7a1dlv" path="res://PNG/KeyBoards/X-Button.png" id="29_kv4hp"]
 [ext_resource type="Texture2D" uid="uid://wtxagct1j7qi" path="res://PNG/DASHING.png" id="29_lip20"]
 [ext_resource type="Texture2D" uid="uid://b2hcnhadsngi8" path="res://PNG/KeyBoards/Z-Button.png" id="30_0jy4g"]
-[ext_resource type="Script" uid="uid://cd2ro7jb7fknc" path="res://scene/scripts/dashing.gd" id="30_efr1a"]
+[ext_resource type="Script" path="res://scene/scripts/dashing.gd" id="30_efr1a"]
 [ext_resource type="Texture2D" uid="uid://cdg6n67jnhytd" path="res://PNG/KeyBoards/keyboard_73.png" id="31_0pyxt"]
 [ext_resource type="Texture2D" uid="uid://blphotvk61txe" path="res://PNG/KeyBoards/Space.png" id="32_o16ra"]
 [ext_resource type="Texture2D" uid="uid://bq7e7mwmdbyum" path="res://PNG/KeyBoards/keyboard_72.png" id="33_imfdu"]
@@ -47,7 +47,7 @@
 font_size = 39
 
 [node name="Game" type="Node2D" groups=["game"]]
-position = Vector2(438, -5.36002)
+position = Vector2(460, 19.64)
 script = ExtResource("1_p1ry8")
 enemy_scenes = Array[PackedScene]([ExtResource("4_ve786"), ExtResource("5_0lu6w"), ExtResource("4_xwcet"), ExtResource("1_80nbo")])
 pickups_scenes = Array[PackedScene]([ExtResource("4_ll5lq"), ExtResource("5_17rxn"), ExtResource("6_yq8tf")])
@@ -298,23 +298,32 @@ cancel_button_text = "Skip"
 
 [node name="PauseOverlay" type="ColorRect" parent="UILayer"]
 visible = false
-offset_left = 443.0
-offset_top = -20.0
-offset_right = 1340.0
-offset_bottom = 1290.0
+anchors_preset = -1
+anchor_left = 0.028125
+anchor_right = 0.0291667
+anchor_bottom = -0.037037
+offset_left = 402.0
+offset_top = -5.0
+offset_right = 1299.0
+offset_bottom = 1305.0
 color = Color(1, 1, 1, 0.409)
+metadata/_edit_use_anchors_ = true
 
-[node name="Label" type="Label" parent="UILayer/PauseOverlay"]
-layout_mode = 0
-offset_left = 34.0
-offset_top = 345.0
-offset_right = 886.0
-offset_bottom = 526.0
+[node name="Label" type="Button" parent="UILayer/PauseOverlay"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.00667408
+anchor_top = 0.0519685
+anchor_right = 0.00667408
+anchor_bottom = 0.0519685
+offset_left = -3.0
+offset_top = 405.0
+offset_right = 893.0
+offset_bottom = 586.0
 theme_override_font_sizes/font_size = 50
-text = "PAUSED"
-horizontal_alignment = 1
-vertical_alignment = 1
-visible_characters_behavior = 1
+text = "PAUSED
+(Pressed to re-play the game)"
+metadata/_edit_use_anchors_ = true
 
 [node name="X-button" type="Sprite2D" parent="UILayer"]
 position = Vector2(247, 1009)
@@ -433,3 +442,6 @@ vertical_alignment = 1
 [connection signal="canceled" from="UILayer/PetPickupDialog" to="." method="_on_pet_pickup_dialog_canceled"]
 [connection signal="confirmed" from="UILayer/PetPickupDialog" to="." method="_on_pet_pickup_dialog_confirmed"]
 [connection signal="custom_action" from="UILayer/PetPickupDialog" to="." method="_on_pet_pickup_dialog_custom_action"]
+[connection signal="gui_input" from="UILayer/PauseOverlay" to="." method="_on_pause_overlay_gui_input"]
+[connection signal="mouse_entered" from="UILayer/PauseOverlay" to="." method="_on_pause_overlay_mouse_entered"]
+[connection signal="pressed" from="UILayer/PauseOverlay/Label" to="." method="_on_label_pressed"]

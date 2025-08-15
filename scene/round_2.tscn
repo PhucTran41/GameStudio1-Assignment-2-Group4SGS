@@ -1,11 +1,11 @@
 [gd_scene load_steps=50 format=3 uid="uid://dkv3rciures3u"]
 
-[ext_resource type="Script" uid="uid://v35r1qu0m32g" path="res://scene/scripts/Round2.gd" id="1_f7tq3"]
+[ext_resource type="Script" path="res://scene/scripts/Round2.gd" id="1_f7tq3"]
 [ext_resource type="Script" uid="uid://bgflghi0bc03r" path="res://scene/scripts/kraken_boss.gd" id="2_a3eux"]
 [ext_resource type="Texture2D" uid="uid://bxih0jxgdo424" path="res://PNG/Map_Asset/water animation (1).png" id="3_f7tq3"]
 [ext_resource type="Texture2D" uid="uid://csxbnd468i5wh" path="res://PNG/Asset/tentacle_throw-Sheet.png" id="4_6470u"]
 [ext_resource type="PackedScene" uid="uid://b0mibfvnvoiip" path="res://scene/angel_boss.tscn" id="4_da6ww"]
-[ext_resource type="Script" uid="uid://bbki01gb07y5l" path="res://scene/scripts/map_2_tentacle.gd" id="4_hcloo"]
+[ext_resource type="Script" path="res://scene/scripts/map_2_tentacle.gd" id="4_hcloo"]
 [ext_resource type="Texture2D" uid="uid://das8024r44e4p" path="res://PNG/Asset/tentacle_idle-Sheet.png" id="5_hcloo"]
 [ext_resource type="Texture2D" uid="uid://dpsagobexk23g" path="res://PNG/Map_Asset/Map 2.png" id="7_da6ww"]
 

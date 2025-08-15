@@ -19,7 +19,7 @@ extends Node2D
 @onready var pickup_announcement: Label = $UILayer/PickupAnnouncement
 @onready var pet_dialog: ConfirmationDialog = $UILayer/PetPickupDialog
 @onready var pause_overlay: ColorRect = $UILayer/PauseOverlay
-
+@onready var pause_text = $UILayer/PauseOverlay/Label
 var player: Node = null
 var boss: Node = null
 
@@ -33,6 +33,7 @@ var round2_boss_phase: Node = null
 var	round2_normal_phase: ParallaxLayer = null
 var enemy_spawn_counter := 0 
 var next_wave_at := randi_range(10, 15)
+var is_game_paused: bool = false 
 var _pet_decided := false 
 var _pet_ok := false
 var bg: ParallaxBackground = null
@@ -44,8 +45,6 @@ signal score_changed(new_score: int)
 
 func _ready() -> void:
 	_start_round(current_round - 1)
-
-	# Player initialization
 	player = get_tree().get_first_node_in_group("Player")
 	if player:
 		if not player.killed.is_connected(_on_player_killed):
@@ -69,6 +68,29 @@ func _ready() -> void:
 	if not pet_dialog.canceled.is_connected(_on_pet_pickup_dialog_canceled):
 		pet_dialog.canceled.connect(_on_pet_pickup_dialog_canceled)
 
+func _process(delta: float) -> void:
+
+	if Input.is_action_just_pressed("pause_game"):
+			pause_game()
+			
+func pause_game() -> void:
+	pause_overlay.visible = true
+	get_tree().paused = true
+	$UILayer.process_mode = Node.PROCESS_MODE_WHEN_PAUSED	
+	is_game_paused = true
+
+func unpause_game() -> void:
+	get_tree().paused = false
+	$UILayer.process_mode = Node.PROCESS_MODE_ALWAYS
+	if pause_overlay:
+		var tw_out = create_tween()
+		tw_out.tween_property(pause_overlay, "modulate:a", 0.0, 0.12)
+		await tw_out.finished
+		pause_overlay.visible = false
+		pause_text.visible = false
+		
+	is_game_paused = false
+	
 func _start_round(round_index: int) -> void:
 	if round_instance:
 		round_instance.queue_free()
@@ -530,3 +552,7 @@ func _on_pet_pickup_dialog_confirmed() -> void:
 	_pet_ok = true
 	_pet_decided = true
 	get_tree().paused = false
+	
+
+func _on_label_pressed() -> void:
+	unpause_game()  # Replace with function body.
