@@ -246,13 +246,13 @@ func on_enemy_killed() -> void:
 # =======================
 #        PICKUPS
 # =======================
-# Gọi khi player chạm pickup: player.grant_power("phoenix"/"dragon"/"horse")
+
 func grant_power(kind: String) -> void:
 	match kind:
 		"phoenix": has_phoenix = true
 		"dragon":  has_dragon  = true
 		"horse":   has_horse   = true
-	_emit_timers_changed() # để UI có thể hiển thị "Ready"
+	_emit_timers_changed() 
 
 # =======================
 #      SKILL LOGIC
@@ -391,7 +391,6 @@ func _closest_point_on_polygon(p: Vector2, poly: PackedVector2Array) -> Vector2:
 #       UI HELPERS
 # =======================
 func _emit_timers_changed() -> void:
-	# Giữ nguyên signature cũ để tương thích
 	emit_signal("power_timers_changed", t_phoenix, t_dragon, t_horse)
 
 # Cho UI đọc timers + cooldowns nếu cần

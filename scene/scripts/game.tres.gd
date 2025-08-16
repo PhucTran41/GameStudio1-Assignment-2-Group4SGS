@@ -24,7 +24,7 @@ var player: Node = null
 var boss: Node = null
 
 var score: int = 0
-var current_round := 2
+var current_round := 1
 var boss_phase_started := false
 var round_instance: Node = null
 var spawn_begin: Node = null
@@ -82,13 +82,7 @@ func pause_game() -> void:
 func unpause_game() -> void:
 	get_tree().paused = false
 	$UILayer.process_mode = Node.PROCESS_MODE_ALWAYS
-	if pause_overlay:
-		var tw_out = create_tween()
-		tw_out.tween_property(pause_overlay, "modulate:a", 0.0, 0.12)
-		await tw_out.finished
-		pause_overlay.visible = false
-		pause_text.visible = false
-		
+	pause_overlay.visible = false
 	is_game_paused = false
 	
 func _start_round(round_index: int) -> void:
@@ -100,7 +94,15 @@ func _start_round(round_index: int) -> void:
 
 func _initialize_round() -> void:
 	if current_round == 1:
-		round_instance.get_node("WalkableAreaNode").set("walkable_area_enabled", true)
+		spawn_begin = round_instance.get_node("Map1_ParallaxBackground/SpawnBegin")
+		spawn_end = round_instance.get_node("Map1_ParallaxBackground/SpawnEnd")
+		boss = round_instance.get_node("Boss")
+		boss.visible = false
+		bg = round_instance.get_node("Map1_ParallaxBackground")  		
+		
+		if boss:
+			if not boss.killed.is_connected(on_boss_round_killed):
+				boss.killed.connect(on_boss_round_killed)		
 		
 	elif current_round == 2:
 		spawn_begin = round_instance.get_node("Map2_ParallaxBackground/SpawnBegin")
@@ -289,8 +291,7 @@ func _on_player_killed():
 	if _bg_tween and _bg_tween.is_valid():
 		_bg_tween.kill()
 		_bg_tween = null
-	# dọn enemy laser đang bay (tránh kẹt wait)
-	_force_clear_enemies_gs1()
+			
 	await get_tree().create_timer(0.5).timeout
 	gos.visible = true
 
@@ -313,14 +314,18 @@ func _on_enemy_died_with_score(points: int) -> void:
 func add_score(points: int) -> void:
 	if _is_game_over: return
 	score += points
-	emit_signal("score_changed", score)
-
-	if not boss_phase_started and score >= 2 and current_round == 2: 
+	emit_signal("score_changed", score)	
+	if not boss_phase_started and score >= 50 and current_round == 1: 
+		boss_phase_started = true
+		round1_begin_boss_phase_gs1()
+		return 
+		
+	if not boss_phase_started and score >= 100 and current_round == 2: 
 		boss_phase_started = true
 		round2_begin_boss_phase_gs1()
 		return 
-
-	if not boss_phase_started and score >= 250 and current_round == 3: 
+		
+	if not boss_phase_started and score >= 150 and current_round == 3: 
 		boss_phase_started = true
 		round3_begin_boss_phase_gs1()
 		return
@@ -346,14 +351,64 @@ func add_score(points: int) -> void:
 				pickups_container.add_child(egg)
 
 # =========================================
-#             Round 3 FUNCTIONS
+#             Round 1 FUNCTIONS
 # =========================================
 
-func round3_begin_boss_phase_gs1() -> void:
+func round1_begin_boss_phase_gs1() -> void:
 	if _is_game_over: return
 	enemyTimer.stop()
 	pickupsTimer.stop()
 	await _wait_clear_enemies_gs1()
+
+	if not player or !is_instance_valid(player): 
+		player = get_tree().get_first_node_in_group("Player")
+	if not player: 
+		return
+
+	player.stop_auto_shoot()
+
+	var middle_x: float = (spawn_begin.global_position.x + spawn_end.global_position.x) * 0.5
+	var tw := create_tween()
+	tw.tween_property(player, "global_position", Vector2(middle_x, player.global_position.y), 3.0) \
+		.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	await tw.finished
+
+	await round1_summon_boss_gs1()
+
+func round1_summon_boss_gs1() -> void:
+	if _is_game_over: return
+	if not boss or !is_instance_valid(boss): 
+		return
+
+	var m := _spawn_minmax()
+	var center := Vector2((m.minx + m.maxx) * 0.5, (m.miny + m.maxy) * 0.5)
+	var from := Vector2(center.x, m.miny - 100.0)
+
+	if boss.has_method("gs1_intro_fly_in"):
+		boss.visible = true           # đảm bảo nhìn thấy trong lúc bay vào (tuỳ animation)
+		await boss.gs1_intro_fly_in(from, center, 1.6)
+
+	if boss.has_method("activate_patrol"):
+		boss.activate_patrol(m.minx, m.maxx)
+
+# =========================================
+#             Round 3 FUNCTIONS
+# =========================================
+
+func round3_begin_boss_phase_gs1() -> void:
+	
+	if _is_game_over: return
+	enemyTimer.stop()
+	pickupsTimer.stop()
+	await _wait_clear_enemies_gs1()
+	
+	if _is_game_over: return
+
+	var player_tween = create_tween()
+	player.stop_auto_shoot()
+	var middle_x = (spawn_begin.global_position.x + spawn_end.global_position.x) / 2
+	player_tween.tween_property(player, "global_position", Vector2(middle_x, player.global_position.y), 3.0)
+	player_tween.finished.connect(Callable(self, "_on_player_movement_finished"))
 		
 	var momda := round_instance.get_node("Map3_ParallaxBackground/Momda")
 	
@@ -385,7 +440,6 @@ func _remove_walk_area_nodes() -> void:
 		wa.queue_free()
 		
 func _wait_clear_enemies_gs1() -> void:
-	var start_ms := Time.get_ticks_msec()
 	while true:
 		if _is_game_over:
 			return
@@ -404,19 +458,7 @@ func _wait_clear_enemies_gs1() -> void:
 		if not has_enemy and not has_laser:
 			break
 
-		if Time.get_ticks_msec() - start_ms > 10000:
-			_force_clear_enemies_gs1()
-			break
-
 		await get_tree().process_frame
-
-func _force_clear_enemies_gs1() -> void:
-	for n in enemy_container.get_children():
-		if n and n.is_inside_tree():
-			n.queue_free()
-	for l in laser_container.get_children():
-		if l and l.is_inside_tree():
-			l.queue_free()
 
 func round3_summon_boss_gs1() -> void:
 	if _is_game_over: return
@@ -503,7 +545,6 @@ func _find_pet_scene_by_kind(kind: String) -> PackedScene:
 
 func ask_pick_pet(title_text: String, body_text: String, pause_game := true) -> bool:
 	if _is_game_over: return false
-	print(body_text)
 	pet_dialog.title = title_text
 	pet_dialog.dialog_text = body_text
 	pet_dialog.get_ok_button().text = "Activate"
@@ -553,6 +594,5 @@ func _on_pet_pickup_dialog_confirmed() -> void:
 	_pet_decided = true
 	get_tree().paused = false
 	
-
 func _on_label_pressed() -> void:
-	unpause_game()  # Replace with function body.
+	unpause_game()  

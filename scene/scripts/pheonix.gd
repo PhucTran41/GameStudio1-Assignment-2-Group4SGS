@@ -44,8 +44,6 @@ func _on_body_entered(body: Node2D) -> void:
 
 	if ok:
 		player.grant_power(kind)
-		if player.is_phoenix_ready():
-			player.activate_phoenix()
 		_show_toast("Obtained %s!" % display_name)
 
 	queue_free()

@@ -1,10 +1,10 @@
 [gd_scene load_steps=4 format=3 uid="uid://c3bv2juy3lojg"]
 
 [ext_resource type="Script" uid="uid://dh88y7juuxaff" path="res://scene/scripts/shield__pickups.gd" id="1_gmcjb"]
-[ext_resource type="Texture2D" uid="uid://buidtfvwad8ep" path="res://PNG/Power-ups/shield_silver.png" id="2_gmcjb"]
+[ext_resource type="Texture2D" uid="uid://3y4hqqgbhico" path="res://PNG/Powerup_Asset/shield-pick.png" id="2_chxys"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_lcakt"]
-radius = 19.105
+radius = 23.0217
 
 [node name="shield_pickups" type="Area2D"]
 script = ExtResource("1_gmcjb")
@@ -15,12 +15,12 @@ scale = Vector2(0.925, 0.9625)
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 y_sort_enabled = true
-position = Vector2(0, -1.19209e-07)
-scale = Vector2(1, 1.085)
-texture = ExtResource("2_gmcjb")
+position = Vector2(-4.76837e-07, 0.999999)
+scale = Vector2(0.151229, 0.163602)
+texture = ExtResource("2_chxys")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(0, -2)
+position = Vector2(0, 1)
 shape = SubResource("CircleShape2D_lcakt")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
