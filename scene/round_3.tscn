@@ -1,7 +1,7 @@
 [gd_scene load_steps=6 format=3 uid="uid://cqww1y42ph41"]
 
-[ext_resource type="Script" uid="uid://dmq1a231bq2yd" path="res://scene/scripts/round_3.gd" id="1_161g0"]
-[ext_resource type="Script" uid="uid://b878txxld8x0v" path="res://scene/scripts/Round3.gd" id="1_iw08t"]
+[ext_resource type="Script" path="res://scene/scripts/round_3.gd" id="1_161g0"]
+[ext_resource type="Script" path="res://scene/scripts/Round3.gd" id="1_iw08t"]
 [ext_resource type="Texture2D" uid="uid://dqig4158cca7s" path="res://PNG/Asset/Map_3_Background.png" id="2_161g0"]
 [ext_resource type="Texture2D" uid="uid://c2to774bvckfb" path="res://PNG/Asset/Map 3 (1)-Photoroom.png" id="3_hsw5t"]
 [ext_resource type="PackedScene" uid="uid://b0mibfvnvoiip" path="res://scene/angel_boss.tscn" id="4_5b86u"]

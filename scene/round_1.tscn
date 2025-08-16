@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://b0mibfvnvoiip" path="res://scene/angel_boss.tscn" id="4_qxf3l"]
 
 [node name="Round1" type="Node2D"]
+position = Vector2(184, 0.36002)
 
 [node name="Boss" parent="." instance=ExtResource("4_qxf3l")]
 visible = false
@@ -16,10 +17,10 @@ script = ExtResource("2_a1764")
 script = ExtResource("1_a1764")
 
 [node name="SpawnEnd" type="Marker2D" parent="Map1_ParallaxBackground" groups=["SpawnEnd"]]
-position = Vector2(1307, 58)
+position = Vector2(1207, 108.36)
 
 [node name="SpawnBegin" type="Marker2D" parent="Map1_ParallaxBackground" groups=["SpawnBegin"]]
-position = Vector2(492, 38)
+position = Vector2(676, 38.36)
 
 [node name="WalkArea" type="Polygon2D" parent="Map1_ParallaxBackground"]
 visible = false
@@ -29,14 +30,10 @@ color = Color(1, 1, 1, 0.354)
 polygon = PackedVector2Array(-88.3505, 146.857, -126.333, 153.039, -179.591, 184.361, -181.242, 210.326, 0.412872, 207.441, 182.481, 208.677, 177.114, 176.118, 166.793, 165.403, 135.829, 158.809, 116.012, 143.972, 78.8549, 138.202, 9.90848, 66.49, -20.2298, 67.3143, -56.9737, 115.946, -66.8822, 130.371)
 
 [node name="Map_ParallaxLayerPurple" type="ParallaxLayer" parent="Map1_ParallaxBackground"]
-position = Vector2(438, -5.36002)
+position = Vector2(622, -5)
 motion_mirroring = Vector2(0, 960)
 
 [node name="Map1" type="Sprite2D" parent="Map1_ParallaxBackground/Map_ParallaxLayerPurple"]
-texture_repeat = 2
-position = Vector2(13, 8.35999)
-scale = Vector2(0.599306, 0.400781)
+position = Vector2(325, 544.36)
+scale = Vector2(0.419444, 0.419444)
 texture = ExtResource("3_vu16u")
-centered = false
-region_rect = Rect2(2, 4, 365.901, 483.161)
-region_filter_clip_enabled = true

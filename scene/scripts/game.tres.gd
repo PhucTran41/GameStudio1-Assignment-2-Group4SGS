@@ -44,7 +44,7 @@ var _is_game_over := false
 signal score_changed(new_score: int)
 
 func _ready() -> void:
-	_start_round(current_round - 1)
+	_start_round(current_round)
 	player = get_tree().get_first_node_in_group("Player")
 	if player:
 		if not player.killed.is_connected(_on_player_killed):
@@ -88,7 +88,7 @@ func unpause_game() -> void:
 func _start_round(round_index: int) -> void:
 	if round_instance:
 		round_instance.queue_free()
-	round_instance = rounds[round_index].instantiate()  
+	round_instance = rounds[round_index - 1].instantiate()  
 	add_child(round_instance)
 	_initialize_round()
 
@@ -143,7 +143,6 @@ func _adjust_for_round() -> void:
 func _set_walkable_area(round: int) -> void:
 	var walkable_area_path = ""
 	
-	# Define the walkable area for each round
 	if round == 1:
 		walkable_area_path = "Map1_ParallaxBackground/WalkArea"  # Set path for round 1
 	elif round == 2:
@@ -168,12 +167,9 @@ func changing_round():
 	player_tween.tween_property(player, "global_position", Vector2(middle_x, target_y), 3.0)
 	player_tween.finished.connect(Callable(self, "_on_player_move_finished"))
 	await player_tween.finished
-
 	
 func _on_player_move_finished() -> void:
-	# Initialize the new round
-	_start_round(current_round - 1)
-	_initialize_round()
+	_start_round(current_round)
 	_adjust_for_round() 
 	
 func on_boss_round_killed():
@@ -271,6 +267,7 @@ func _wire_enemy(e: Node) -> void:
 		e.died_with_score.connect(_on_enemy_died_with_score)
 
 var selected_pickup_scene : PackedScene
+
 func _on_pickups_spaw_timer_timeout() -> void:
 	if _is_game_over: return
 	var pickups_to_spawn = 1
