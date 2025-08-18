@@ -52,7 +52,7 @@
 font_size = 39
 
 [node name="Game" type="Node2D" groups=["game"]]
-position = Vector2(460, 19.64)
+position = Vector2(452, -7)
 script = ExtResource("1_p1ry8")
 enemy_scenes = Array[PackedScene]([ExtResource("4_ve786"), ExtResource("5_0lu6w"), ExtResource("4_xwcet"), ExtResource("1_80nbo")])
 pickups_scenes = Array[PackedScene]([ExtResource("4_ll5lq"), ExtResource("5_17rxn"), ExtResource("6_yq8tf")])
@@ -61,7 +61,7 @@ rounds = Array[PackedScene]([ExtResource("12_lip20"), ExtResource("13_efr1a"), E
 enemy_laser_scene = ExtResource("6_0lu6w")
 
 [node name="player" parent="." groups=["Player"] instance=ExtResource("2_dbls1")]
-position = Vector2(449, 902.36)
+position = Vector2(487, 985)
 collision_layer = 3
 script = ExtResource("3_33cqm")
 
@@ -83,16 +83,23 @@ autostart = true
 
 [node name="GameOverScreen" parent="UILayer" instance=ExtResource("9_17rxn")]
 visible = false
+anchors_preset = -1
+anchor_left = 0.369
+offset_left = -759.48
+offset_top = -8.0
+offset_right = -51.0
+offset_bottom = 2.0
 
 [node name="TextureProgressBar2" type="TextureProgressBar" parent="UILayer"]
 anchors_preset = -1
-anchor_top = -0.0787037
+anchor_left = -0.0541667
+anchor_top = -0.164815
 anchor_right = 0.0302083
-anchor_bottom = 0.0333333
-offset_left = 1331.0
-offset_top = 775.0
-offset_right = 1426.0
-offset_bottom = 1013.0
+anchor_bottom = 0.0638889
+offset_left = 1334.0
+offset_top = 767.0
+offset_right = 1429.0
+offset_bottom = 1005.0
 fill_mode = 3
 nine_patch_stretch = true
 texture_under = ExtResource("13_ux4dc")
@@ -120,10 +127,10 @@ metadata/_edit_use_anchors_ = true
 anchors_preset = -1
 anchor_right = 0.069
 anchor_bottom = 0.07
-offset_left = 53.0
-offset_top = 869.0
-offset_right = 19.52
-offset_bottom = 895.4
+offset_left = 1488.0
+offset_top = 843.0
+offset_right = 1454.52
+offset_bottom = 869.4
 texture_normal = ExtResource("18_ww6yf")
 ignore_texture_size = true
 stretch_mode = 0
@@ -159,10 +166,10 @@ tint_progress = Color(0.65, 0.65, 0.65, 0.304)
 anchors_preset = -1
 anchor_right = 0.069
 anchor_bottom = 0.07
-offset_left = 194.0
-offset_top = 871.0
-offset_right = 161.52
-offset_bottom = 895.4
+offset_left = 1629.0
+offset_top = 845.0
+offset_right = 1596.52
+offset_bottom = 869.4
 texture_normal = ExtResource("21_b8t8i")
 ignore_texture_size = true
 stretch_mode = 0
@@ -208,10 +215,10 @@ wait_time = 15.0
 anchors_preset = -1
 anchor_right = 0.069
 anchor_bottom = 0.07
-offset_left = 334.0
-offset_top = 871.0
-offset_right = 300.52
-offset_bottom = 897.4
+offset_left = 1769.0
+offset_top = 845.0
+offset_right = 1735.52
+offset_bottom = 871.4
 texture_normal = ExtResource("23_ca6q5")
 ignore_texture_size = true
 stretch_mode = 0
@@ -257,10 +264,10 @@ tint_progress = Color(0, 0, 0, 0.701)
 anchors_preset = -1
 anchor_right = 0.069
 anchor_bottom = 0.07
-offset_left = 1527.0
-offset_top = 887.0
-offset_right = 1502.52
-offset_bottom = 899.4
+offset_left = 1491.0
+offset_top = 724.0
+offset_right = 1466.52
+offset_bottom = 736.4
 texture_normal = ExtResource("29_lip20")
 ignore_texture_size = true
 stretch_mode = 0
@@ -305,8 +312,8 @@ cancel_button_text = "Skip"
 visible = false
 anchors_preset = -1
 anchor_left = 0.335438
-anchor_right = 0.654
-anchor_bottom = 1.0
+anchor_right = 0.645146
+anchor_bottom = 1.01019
 offset_left = 6.95996
 offset_top = -7.0
 offset_right = 5.31995
@@ -317,10 +324,10 @@ metadata/_edit_use_anchors_ = true
 [node name="Label" type="Button" parent="UILayer/PauseOverlay"]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.0150501
-anchor_top = 0.362672
-anchor_right = 0.995672
-anchor_bottom = 0.521672
+anchor_left = 0.0084317
+anchor_top = 0.362679
+anchor_right = 1.00196
+anchor_bottom = 0.521864
 offset_left = -6.0
 offset_top = -0.244019
 offset_right = -0.160034
@@ -332,18 +339,18 @@ re-play the game)"
 metadata/_edit_use_anchors_ = true
 
 [node name="X-button" type="Sprite2D" parent="UILayer"]
-position = Vector2(247, 1009)
-scale = Vector2(1.3125, 1.3125)
+position = Vector2(1682, 1004)
+scale = Vector2(2, 2)
 texture = ExtResource("29_kv4hp")
 
 [node name="C-button" type="Sprite2D" parent="UILayer"]
-position = Vector2(388, 1009)
-scale = Vector2(1.25, 1.25)
+position = Vector2(1823, 1004)
+scale = Vector2(2, 2)
 texture = ExtResource("33_mm2a7")
 
 [node name="Left-Button" type="Sprite2D" parent="UILayer"]
-position = Vector2(87.1667, 435.75)
-scale = Vector2(2.69792, 2.28125)
+position = Vector2(116, 423.568)
+scale = Vector2(4.5, 3.811)
 texture = ExtResource("31_0pyxt")
 
 [node name="Label" type="Label" parent="UILayer/Left-Button"]
@@ -355,8 +362,8 @@ text = "LEFT"
 metadata/_edit_use_anchors_ = true
 
 [node name="Space" type="Sprite2D" parent="UILayer"]
-position = Vector2(240.167, 696.75)
-scale = Vector2(2.69792, 2.28125)
+position = Vector2(309, 838.928)
+scale = Vector2(4.5, 3.804)
 texture = ExtResource("32_o16ra")
 
 [node name="Label" type="Label" parent="UILayer/Space"]
@@ -369,8 +376,8 @@ text = "Shoot/UnShoot
 metadata/_edit_use_anchors_ = true
 
 [node name="Right-Button" type="Sprite2D" parent="UILayer"]
-position = Vector2(379.167, 430.75)
-scale = Vector2(2.79688, 2.46997)
+position = Vector2(490, 423.568)
+scale = Vector2(4.5, 3.303)
 texture = ExtResource("33_imfdu")
 
 [node name="Label" type="Label" parent="UILayer/Right-Button"]
@@ -382,8 +389,8 @@ text = "RIGHT"
 metadata/_edit_use_anchors_ = true
 
 [node name="Down-Button" type="Sprite2D" parent="UILayer"]
-position = Vector2(233.167, 488.75)
-scale = Vector2(2.625, 2.46875)
+position = Vector2(303, 560.568)
+scale = Vector2(4.5, 3.546)
 texture = ExtResource("34_400sm")
 
 [node name="Label" type="Label" parent="UILayer/Down-Button"]
@@ -395,8 +402,8 @@ text = "DOWN"
 metadata/_edit_use_anchors_ = true
 
 [node name="Up-Button" type="Sprite2D" parent="UILayer"]
-position = Vector2(234.167, 369.75)
-scale = Vector2(2.54688, 2.29687)
+position = Vector2(303, 314.568)
+scale = Vector2(4.5, 3.415)
 texture = ExtResource("35_lip20")
 
 [node name="Label" type="Label" parent="UILayer/Up-Button"]
@@ -408,18 +415,18 @@ text = "UP"
 metadata/_edit_use_anchors_ = true
 
 [node name="Z-Button" type="Sprite2D" parent="UILayer"]
-position = Vector2(107, 1010)
-scale = Vector2(1.46875, 1.375)
+position = Vector2(1545, 1004)
+scale = Vector2(2, 1.872)
 texture = ExtResource("30_0jy4g")
 
 [node name="Shift" type="Sprite2D" parent="UILayer"]
-position = Vector2(1752.38, 945.187)
+position = Vector2(1744, 784)
 scale = Vector2(2.62109, 2.07421)
 texture = ExtResource("39_x3x2e")
 
 [node name="ESC" type="Sprite2D" parent="UILayer"]
-position = Vector2(108, 96)
-scale = Vector2(3.01563, 2.32813)
+position = Vector2(126, 72.928)
+scale = Vector2(4.5, 3.473)
 texture = ExtResource("40_c3n0e")
 
 [node name="Label" type="Label" parent="UILayer/ESC"]
@@ -429,6 +436,7 @@ offset_right = 78.1059
 offset_bottom = 38.1692
 text = "PAUSE
 "
+metadata/_edit_use_anchors_ = true
 
 [node name="FinalBossAnnoucement" type="Label" parent="UILayer"]
 visible = false

@@ -1,4 +1,4 @@
-[gd_scene load_steps=44 format=3 uid="uid://dkv3rciures3u"]
+[gd_scene load_steps=45 format=3 uid="uid://dkv3rciures3u"]
 
 [ext_resource type="Script" uid="uid://v35r1qu0m32g" path="res://scene/scripts/Round2.gd" id="1_f7tq3"]
 [ext_resource type="Script" uid="uid://bgflghi0bc03r" path="res://scene/scripts/kraken_boss.gd" id="2_a3eux"]
@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://dwv5mq826j1bo" path="res://PNG/Asset/map2_bg_anim.png" id="4_ckmpq"]
 [ext_resource type="PackedScene" uid="uid://b0mibfvnvoiip" path="res://scene/angel_boss.tscn" id="4_da6ww"]
 [ext_resource type="Script" uid="uid://bbki01gb07y5l" path="res://scene/scripts/map_2_tentacle.gd" id="4_hcloo"]
+[ext_resource type="Script" uid="uid://bkys01pkfi86m" path="res://scene/scripts/map_2_tentacle_4.gd" id="5_ckmpq"]
 [ext_resource type="Texture2D" uid="uid://das8024r44e4p" path="res://PNG/Asset/tentacle_idle-Sheet.png" id="5_hcloo"]
 [ext_resource type="Texture2D" uid="uid://de56gwkp8glpq" path="res://PNG/Asset/bridge.png" id="8_a3eux"]
 
@@ -291,15 +292,15 @@ position = Vector2(627, 0)
 motion_mirroring = Vector2(0, 960)
 
 [node name="Map2" type="AnimatedSprite2D" parent="Map2_ParallaxBackground/Map2_ParallaxLayerPurple"]
-position = Vector2(322, 548)
-scale = Vector2(0.422792, 0.426854)
+position = Vector2(324, 548)
+scale = Vector2(0.408276, 0.426854)
 sprite_frames = SubResource("SpriteFrames_a3eux")
 autoplay = "default"
 
 [node name="Map2_Tentacle4" type="Area2D" parent="Map2_ParallaxBackground/Map2_ParallaxLayerPurple"]
-position = Vector2(1136, 957.36)
+position = Vector2(1126, 1070)
 scale = Vector2(1.5, 1.5)
-script = ExtResource("4_hcloo")
+script = ExtResource("5_ckmpq")
 
 [node name="Tentacle_AnimatedSprite2D" type="AnimatedSprite2D" parent="Map2_ParallaxBackground/Map2_ParallaxLayerPurple/Map2_Tentacle4"]
 position = Vector2(-408.5, -460.987)
@@ -315,7 +316,7 @@ position = Vector2(-394.667, -454)
 shape = SubResource("CircleShape2D_hcloo")
 
 [node name="Map2_Tentacle5" type="Area2D" parent="Map2_ParallaxBackground/Map2_ParallaxLayerPurple"]
-position = Vector2(677, 1431.36)
+position = Vector2(686, 1497)
 scale = Vector2(1.5, 1.5)
 script = ExtResource("4_hcloo")
 
@@ -345,14 +346,14 @@ position = Vector2(627, 0)
 motion_mirroring = Vector2(0, 960)
 
 [node name="Map2" type="AnimatedSprite2D" parent="Map2_ParallaxBackground/Map2_BossPhase/ParallaxBackground/Map2_ParallaxLayerPurple"]
-position = Vector2(328, 548)
-scale = Vector2(0.422792, 0.426854)
+position = Vector2(323.5, 548)
+scale = Vector2(0.403448, 0.426854)
 sprite_frames = SubResource("SpriteFrames_a3eux")
 autoplay = "default"
 
 [node name="Sprite2D" type="Sprite2D" parent="Map2_ParallaxBackground/Map2_BossPhase"]
-position = Vector2(954.25, 905.724)
-scale = Vector2(0.429514, 0.431402)
+position = Vector2(949, 900)
+scale = Vector2(0.410417, 0.431402)
 texture = ExtResource("8_a3eux")
 
 [connection signal="area_shape_entered" from="Map2_ParallaxBackground/Map2_ParallaxLayerPurple/Map2_Tentacle4" to="Map2_ParallaxBackground/Map2_ParallaxLayerPurple/Map2_Tentacle4" method="_on_area_shape_entered"]
