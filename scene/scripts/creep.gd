@@ -18,7 +18,7 @@ func _physics_process(delta: float) -> void:  # Fixed underscores
 
 func take_damage(amount = 1):
 	hp -= 1
-	if hp <= 0:
+	if hp == 0:
 		died()
 
 func died():
@@ -38,4 +38,4 @@ func _on_body_entered(body: Node2D) -> void:  # Keep this for player collision
 			body.add_shield(-1)
 		else:
 			body.apply_damage(1)
-		died()
+	died()

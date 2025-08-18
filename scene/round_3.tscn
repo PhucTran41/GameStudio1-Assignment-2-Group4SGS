@@ -1,7 +1,7 @@
 [gd_scene load_steps=6 format=3 uid="uid://cqww1y42ph41"]
 
-[ext_resource type="Script" path="res://scene/scripts/round_3.gd" id="1_161g0"]
-[ext_resource type="Script" path="res://scene/scripts/Round3.gd" id="1_iw08t"]
+[ext_resource type="Script" uid="uid://dmq1a231bq2yd" path="res://scene/scripts/round_3.gd" id="1_161g0"]
+[ext_resource type="Script" uid="uid://b878txxld8x0v" path="res://scene/scripts/Round3.gd" id="1_iw08t"]
 [ext_resource type="Texture2D" uid="uid://dqig4158cca7s" path="res://PNG/Asset/Map_3_Background.png" id="2_161g0"]
 [ext_resource type="Texture2D" uid="uid://c2to774bvckfb" path="res://PNG/Asset/Map 3 (1)-Photoroom.png" id="3_hsw5t"]
 [ext_resource type="PackedScene" uid="uid://b0mibfvnvoiip" path="res://scene/angel_boss.tscn" id="4_5b86u"]
@@ -13,18 +13,17 @@ walkable_area_node = NodePath("Map3_ParallaxBackground/WalkArea")
 [node name="Map3_ParallaxBackground" type="ParallaxBackground" parent="."]
 script = ExtResource("1_iw08t")
 
-[node name="WalkArea" type="Polygon2D" parent="Map3_ParallaxBackground"]
-visible = false
-position = Vector2(902, 505.67)
-scale = Vector2(2.42217, 2.42638)
+[node name="WalkArea" type="Polygon2D" parent="Map3_ParallaxBackground" groups=["WalkArea"]]
+position = Vector2(947.151, 652.842)
+scale = Vector2(1.64318, 1.92633)
 color = Color(1, 1, 1, 0.354)
-polygon = PackedVector2Array(-88.3505, 146.857, -126.333, 153.039, -179.591, 184.361, -181.242, 210.326, 0.412872, 207.441, 182.481, 208.677, 177.114, 176.118, 166.793, 165.403, 135.829, 158.809, 116.012, 143.972, 78.8549, 138.202, 9.90848, 66.49, -20.2298, 67.3143, -56.9737, 115.946, -66.8822, 130.371)
+polygon = PackedVector2Array(-122.725, 136.088, -154.671, 159.971, -179.622, 158.933, -181.242, 210.326, -53.2885, 208.294, 0.412872, 207.441, 182.481, 208.677, 182.481, 178.362, 180.034, 158.772, 165.967, 143.821, 119.482, 129.386, 75.4448, 123.2, 15.5045, 61.3346, -21.1937, 60.8191, -64.6198, 111.342, -82.9688, 130.417)
 
 [node name="SpawnEnd" type="Marker2D" parent="Map3_ParallaxBackground" groups=["SpawnEnd"]]
-position = Vector2(1307, 58)
+position = Vector2(1228, 73)
 
 [node name="SpawnBegin" type="Marker2D" parent="Map3_ParallaxBackground" groups=["SpawnBegin"]]
-position = Vector2(492, 38)
+position = Vector2(672, 40)
 
 [node name="Map3_ParallaxLayerPurple" type="ParallaxLayer" parent="Map3_ParallaxBackground"]
 position = Vector2(438, -5.36002)
@@ -32,16 +31,16 @@ motion_mirroring = Vector2(0, 960)
 
 [node name="Map3" type="Sprite2D" parent="Map3_ParallaxBackground/Map3_ParallaxLayerPurple"]
 texture_repeat = 2
-position = Vector2(28, -34.64)
-scale = Vector2(2.425, 9.75599)
+position = Vector2(213, 6.36002)
+scale = Vector2(1.65, 9.67057)
 texture = ExtResource("2_161g0")
 centered = false
 region_rect = Rect2(2, 4, 365.901, 483.161)
 region_filter_clip_enabled = true
 
 [node name="Momda" type="Sprite2D" parent="Map3_ParallaxBackground"]
-position = Vector2(902, 505.67)
-scale = Vector2(2.42217, 2.42638)
+position = Vector2(947, 660)
+scale = Vector2(1.66111, 1.664)
 texture = ExtResource("3_hsw5t")
 
 [node name="Boss" parent="Map3_ParallaxBackground" instance=ExtResource("4_5b86u")]

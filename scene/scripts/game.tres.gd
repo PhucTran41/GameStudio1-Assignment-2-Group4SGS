@@ -24,7 +24,7 @@ var player: Node = null
 var boss: Node = null
 
 var score: int = 0
-var current_round := 1
+var current_round := 3
 var boss_phase_started := false
 var round_instance: Node = null
 var spawn_begin: Node = null
@@ -51,9 +51,6 @@ func _ready() -> void:
 			player.killed.connect(_on_player_killed)
 		if not player.laser_shot.is_connected(_on_player_laser_shot):
 			player.laser_shot.connect(_on_player_laser_shot)
-	
-	if current_round == 3:
-		_set_walkable_area(current_round)
 
 	var m = _spawn_minmax()
 	
@@ -69,9 +66,9 @@ func _ready() -> void:
 		pet_dialog.canceled.connect(_on_pet_pickup_dialog_canceled)
 
 func _process(delta: float) -> void:
-
 	if Input.is_action_just_pressed("pause_game"):
 			pause_game()
+			
 			
 func pause_game() -> void:
 	pause_overlay.visible = true
@@ -93,6 +90,9 @@ func _start_round(round_index: int) -> void:
 	_initialize_round()
 
 func _initialize_round() -> void:
+	
+	player = get_tree().get_first_node_in_group("Player")
+		
 	if current_round == 1:
 		spawn_begin = round_instance.get_node("Map1_ParallaxBackground/SpawnBegin")
 		spawn_end = round_instance.get_node("Map1_ParallaxBackground/SpawnEnd")
@@ -128,10 +128,6 @@ func _initialize_round() -> void:
 		if boss:
 			if not boss.killed.is_connected(on_boss_round_killed):
 				boss.killed.connect(on_boss_round_killed)		
-			
-				
-	player = get_tree().get_first_node_in_group("Player")
-	
 	
 func _adjust_for_round() -> void:
 	if current_round == 2: 
@@ -317,12 +313,12 @@ func add_score(points: int) -> void:
 		round1_begin_boss_phase_gs1()
 		return 
 		
-	if not boss_phase_started and score >= 100 and current_round == 2: 
+	if not boss_phase_started and score >= 2 and current_round == 2: 
 		boss_phase_started = true
 		round2_begin_boss_phase_gs1()
 		return 
 		
-	if not boss_phase_started and score >= 150 and current_round == 3: 
+	if not boss_phase_started and score >= 2 and current_round == 3: 
 		boss_phase_started = true
 		round3_begin_boss_phase_gs1()
 		return
@@ -425,17 +421,13 @@ func round3_begin_boss_phase_gs1() -> void:
 
 func _remove_walk_area_nodes() -> void:
 	var found := false
-	for n in get_tree().get_nodes_in_group("walk_area"):
+	for n in get_tree().get_nodes_in_group("WalkArea"):
 		if n and n.is_inside_tree():
 			n.queue_free()
 			found = true
 	if found:
 		return
 
-	var wa := get_node_or_null("WalkArea")
-	if wa:
-		wa.queue_free()
-		
 func _wait_clear_enemies_gs1() -> void:
 	while true:
 		if _is_game_over:

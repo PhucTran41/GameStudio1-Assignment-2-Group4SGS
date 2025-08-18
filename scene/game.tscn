@@ -299,31 +299,31 @@ cancel_button_text = "Skip"
 [node name="PauseOverlay" type="ColorRect" parent="UILayer"]
 visible = false
 anchors_preset = -1
-anchor_left = 0.028125
-anchor_top = -0.037037
-anchor_right = 0.0291667
-anchor_bottom = -0.037037
-offset_left = 402.0
-offset_top = -5.0
-offset_right = 1299.0
-offset_bottom = 1305.0
+anchor_left = 0.335438
+anchor_right = 0.654
+anchor_bottom = 1.0
+offset_left = 6.95996
+offset_top = -7.0
+offset_right = 5.31995
+offset_bottom = 262.0
 color = Color(1, 1, 1, 0.409)
 metadata/_edit_use_anchors_ = true
 
 [node name="Label" type="Button" parent="UILayer/PauseOverlay"]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.00667408
-anchor_top = 0.0519685
-anchor_right = 0.00667408
-anchor_bottom = 0.0519685
-offset_left = -3.0
-offset_top = 405.0
-offset_right = 893.0
-offset_bottom = 586.0
+anchor_left = 0.0150501
+anchor_top = 0.362672
+anchor_right = 0.995672
+anchor_bottom = 0.521672
+offset_left = -6.0
+offset_top = -0.244019
+offset_right = -0.160034
+offset_bottom = 0.264954
 theme_override_font_sizes/font_size = 50
 text = "PAUSED
-(Pressed to re-play the game)"
+(Pressed to 
+re-play the game)"
 metadata/_edit_use_anchors_ = true
 
 [node name="X-button" type="Sprite2D" parent="UILayer"]
