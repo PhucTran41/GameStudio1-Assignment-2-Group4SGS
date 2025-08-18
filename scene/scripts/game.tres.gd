@@ -24,7 +24,7 @@ var player: Node = null
 var boss: Node = null
 
 var score: int = 0
-var current_round := 2
+var current_round := 3
 var boss_phase_started := false
 var round_instance: Node = null
 var spawn_begin: Node = null
