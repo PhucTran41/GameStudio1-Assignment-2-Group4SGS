@@ -394,8 +394,6 @@ func teleport_to_player():
 		global_position.x = new_x
 		
 func take_damage(amount: int):
-	print('yes')
-	print(current_health)
 	if current_health == 1:
 		print('HE DIED!!!!')
 		boss_died()

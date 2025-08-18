@@ -23,7 +23,6 @@
 [ext_resource type="PackedScene" uid="uid://cqww1y42ph41" path="res://scene/round_3.tscn" id="14_x3x2e"]
 [ext_resource type="Script" path="res://scene/scripts/enemy_spaw_timer.gd" id="16_yk3to"]
 [ext_resource type="Script" uid="uid://dlvmqddkvnysa" path="res://scene/scripts/main_menu.gd" id="17_3pnen"]
-[ext_resource type="Script" uid="uid://ueu7l3s8coq4" path="res://scene/scripts/score_label.gd" id="17_jhlss"]
 [ext_resource type="Texture2D" uid="uid://ctv1c2ff5vycp" path="res://PNG/DragonButton.png" id="18_ww6yf"]
 [ext_resource type="PackedScene" uid="uid://y3vrjc3hay3a" path="res://scene/main_menu.tscn" id="19_0v3qn"]
 [ext_resource type="Texture2D" uid="uid://kstxgtuw2lux" path="res://PNG/White.png" id="19_1it6f"]
@@ -32,6 +31,7 @@
 [ext_resource type="Script" path="res://scene/scripts/pheonix_skill.gd" id="22_355h4"]
 [ext_resource type="Texture2D" uid="uid://bgelt8pgbkxe2" path="res://PNG/Unicorn.png" id="23_ca6q5"]
 [ext_resource type="Script" path="res://scene/scripts/horse_skill.gd" id="24_yerfe"]
+[ext_resource type="FontFile" uid="uid://bj237srlks2l5" path="res://GrapeSoda.ttf" id="25_gs7ni"]
 [ext_resource type="Texture2D" uid="uid://dohyeby7a1dlv" path="res://PNG/KeyBoards/X-Button.png" id="29_kv4hp"]
 [ext_resource type="Texture2D" uid="uid://wtxagct1j7qi" path="res://PNG/DASHING.png" id="29_lip20"]
 [ext_resource type="Texture2D" uid="uid://b2hcnhadsngi8" path="res://PNG/KeyBoards/Z-Button.png" id="30_0jy4g"]
@@ -48,10 +48,8 @@
 [ext_resource type="AudioStream" uid="uid://byqclmllwmbv0" path="res://Sound/Map2_Creep.mp3" id="43_efr1a"]
 [ext_resource type="AudioStream" uid="uid://dbo52deyml3k3" path="res://Sound/Map1_Creep.mp3" id="43_u414g"]
 [ext_resource type="AudioStream" uid="uid://bahhc6ngswkjr" path="res://Sound/Map2_Boss.mp3" id="44_x3x2e"]
+[ext_resource type="Script" uid="uid://cqfddvyadir1x" path="res://scene/scripts/label.gd" id="45_gs7ni"]
 [ext_resource type="AudioStream" uid="uid://dl0ae0dpk0uyi" path="res://Sound/Map3_Boss.mp3" id="46_u414g"]
-
-[sub_resource type="LabelSettings" id="LabelSettings_jhlss"]
-font_size = 39
 
 [node name="Game" type="Node2D" groups=["game"]]
 position = Vector2(452, -7)
@@ -79,7 +77,6 @@ offset_right = 196.0
 offset_bottom = 1099.0
 
 [node name="MainMenu" parent="." instance=ExtResource("19_0v3qn")]
-visible = false
 anchor_right = 0.336
 anchor_bottom = 0.0
 offset_left = -483.0
@@ -135,22 +132,6 @@ nine_patch_stretch = true
 texture_under = ExtResource("13_ux4dc")
 texture_progress = ExtResource("14_ux4dc")
 script = ExtResource("12_81276")
-metadata/_edit_use_anchors_ = true
-
-[node name="ScoreLabel" type="Label" parent="UILayer" groups=["Player"]]
-texture_filter = 3
-anchors_preset = -1
-anchor_right = 0.0177083
-offset_left = 1388.0
-offset_top = 26.0
-offset_right = 1577.0
-offset_bottom = 83.0
-text = "Score: 0"
-label_settings = SubResource("LabelSettings_jhlss")
-justification_flags = 235
-text_overrun_behavior = 1
-structured_text_bidi_override = 4
-script = ExtResource("17_jhlss")
 metadata/_edit_use_anchors_ = true
 
 [node name="DragonSkill" type="TextureButton" parent="UILayer"]
@@ -339,7 +320,6 @@ ok_button_text = "Activate"
 cancel_button_text = "Skip"
 
 [node name="PauseOverlay" type="ColorRect" parent="UILayer"]
-visible = false
 anchors_preset = -1
 anchor_left = 0.335438
 anchor_right = 0.645146
@@ -497,6 +477,16 @@ text = "Are you ready to face
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="ScoreLabel2" type="Label" parent="UILayer"]
+offset_left = 1342.0
+offset_top = 41.0
+offset_right = 1587.0
+offset_bottom = 121.0
+theme_override_fonts/font = ExtResource("25_gs7ni")
+theme_override_font_sizes/font_size = 80
+text = "Score: 0"
+script = ExtResource("45_gs7ni")
+
 [node name="Sound" type="Node" parent="."]
 
 [node name="Map1_Creep" type="AudioStreamPlayer" parent="Sound"]
@@ -511,6 +501,7 @@ stream = ExtResource("43_efr1a")
 
 [node name="Map2_Boss" type="AudioStreamPlayer" parent="Sound"]
 stream = ExtResource("44_x3x2e")
+volume_db = -11.143
 
 [node name="Map3_Boss" type="AudioStreamPlayer" parent="Sound"]
 stream = ExtResource("46_u414g")

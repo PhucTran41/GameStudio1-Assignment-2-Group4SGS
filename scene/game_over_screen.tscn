@@ -1,7 +1,9 @@
-[gd_scene load_steps=3 format=3 uid="uid://cpfampxatgvp5"]
+[gd_scene load_steps=5 format=3 uid="uid://cpfampxatgvp5"]
 
 [ext_resource type="Script" uid="uid://cogrvdtvlewbc" path="res://scene/scripts/game_over_screen.gd" id="1_qhku3"]
-[ext_resource type="Texture2D" uid="uid://kstxgtuw2lux" path="res://PNG/White.png" id="2_3ugjq"]
+[ext_resource type="Texture2D" uid="uid://bke4a740iteis" path="res://PNG/GameOver.png" id="2_05q0d"]
+[ext_resource type="FontFile" uid="uid://bj237srlks2l5" path="res://GrapeSoda.ttf" id="3_7ufge"]
+[ext_resource type="Script" uid="uid://cqfddvyadir1x" path="res://scene/scripts/label.gd" id="4_05q0d"]
 
 [node name="GameOverScreen" type="Control"]
 layout_mode = 3
@@ -25,11 +27,11 @@ color = Color(0.205117, 0.205117, 0.205117, 1)
 
 [node name="TextureRect" type="TextureRect" parent="."]
 layout_mode = 0
-offset_left = 757.0
-offset_top = 74.0
-offset_right = 1240.0
-offset_bottom = 446.0
-texture = ExtResource("2_3ugjq")
+offset_left = 622.0
+offset_top = 71.0
+offset_right = 1375.0
+offset_bottom = 494.0
+texture = ExtResource("2_05q0d")
 
 [node name="ResetButton" type="Button" parent="."]
 layout_mode = 1
@@ -43,5 +45,16 @@ grow_vertical = 0
 theme_override_font_sizes/font_size = 35
 text = "Retry"
 metadata/_edit_use_anchors_ = true
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 0
+offset_left = 865.0
+offset_top = 509.0
+offset_right = 1110.0
+offset_bottom = 589.0
+theme_override_fonts/font = ExtResource("3_7ufge")
+theme_override_font_sizes/font_size = 80
+text = "Score: 0"
+script = ExtResource("4_05q0d")
 
 [connection signal="pressed" from="ResetButton" to="." method="_on_reset_button_pressed"]

@@ -22,6 +22,8 @@ const DUR_HORSE   := 15.0
 # Weapons
 @export var fire_rate := 4.0
 @export var laser_scene: PackedScene = preload("res://scene/player_laser.tscn")
+@export var dragonbeam_scene: PackedScene = preload("res://scene/player_dragonbeam.tscn")
+
 @export var explosive_laser_scene: PackedScene
 @export var walkable_area_node = null
 @export var move_min_path: NodePath
@@ -65,7 +67,7 @@ var dash_direction := Vector2.ZERO
 
 # SKILLS: unlock vĩnh viễn
 var has_phoenix := false
-var has_dragon  := false
+var has_dragon  := true
 var has_horse   := false
 
 # Timers ACTIVE (đang bật)
@@ -105,6 +107,7 @@ signal laser_shot(laser_scene: PackedScene, location: Vector2)
 signal laser_shot_ex(laser_scene: PackedScene, location: Vector2, dir: Vector2)
 signal request_spawn_rate_multiplier(mult: float)
 signal power_timers_changed(phoenix_time: float, dragon_time: float, horse_time: float)
+signal dragonfire_cast(damage: int, beam_scene: PackedScene, origin: Vector2)
 
 # =======================
 #        LIFECYCLE
@@ -341,11 +344,16 @@ func is_dragon_ready() -> bool:
 	return has_dragon and t_dragon <= 0.0 and cd_dragon <= 0.0
 
 func activate_dragon() -> void:
-	if not is_dragon_ready(): return
+	if not is_dragon_ready(): 
+		return
 	t_dragon = DUR_DRAGON
 	explosive_rounds = true
-	emit_signal("request_spawn_rate_multiplier", 1.4) # ví dụ tăng spawn 40%
+	emit_signal("request_spawn_rate_multiplier", 1.4)
 	_emit_timers_changed()
+
+	var dmg := 10
+	dragonfire_cast.emit(dmg, dragonbeam_scene, muzzle.global_position)
+
 
 func _end_dragon() -> void:
 	explosive_rounds = false

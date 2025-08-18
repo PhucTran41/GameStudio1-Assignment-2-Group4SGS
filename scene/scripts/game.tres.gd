@@ -56,7 +56,9 @@ func _ready() -> void:
 			player.killed.connect(_on_player_killed)
 		if player.has_signal("laser_shot") and not player.laser_shot.is_connected(_on_player_laser_shot):
 			player.laser_shot.connect(_on_player_laser_shot)
-	
+		if player.has_signal("dragonfire_cast") and not player.dragonfire_cast.is_connected(_on_player_dragonfire_cast):
+			player.dragonfire_cast.connect(_on_player_dragonfire_cast)
+			
 	player.stop_auto_shoot()
 
 	if pet_dialog:
@@ -111,7 +113,12 @@ func _start_round(round_index: int) -> void:
 		round_instance.queue_free()
 	round_instance = rounds[round_index - 1].instantiate()  
 	add_child(round_instance)
+	
+	for s in $Sound.get_children():
+		if s is AudioStreamPlayer: s.stop()
+		
 	_initialize_round()
+	
 	_play_music()
 
 func _play_music() -> void:
@@ -211,6 +218,7 @@ func on_boss_round_killed():
 		
 	else:
 		current_round += 1
+		boss_phase_started = false
 		await changing_round()
 		
 # =========================================
@@ -353,7 +361,7 @@ func add_score(points: int) -> void:
 		round2_begin_boss_phase_gs1()
 		return 
 		
-	if not boss_phase_started and score >= 1 and current_round == 3: 
+	if not boss_phase_started and score >= 150 and current_round == 3: 
 		boss_phase_started = true
 		round3_begin_boss_phase_gs1()
 		return
@@ -624,6 +632,43 @@ func ask_pick_pet(title_text: String, body_text: String, pause_game := true) -> 
 
 	return _pet_ok
 
+func _on_player_dragonfire_cast(dmg: int, beam_scene: PackedScene, origin: Vector2) -> void:
+	if _is_game_over:
+		return	
+
+	for n in get_tree().get_nodes_in_group("Enemy"):
+		if n and n.is_inside_tree() and not n.is_queued_for_deletion():
+			if n.has_method("take_damage"):
+				n.take_damage(dmg)
+			elif n.has_method("apply_damage"):
+				n.apply_damage(dmg)
+
+	if boss and boss.is_inside_tree() and not boss.is_queued_for_deletion() and boss_phase_started:
+		if boss.has_method("take_damage"):
+			boss.take_damage(dmg)
+		elif boss.has_method("apply_damage"):
+			boss.apply_damage(dmg)
+
+	if beam_scene:
+		if _is_game_over: return
+		if not beam_scene: return
+		
+		var beam = beam_scene.instantiate()
+		
+		var p := player.get_parent()       
+		p.add_child(beam)
+		beam.position = p.to_local(origin)   
+		beam.rotation_degrees = 0
+		beam.z_index = 1000
+		
+		if is_instance_valid(laser_container):
+			laser_container.add_child(beam)
+		else:
+			add_child(beam)
+
+	
+		
+
 func _on_pet_pickup_dialog_canceled() -> void:
 	_pet_ok = false
 	_pet_decided = true
@@ -639,28 +684,24 @@ func _on_label_pressed() -> void:
 
 # === game.gd ===
 func _on_label_2_pressed() -> void:
-	# Stop timers
+
 	if enemyTimer: enemyTimer.stop()
 	if pickupsTimer: pickupsTimer.stop()
 
-	# Clear containers
 	for e in enemy_container.get_children(): e.queue_free()
 	for l in laser_container.get_children(): l.queue_free()
 	for p in pickups_container.get_children(): p.queue_free()
 
-	# Clear pet eggs / companions via groups (phòng khi không nằm trong container)
 	for n in get_tree().get_nodes_in_group("PetPickup"):
 		if n.is_inside_tree(): n.queue_free()
 	for n in get_tree().get_nodes_in_group("PetCompanion"):
 		if n.is_inside_tree(): n.queue_free()
 
-	# Đóng Pet dialog nếu đang mở + reset cờ
 	if is_instance_valid(pet_dialog):
 		pet_dialog.hide()
 		_pet_decided = true
 		_pet_ok = false
 
-	# Stop all sounds
 	for s in $Sound.get_children():
 		if s is AudioStreamPlayer: s.stop()
 
