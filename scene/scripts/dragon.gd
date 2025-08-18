@@ -14,6 +14,7 @@ extends Area2D
 var _picked := false
 
 func _ready() -> void:
+	add_to_group("PetPickup")  
 	body_entered.connect(_on_body_entered)
 
 func _physics_process(delta: float) -> void:

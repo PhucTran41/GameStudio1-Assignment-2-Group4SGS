@@ -1,4 +1,4 @@
-[gd_scene load_steps=49 format=3 uid="uid://ckfxl48qvgsnw"]
+[gd_scene load_steps=51 format=3 uid="uid://ckfxl48qvgsnw"]
 
 [ext_resource type="PackedScene" uid="uid://cn23rk5law4nm" path="res://scene/creep/creep.tscn" id="1_80nbo"]
 [ext_resource type="Script" uid="uid://cyk4ij8xb2o5s" path="res://scene/scripts/game.tres.gd" id="1_p1ry8"]
@@ -22,8 +22,10 @@
 [ext_resource type="Texture2D" uid="uid://o5r1vejj2t6m" path="res://PNG/blood.png" id="14_ux4dc"]
 [ext_resource type="PackedScene" uid="uid://cqww1y42ph41" path="res://scene/round_3.tscn" id="14_x3x2e"]
 [ext_resource type="Script" path="res://scene/scripts/enemy_spaw_timer.gd" id="16_yk3to"]
+[ext_resource type="Script" uid="uid://dlvmqddkvnysa" path="res://scene/scripts/main_menu.gd" id="17_3pnen"]
 [ext_resource type="Script" uid="uid://ueu7l3s8coq4" path="res://scene/scripts/score_label.gd" id="17_jhlss"]
 [ext_resource type="Texture2D" uid="uid://ctv1c2ff5vycp" path="res://PNG/DragonButton.png" id="18_ww6yf"]
+[ext_resource type="PackedScene" uid="uid://y3vrjc3hay3a" path="res://scene/main_menu.tscn" id="19_0v3qn"]
 [ext_resource type="Texture2D" uid="uid://kstxgtuw2lux" path="res://PNG/White.png" id="19_1it6f"]
 [ext_resource type="Script" path="res://scene/scripts/dragon_skill.gd" id="19_pp3pk"]
 [ext_resource type="Texture2D" uid="uid://cw8ij6nfsvlib" path="res://PNG/PhoenixButton.png" id="21_b8t8i"]
@@ -60,10 +62,38 @@ pets_scenes = Array[PackedScene]([ExtResource("9_he4o3"), ExtResource("10_yk3to"
 rounds = Array[PackedScene]([ExtResource("12_lip20"), ExtResource("13_efr1a"), ExtResource("14_x3x2e")])
 enemy_laser_scene = ExtResource("6_0lu6w")
 
+[node name="MaxMove" type="Marker2D" parent="."]
+position = Vector2(775, 25)
+
+[node name="MinMove" type="Marker2D" parent="."]
+position = Vector2(209, 1025)
+
+[node name="Panel2" type="Panel" parent="."]
+offset_left = 789.0
+offset_right = 1457.0
+offset_bottom = 1099.0
+
+[node name="Panel" type="Panel" parent="."]
+offset_left = -453.0
+offset_right = 196.0
+offset_bottom = 1099.0
+
+[node name="MainMenu" parent="." instance=ExtResource("19_0v3qn")]
+visible = false
+anchor_right = 0.336
+anchor_bottom = 0.0
+offset_left = -483.0
+offset_top = 10.0
+offset_right = 1447.0
+offset_bottom = 1081.0
+script = ExtResource("17_3pnen")
+
 [node name="player" parent="." groups=["Player"] instance=ExtResource("2_dbls1")]
 position = Vector2(487, 985)
 collision_layer = 3
 script = ExtResource("3_33cqm")
+move_min_path = NodePath("../MinMove")
+move_max_path = NodePath("../MaxMove")
 
 [node name="EnemiesContainer" type="Node" parent="."]
 
@@ -93,13 +123,13 @@ offset_bottom = 2.0
 [node name="TextureProgressBar2" type="TextureProgressBar" parent="UILayer"]
 anchors_preset = -1
 anchor_left = -0.0541667
-anchor_top = -0.164815
-anchor_right = 0.0302083
-anchor_bottom = 0.0638889
-offset_left = 1334.0
-offset_top = 767.0
-offset_right = 1429.0
-offset_bottom = 1005.0
+anchor_top = -0.261111
+anchor_right = -0.0177083
+anchor_bottom = -0.192593
+offset_left = 1377.0
+offset_top = 994.0
+offset_right = 1472.0
+offset_bottom = 1232.0
 fill_mode = 3
 nine_patch_stretch = true
 texture_under = ExtResource("13_ux4dc")
@@ -127,10 +157,10 @@ metadata/_edit_use_anchors_ = true
 anchors_preset = -1
 anchor_right = 0.069
 anchor_bottom = 0.07
-offset_left = 1488.0
-offset_top = 843.0
-offset_right = 1454.52
-offset_bottom = 869.4
+offset_left = 1486.0
+offset_top = 806.0
+offset_right = 1452.52
+offset_bottom = 832.4
 texture_normal = ExtResource("18_ww6yf")
 ignore_texture_size = true
 stretch_mode = 0
@@ -166,10 +196,10 @@ tint_progress = Color(0.65, 0.65, 0.65, 0.304)
 anchors_preset = -1
 anchor_right = 0.069
 anchor_bottom = 0.07
-offset_left = 1629.0
-offset_top = 845.0
-offset_right = 1596.52
-offset_bottom = 869.4
+offset_left = 1627.0
+offset_top = 808.0
+offset_right = 1594.52
+offset_bottom = 832.4
 texture_normal = ExtResource("21_b8t8i")
 ignore_texture_size = true
 stretch_mode = 0
@@ -215,10 +245,10 @@ wait_time = 15.0
 anchors_preset = -1
 anchor_right = 0.069
 anchor_bottom = 0.07
-offset_left = 1769.0
-offset_top = 845.0
-offset_right = 1735.52
-offset_bottom = 871.4
+offset_left = 1767.0
+offset_top = 808.0
+offset_right = 1733.52
+offset_bottom = 834.4
 texture_normal = ExtResource("23_ca6q5")
 ignore_texture_size = true
 stretch_mode = 0
@@ -264,10 +294,10 @@ tint_progress = Color(0, 0, 0, 0.701)
 anchors_preset = -1
 anchor_right = 0.069
 anchor_bottom = 0.07
-offset_left = 1491.0
-offset_top = 724.0
-offset_right = 1466.52
-offset_bottom = 736.4
+offset_left = 1489.0
+offset_top = 687.0
+offset_right = 1464.52
+offset_bottom = 699.4
 texture_normal = ExtResource("29_lip20")
 ignore_texture_size = true
 stretch_mode = 0
@@ -313,7 +343,7 @@ visible = false
 anchors_preset = -1
 anchor_left = 0.335438
 anchor_right = 0.645146
-anchor_bottom = 1.01019
+anchor_bottom = 0.75463
 offset_left = 6.95996
 offset_top = -7.0
 offset_right = 5.31995
@@ -321,36 +351,50 @@ offset_bottom = 262.0
 color = Color(1, 1, 1, 0.409)
 metadata/_edit_use_anchors_ = true
 
+[node name="Label2" type="Button" parent="UILayer/PauseOverlay"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.0117743
+anchor_top = 0.445992
+anchor_right = 1.0053
+anchor_bottom = 0.605177
+offset_left = -6.98315
+offset_top = 50.4502
+offset_right = -1.14319
+offset_bottom = 50.9592
+theme_override_font_sizes/font_size = 50
+text = "Return To Main Menu"
+metadata/_edit_use_anchors_ = true
+
 [node name="Label" type="Button" parent="UILayer/PauseOverlay"]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.0084317
-anchor_top = 0.362679
+anchor_top = 0.234738
 anchor_right = 1.00196
-anchor_bottom = 0.521864
-offset_left = -6.0
-offset_top = -0.244019
-offset_right = -0.160034
-offset_bottom = 0.264954
+anchor_bottom = 0.393923
+offset_left = -6.00098
+offset_top = -24.244
+offset_right = -0.161011
+offset_bottom = -23.735
 theme_override_font_sizes/font_size = 50
 text = "PAUSED
 (Pressed to 
 re-play the game)"
-metadata/_edit_use_anchors_ = true
 
 [node name="X-button" type="Sprite2D" parent="UILayer"]
-position = Vector2(1682, 1004)
+position = Vector2(1680, 967)
 scale = Vector2(2, 2)
 texture = ExtResource("29_kv4hp")
 
 [node name="C-button" type="Sprite2D" parent="UILayer"]
-position = Vector2(1823, 1004)
+position = Vector2(1821, 967)
 scale = Vector2(2, 2)
 texture = ExtResource("33_mm2a7")
 
 [node name="Left-Button" type="Sprite2D" parent="UILayer"]
-position = Vector2(116, 423.568)
-scale = Vector2(4.5, 3.811)
+position = Vector2(187, 693.992)
+scale = Vector2(2, 1.694)
 texture = ExtResource("31_0pyxt")
 
 [node name="Label" type="Label" parent="UILayer/Left-Button"]
@@ -362,8 +406,8 @@ text = "LEFT"
 metadata/_edit_use_anchors_ = true
 
 [node name="Space" type="Sprite2D" parent="UILayer"]
-position = Vector2(309, 838.928)
-scale = Vector2(4.5, 3.804)
+position = Vector2(308, 937.704)
+scale = Vector2(2, 1.691)
 texture = ExtResource("32_o16ra")
 
 [node name="Label" type="Label" parent="UILayer/Space"]
@@ -376,8 +420,8 @@ text = "Shoot/UnShoot
 metadata/_edit_use_anchors_ = true
 
 [node name="Right-Button" type="Sprite2D" parent="UILayer"]
-position = Vector2(490, 423.568)
-scale = Vector2(4.5, 3.303)
+position = Vector2(422, 693.992)
+scale = Vector2(2, 1.468)
 texture = ExtResource("33_imfdu")
 
 [node name="Label" type="Label" parent="UILayer/Right-Button"]
@@ -389,8 +433,9 @@ text = "RIGHT"
 metadata/_edit_use_anchors_ = true
 
 [node name="Down-Button" type="Sprite2D" parent="UILayer"]
-position = Vector2(303, 560.568)
-scale = Vector2(4.5, 3.546)
+position = Vector2(304, 781.704)
+rotation = 0.0349066
+scale = Vector2(2, 1.576)
 texture = ExtResource("34_400sm")
 
 [node name="Label" type="Label" parent="UILayer/Down-Button"]
@@ -402,8 +447,8 @@ text = "DOWN"
 metadata/_edit_use_anchors_ = true
 
 [node name="Up-Button" type="Sprite2D" parent="UILayer"]
-position = Vector2(303, 314.568)
-scale = Vector2(4.5, 3.415)
+position = Vector2(305, 616.992)
+scale = Vector2(2, 1.518)
 texture = ExtResource("35_lip20")
 
 [node name="Label" type="Label" parent="UILayer/Up-Button"]
@@ -415,18 +460,18 @@ text = "UP"
 metadata/_edit_use_anchors_ = true
 
 [node name="Z-Button" type="Sprite2D" parent="UILayer"]
-position = Vector2(1545, 1004)
+position = Vector2(1543, 967)
 scale = Vector2(2, 1.872)
 texture = ExtResource("30_0jy4g")
 
 [node name="Shift" type="Sprite2D" parent="UILayer"]
-position = Vector2(1744, 784)
+position = Vector2(1742, 747)
 scale = Vector2(2.62109, 2.07421)
 texture = ExtResource("39_x3x2e")
 
 [node name="ESC" type="Sprite2D" parent="UILayer"]
-position = Vector2(126, 72.928)
-scale = Vector2(4.5, 3.473)
+position = Vector2(160, 453.704)
+scale = Vector2(2, 1.544)
 texture = ExtResource("40_c3n0e")
 
 [node name="Label" type="Label" parent="UILayer/ESC"]
@@ -442,12 +487,13 @@ metadata/_edit_use_anchors_ = true
 visible = false
 modulate = Color(0.43, 0, 0, 1)
 offset_left = 608.0
-offset_top = 471.0
+offset_top = 523.0
 offset_right = 1289.0
-offset_bottom = 526.0
+offset_bottom = 636.0
 theme_type_variation = &"GraphFrameTitleLabel"
 theme_override_font_sizes/font_size = 40
-text = "Are you ready to face the final boss"
+text = "Are you ready to face
+ the final boss"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -458,6 +504,7 @@ stream = ExtResource("43_u414g")
 
 [node name="Map3_Creep" type="AudioStreamPlayer" parent="Sound"]
 stream = ExtResource("43_c6ddg")
+volume_db = -8.667
 
 [node name="Map2_Creep" type="AudioStreamPlayer" parent="Sound"]
 stream = ExtResource("43_efr1a")
@@ -475,4 +522,6 @@ stream = ExtResource("46_u414g")
 [connection signal="custom_action" from="UILayer/PetPickupDialog" to="." method="_on_pet_pickup_dialog_custom_action"]
 [connection signal="gui_input" from="UILayer/PauseOverlay" to="." method="_on_pause_overlay_gui_input"]
 [connection signal="mouse_entered" from="UILayer/PauseOverlay" to="." method="_on_pause_overlay_mouse_entered"]
+[connection signal="pressed" from="UILayer/PauseOverlay/Label2" to="." method="_on_label_pressed"]
+[connection signal="pressed" from="UILayer/PauseOverlay/Label2" to="." method="_on_label_2_pressed"]
 [connection signal="pressed" from="UILayer/PauseOverlay/Label" to="." method="_on_label_pressed"]

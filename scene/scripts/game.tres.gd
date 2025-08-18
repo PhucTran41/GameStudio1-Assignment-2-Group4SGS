@@ -14,7 +14,7 @@ extends Node2D
 @onready var laser_container = $LaserContainer
 
 @onready var angel_boss: Area2D = $Map3_ParallaxBackground/Boss
-
+@onready var uilayer: CanvasLayer = $UILayer
 @onready var gos = $UILayer/GameOverScreen
 @onready var pickup_announcement: Label = $UILayer/PickupAnnouncement
 @onready var pet_dialog: ConfirmationDialog = $UILayer/PetPickupDialog
@@ -39,36 +39,60 @@ var _pet_ok := false
 var bg: ParallaxBackground = null
 var _bg_tween: Tween = null
 var _is_game_over := false 
-# Preload the scenes
 
 signal score_changed(new_score: int)
 
 func _ready() -> void:
-	_start_round(current_round)
+
+	if is_instance_valid(uilayer):
+		uilayer.visible = false
+
 	player = get_tree().get_first_node_in_group("Player")
 	if player:
-		if not player.killed.is_connected(_on_player_killed):
+		player.visible = false
+
+	if player:
+		if player.has_signal("killed") and not player.killed.is_connected(_on_player_killed):
 			player.killed.connect(_on_player_killed)
-		if not player.laser_shot.is_connected(_on_player_laser_shot):
+		if player.has_signal("laser_shot") and not player.laser_shot.is_connected(_on_player_laser_shot):
 			player.laser_shot.connect(_on_player_laser_shot)
-
-	var m = _spawn_minmax()
 	
-	boss.visible = false
-	if boss.has_method("hold_position"):
-			boss.hold_position()
-	boss.global_position = Vector2((m.minx + m.maxx) * 0.5, m.miny - 200.0)
+	player.stop_auto_shoot()
 
-	# Setup pet dialog signals
-	if not pet_dialog.confirmed.is_connected(_on_pet_pickup_dialog_confirmed):
-		pet_dialog.confirmed.connect(_on_pet_pickup_dialog_confirmed)
-	if not pet_dialog.canceled.is_connected(_on_pet_pickup_dialog_canceled):
-		pet_dialog.canceled.connect(_on_pet_pickup_dialog_canceled)
+	if pet_dialog:
+		if not pet_dialog.confirmed.is_connected(_on_pet_pickup_dialog_confirmed):
+			pet_dialog.confirmed.connect(_on_pet_pickup_dialog_confirmed)
+		if not pet_dialog.canceled.is_connected(_on_pet_pickup_dialog_canceled):
+			pet_dialog.canceled.connect(_on_pet_pickup_dialog_canceled)
+
+	if enemyTimer: enemyTimer.stop()
+	if pickupsTimer: pickupsTimer.stop()
+
+	_is_game_over = false
+	boss_phase_started = false
+	score = 0
+
+func start_game_from_menu(round_index: int) -> void:
+	# Bật UI + player
+	if is_instance_valid(uilayer):
+		uilayer.visible = true
+
+	player = get_tree().get_first_node_in_group("Player")
+	if player:
+		player.visible = true
+
+	_is_game_over = false
+	boss_phase_started = false
+	score = 0
+
+	current_round = round_index
+	_start_round(current_round)
+	_adjust_for_round()
+	_play_music()
 
 func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("pause_game"):
 			pause_game()
-			
 			
 func pause_game() -> void:
 	pause_overlay.visible = true
@@ -137,11 +161,14 @@ func _initialize_round() -> void:
 				boss.killed.connect(on_boss_round_killed)		
 	
 func _adjust_for_round() -> void:
+	if current_round == 1: 
+		enemyTimer.start(2)
+		
 	if current_round == 2: 
-		enemyTimer.start(1.0) 
+		enemyTimer.start(1.5)
 		
 	if current_round == 3: 
-		enemyTimer.start(2.0) 
+		enemyTimer.start(0.5)
 		
 func _set_walkable_area(round: int) -> void:
 	var walkable_area_path = ""
@@ -326,7 +353,7 @@ func add_score(points: int) -> void:
 		round2_begin_boss_phase_gs1()
 		return 
 		
-	if not boss_phase_started and score >= 150 and current_round == 3: 
+	if not boss_phase_started and score >= 1 and current_round == 3: 
 		boss_phase_started = true
 		round3_begin_boss_phase_gs1()
 		return
@@ -609,3 +636,62 @@ func _on_pet_pickup_dialog_confirmed() -> void:
 	
 func _on_label_pressed() -> void:
 	unpause_game()  
+
+# === game.gd ===
+func _on_label_2_pressed() -> void:
+	# Stop timers
+	if enemyTimer: enemyTimer.stop()
+	if pickupsTimer: pickupsTimer.stop()
+
+	# Clear containers
+	for e in enemy_container.get_children(): e.queue_free()
+	for l in laser_container.get_children(): l.queue_free()
+	for p in pickups_container.get_children(): p.queue_free()
+
+	# Clear pet eggs / companions via groups (phòng khi không nằm trong container)
+	for n in get_tree().get_nodes_in_group("PetPickup"):
+		if n.is_inside_tree(): n.queue_free()
+	for n in get_tree().get_nodes_in_group("PetCompanion"):
+		if n.is_inside_tree(): n.queue_free()
+
+	# Đóng Pet dialog nếu đang mở + reset cờ
+	if is_instance_valid(pet_dialog):
+		pet_dialog.hide()
+		_pet_decided = true
+		_pet_ok = false
+
+	# Stop all sounds
+	for s in $Sound.get_children():
+		if s is AudioStreamPlayer: s.stop()
+
+	player = get_tree().get_first_node_in_group("Player")
+	
+	if player and player.has_method("reset_powers"):
+		player.reset_powers(true)  
+		
+	if player.has_method("reset_stats_and_position"):
+			player.reset_stats_and_position()
+
+	player.stop_auto_shoot()
+	
+	if is_instance_valid(uilayer): uilayer.visible = false
+	if player and player.is_inside_tree(): player.visible = false
+
+	# Free round instance
+	if round_instance and round_instance.is_inside_tree():
+		round_instance.queue_free()
+		round_instance = null
+
+	# Reset flags
+	_is_game_over = false
+	boss_phase_started = false
+	score = 0
+	emit_signal("score_changed", score)	
+	enemy_spawn_counter = 0
+	next_wave_at = randi_range(10, 15)
+
+	# Unpause + show main menu
+	get_tree().paused = false
+	var menu := get_node_or_null("MainMenu")
+	if menu and menu.has_method("reset_to_origin"):
+		menu.reset_to_origin()

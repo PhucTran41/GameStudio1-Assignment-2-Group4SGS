@@ -4,7 +4,7 @@ class_name player extends CharacterBody2D
 #          CONSTS
 # =======================
 # Movement / Dash
-const SPEED              := 300.0
+const SPEED              := 200.0
 const DASH_SPEED         := 600.0
 const DASH_DURATION      := 0.2
 const DASH_COOLDOWN      := 5.0
@@ -24,7 +24,8 @@ const DUR_HORSE   := 15.0
 @export var laser_scene: PackedScene = preload("res://scene/player_laser.tscn")
 @export var explosive_laser_scene: PackedScene
 @export var walkable_area_node = null
-
+@export var move_min_path: NodePath
+@export var move_max_path: NodePath		
 # Cooldowns (có thể khác duration)
 @export var CD_PHOENIX := 20.0
 @export var CD_DRAGON  := 20.0
@@ -33,6 +34,15 @@ const DUR_HORSE   := 15.0
 # =======================
 #         STATE
 # =======================
+
+# --- add these fields ---
+var _origin_captured := false
+var _origin_pos := Vector2.ZERO
+var _origin_health := 10
+var _origin_max_health := 10
+var _origin_shield := 1
+var _origin_max_shield := 2
+
 # Shooting
 var shoot_cd := false
 var auto_shoot_enabled := true
@@ -83,6 +93,8 @@ var _walk_enabled := true
 var _walk_node: Polygon2D
 var _poly_global: PackedVector2Array
 var _walk_xform_cache: Transform2D
+var _min_pos: Vector2
+var _max_pos: Vector2
 
 # =======================
 #        SIGNALS
@@ -98,12 +110,40 @@ signal power_timers_changed(phoenix_time: float, dragon_time: float, horse_time:
 #        LIFECYCLE
 # =======================
 func _ready() -> void:
+	if not _origin_captured:
+		_origin_pos = global_position
+		_origin_health = health
+		_origin_max_health = max_health
+		_origin_shield = shield
+		_origin_max_shield = max_shield
+		_origin_captured = true
 	_reload_walk_polygon()
+	_load_rect_bounds()
 	start_auto_shoot()
 	_emit_timers_changed()
 
+func reset_stats_and_position() -> void:
+	# stop motion/dash
+	velocity = Vector2.ZERO
+	is_dashing = false
+	dash_time_left = 0.0
+	dash_cooldown_left = 0.0
+
+	# restore stats
+	max_health = _origin_max_health
+	health     = _origin_health
+	max_shield = _origin_max_shield
+	shield     = _origin_shield
+	healthChanged.emit()  # let UI update
+
+	# restore position
+	global_position = _origin_pos
+
+	# optional: clear walk-area clamps when going back to menu
+	_walk_enabled = false
+	_reload_walk_polygon()
+	
 func _process(delta: float) -> void:
-	# Toggle auto-shoot
 	if Input.is_action_just_pressed("shoot"):
 		auto_shoot_enabled = !auto_shoot_enabled
 		if auto_shoot_enabled:
@@ -160,7 +200,31 @@ func _process(delta: float) -> void:
 
 	if changed:
 		_emit_timers_changed()
+	
+	if _walk_enabled and _walk_node != null:
+		
+		if _walk_node.get_global_transform() != _walk_xform_cache:
+			reload_walk_polygon()
+		var target := global_position + velocity * delta
+		if Geometry2D.is_point_in_polygon(target, _poly_global):
+			move_and_slide()
+		else:
+			var clipped := _closest_point_on_polygon(target, _poly_global)
+			velocity = (clipped - global_position) / max(delta, 0.000001)
+			move_and_slide()
+	else:
+		
+		move_and_slide()
+		global_position.x = clamp(global_position.x, min(_min_pos.x, _max_pos.x), max(_min_pos.x, _max_pos.x))
+		global_position.y = clamp(global_position.y, min(_min_pos.y, _max_pos.y), max(_min_pos.y, _max_pos.y))
 
+func _load_rect_bounds() -> void:
+	var min_node = get_node_or_null(move_min_path)
+	var max_node = get_node_or_null(move_max_path)
+	if min_node and max_node:
+		_min_pos = min_node.global_position
+		_max_pos = max_node.global_position
+		
 func set_walkable_area_enabled(on: bool) -> void:
 	_walk_enabled = on
 	_reload_walk_polygon()
@@ -430,3 +494,26 @@ func has_horse_unlocked() -> bool: return has_horse
 
 func get_dash_cooldown() -> float: return max(dash_cooldown_left, 0.0)
 func get_dash_cooldown_max() -> float: return DASH_COOLDOWN
+
+func reset_powers(full := true) -> void:
+	# Dừng mọi hiệu ứng đang chạy
+	t_phoenix = 0.0
+	t_dragon  = 0.0
+	t_horse   = 0.0
+	cd_phoenix = 0.0
+	cd_dragon  = 0.0
+	cd_horse   = 0.0
+
+	multi_beam = 1
+	health_drain_per_sec = 0
+	explosive_rounds = false
+	fire_rate_mul = 1.0
+	speed_mul = 1.0
+	_hp_accum = 0.0
+
+	if full:
+		has_phoenix = false
+		has_dragon  = false
+		has_horse   = false
+
+	_emit_timers_changed()
