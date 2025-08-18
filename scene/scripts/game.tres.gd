@@ -24,7 +24,7 @@ var player: Node = null
 var boss: Node = null
 
 var score: int = 0
-var current_round := 3
+var current_round := 2
 var boss_phase_started := false
 var round_instance: Node = null
 var spawn_begin: Node = null
@@ -88,11 +88,18 @@ func _start_round(round_index: int) -> void:
 	round_instance = rounds[round_index - 1].instantiate()  
 	add_child(round_instance)
 	_initialize_round()
+	_play_music()
 
-func _initialize_round() -> void:
-	
-	player = get_tree().get_first_node_in_group("Player")
+func _play_music() -> void:
+	if current_round == 1 and !boss_phase_started:
+		$Sound/Map1_Creep.play()
+	elif current_round == 2 and !boss_phase_started:
+		$Sound/Map2_Creep.play()
+	elif current_round == 3 and !boss_phase_started:
+		$Sound/Map3_Creep.play()
 		
+func _initialize_round() -> void:
+	player = get_tree().get_first_node_in_group("Player")	
 	if current_round == 1:
 		spawn_begin = round_instance.get_node("Map1_ParallaxBackground/SpawnBegin")
 		spawn_end = round_instance.get_node("Map1_ParallaxBackground/SpawnEnd")
@@ -307,18 +314,19 @@ func _on_enemy_died_with_score(points: int) -> void:
 func add_score(points: int) -> void:
 	if _is_game_over: return
 	score += points
+	
 	emit_signal("score_changed", score)	
 	if not boss_phase_started and score >= 50 and current_round == 1: 
 		boss_phase_started = true
 		round1_begin_boss_phase_gs1()
 		return 
 		
-	if not boss_phase_started and score >= 2 and current_round == 2: 
+	if not boss_phase_started and score >= 100 and current_round == 2: 
 		boss_phase_started = true
 		round2_begin_boss_phase_gs1()
 		return 
 		
-	if not boss_phase_started and score >= 2 and current_round == 3: 
+	if not boss_phase_started and score >= 15 and current_round == 3: 
 		boss_phase_started = true
 		round3_begin_boss_phase_gs1()
 		return
@@ -326,8 +334,10 @@ func add_score(points: int) -> void:
 	if boss_phase_started:
 		return
 
-	if score % 50 == 0:
+	if score % 20 == 0:
+				
 		var available := []
+		
 		if player and player.has_method("has_phoenix_unlocked") and not player.has_phoenix_unlocked():
 			available.append("phoenix")
 		if player and player.has_method("has_dragon_unlocked") and not player.has_dragon_unlocked():
@@ -362,7 +372,7 @@ func round1_begin_boss_phase_gs1() -> void:
 
 	var middle_x: float = (spawn_begin.global_position.x + spawn_end.global_position.x) * 0.5
 	var tw := create_tween()
-	tw.tween_property(player, "global_position", Vector2(middle_x, player.global_position.y), 3.0) \
+	tw.tween_property(player, "global_position", Vector2(middle_x, 900), 3.0) \
 		.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	await tw.finished
 
@@ -378,7 +388,7 @@ func round1_summon_boss_gs1() -> void:
 	var from := Vector2(center.x, m.miny - 100.0)
 
 	if boss.has_method("gs1_intro_fly_in"):
-		boss.visible = true           # đảm bảo nhìn thấy trong lúc bay vào (tuỳ animation)
+		boss.visible = true           
 		await boss.gs1_intro_fly_in(from, center, 1.6)
 
 	if boss.has_method("activate_patrol"):
@@ -394,13 +404,14 @@ func round3_begin_boss_phase_gs1() -> void:
 	enemyTimer.stop()
 	pickupsTimer.stop()
 	await _wait_clear_enemies_gs1()
-	
+	$Sound/Map3_Creep.stop()
+	$Sound/Map3_Boss.play()
 	if _is_game_over: return
 
 	var player_tween = create_tween()
 	player.stop_auto_shoot()
 	var middle_x = (spawn_begin.global_position.x + spawn_end.global_position.x) / 2
-	player_tween.tween_property(player, "global_position", Vector2(middle_x, player.global_position.y), 3.0)
+	player_tween.tween_property(player, "global_position", Vector2(middle_x, 900), 3.0)
 	player_tween.finished.connect(Callable(self, "_on_player_movement_finished"))
 		
 	var momda := round_instance.get_node("Map3_ParallaxBackground/Momda")
@@ -416,7 +427,20 @@ func round3_begin_boss_phase_gs1() -> void:
 		player.stop_auto_shoot()
 
 	_remove_walk_area_nodes()
+	var ann = $UILayer/FinalBossAnnoucement
+	ann.visible = true
+	
+	await get_tree().create_timer(5.0).timeout
+	
+	var tw := create_tween()
+	tw.tween_property(ann, "position:x", ann.position.x + 600, 1.5) \
+		.set_trans(Tween.TRANS_SINE) \
+		.set_ease(Tween.EASE_IN_OUT)
+	
+	await tw.finished
+	ann.visible = false
 
+	
 	await round3_summon_boss_gs1()
 
 func _remove_walk_area_nodes() -> void:
@@ -455,7 +479,7 @@ func round3_summon_boss_gs1() -> void:
 	var center = Vector2((m.minx + m.maxx) * 0.5, (m.miny + m.maxy))
 	var from = Vector2(center.x, m.miny - 100.0)
 	if boss.has_method("gs1_intro_fly_in"):
-		await boss.gs1_intro_fly_in(from, center, 1.6)
+		await boss.gs1_intro_fly_in(from, center, 4)
 	if boss.has_method("activate_patrol"):
 		boss.activate_patrol(m.minx, m.maxx)
 	boss.visible = true
@@ -469,12 +493,12 @@ func round2_begin_boss_phase_gs1() -> void:
 	enemyTimer.stop()
 	pickupsTimer.stop()
 	await _wait_clear_enemies_gs1()
-	
-	# Move player to the boss area (along the X-axis)
+	$Sound/Map2_Creep.stop()	
+	$Sound/Map2_Boss.play()
 	var player_tween = create_tween()
 	player.stop_auto_shoot()
 	var middle_x = (spawn_begin.global_position.x + spawn_end.global_position.x) / 2
-	player_tween.tween_property(player, "global_position", Vector2(middle_x, player.global_position.y), 3.0)
+	player_tween.tween_property(player, "global_position", Vector2(middle_x, 900), 3.0)
 	player_tween.finished.connect(Callable(self, "_on_player_movement_finished"))
 
 func _on_player_movement_finished() -> void:
@@ -484,8 +508,6 @@ func _on_player_movement_finished() -> void:
 	fade_out_tween.set_trans(Tween.TRANS_SINE)  # Sine transition
 	fade_out_tween.set_ease(Tween.EASE_IN_OUT)  # In-Out easing
 	fade_out_tween.finished.connect(Callable(self, "_on_fade_out_finished"))
-
-	# Move the walkable area upwards to follow the player
 	var walkable_area_tween = create_tween()
 	walkable_area_tween.tween_property(player._walk_node, "global_position:y", spawn_begin.global_position.y + 200, 3.0)
 
@@ -498,11 +520,13 @@ func _on_fade_out_finished() -> void:
 	fade_in_tween.finished.connect(Callable(self, "_on_fade_in_finished"))
 
 func _on_fade_in_finished() -> void:
+	
 	round2_normal_phase.visible = false
 	round2_boss_phase.visible = true
 	
 	# Enable the boss phase's walkable area
 	_set_walkable_area(2)
+		
 	player.set_walkable_area_enabled(true)
 	var m = _spawn_minmax()
 	var center = Vector2((m.minx + m.maxx) * 0.5, (m.miny + m.maxy))

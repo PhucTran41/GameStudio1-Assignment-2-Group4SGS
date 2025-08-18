@@ -111,7 +111,7 @@ func _reset_timers_and_state(start_state: BossState) -> void:
 
 	current_state = start_state
 
-func gs1_intro_fly_in(from: Vector2, to: Vector2, duration := 1.5) -> void:
+func gs1_intro_fly_in(from: Vector2, to: Vector2, duration := 8) -> void:
 	visible = true
 	active = false
 	global_position = from

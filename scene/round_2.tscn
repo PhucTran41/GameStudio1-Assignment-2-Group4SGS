@@ -338,11 +338,13 @@ shape = SubResource("CircleShape2D_hcloo")
 [node name="Map2_BossPhase" type="Node2D" parent="Map2_ParallaxBackground"]
 visible = false
 
-[node name="Map2_ParallaxLayerPurple" type="ParallaxLayer" parent="Map2_ParallaxBackground/Map2_BossPhase"]
+[node name="ParallaxBackground" type="ParallaxBackground" parent="Map2_ParallaxBackground/Map2_BossPhase"]
+
+[node name="Map2_ParallaxLayerPurple" type="ParallaxLayer" parent="Map2_ParallaxBackground/Map2_BossPhase/ParallaxBackground"]
 position = Vector2(627, 0)
 motion_mirroring = Vector2(0, 960)
 
-[node name="Map2" type="AnimatedSprite2D" parent="Map2_ParallaxBackground/Map2_BossPhase/Map2_ParallaxLayerPurple"]
+[node name="Map2" type="AnimatedSprite2D" parent="Map2_ParallaxBackground/Map2_BossPhase/ParallaxBackground/Map2_ParallaxLayerPurple"]
 position = Vector2(328, 548)
 scale = Vector2(0.422792, 0.426854)
 sprite_frames = SubResource("SpriteFrames_a3eux")

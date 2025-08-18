@@ -17,7 +17,7 @@ script = ExtResource("2_a1764")
 script = ExtResource("1_a1764")
 
 [node name="SpawnEnd" type="Marker2D" parent="Map1_ParallaxBackground" groups=["SpawnEnd"]]
-position = Vector2(1220, 108.36)
+position = Vector2(1220, 70)
 
 [node name="SpawnBegin" type="Marker2D" parent="Map1_ParallaxBackground" groups=["SpawnBegin"]]
 position = Vector2(676, 38.36)
@@ -34,6 +34,6 @@ position = Vector2(622, -5)
 motion_mirroring = Vector2(0, 960)
 
 [node name="Map1" type="Sprite2D" parent="Map1_ParallaxBackground/Map_ParallaxLayerPurple"]
-position = Vector2(325, 544.36)
-scale = Vector2(0.419444, 0.419444)
+position = Vector2(325, 490.736)
+scale = Vector2(0.419444, 0.37755)
 texture = ExtResource("3_vu16u")
