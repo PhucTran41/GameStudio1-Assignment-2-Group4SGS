@@ -21,7 +21,7 @@ scale = Vector2(0.323913, 0.36003)
 texture = ExtResource("2_n25ce")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(4, -10)
+position = Vector2(-1, -4)
 shape = SubResource("CapsuleShape2D_7y75f")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

@@ -75,7 +75,7 @@ func _ready() -> void:
 	score = 0
 
 func start_game_from_menu(round_index: int) -> void:
-	# Bật UI + player
+
 	if is_instance_valid(uilayer):
 		uilayer.visible = true
 
@@ -169,12 +169,15 @@ func _initialize_round() -> void:
 	
 func _adjust_for_round() -> void:
 	if current_round == 1: 
+		pickupsTimer.start(3)
 		enemyTimer.start(2)
 		
 	if current_round == 2: 
+		pickupsTimer.start(4.5)
 		enemyTimer.start(1.5)
 		
 	if current_round == 3: 
+		pickupsTimer.start(5)
 		enemyTimer.start(0.5)
 		
 func _set_walkable_area(round: int) -> void:
@@ -212,6 +215,11 @@ func _on_player_move_finished() -> void:
 func on_boss_round_killed():
 	
 	player.stop_auto_shoot()
+	
+	for s in $Sound.get_children():
+		if s is AudioStreamPlayer: s.stop()
+		
+	$"Sound/Game-level-complete".play()	
 	
 	if current_round == 3:
 		print('YOU ARE VICTORY!!!')
@@ -309,6 +317,7 @@ var selected_pickup_scene : PackedScene
 func _on_pickups_spaw_timer_timeout() -> void:
 	if _is_game_over: return
 	var pickups_to_spawn = 1
+	print('yes')
 	selected_pickup_scene = pickups_scenes.pick_random()
 	for i in range(pickups_to_spawn):
 		var pickup = selected_pickup_scene.instantiate()
@@ -321,14 +330,42 @@ func _on_pickups_spaw_timer_timeout() -> void:
 
 func _on_player_killed():
 	_is_game_over = true
+	for s in $Sound.get_children():
+		if s is AudioStreamPlayer: s.stop()
+		
+	$Sound/FastGameOver.play()
+	
 	enemyTimer.stop()
 	pickupsTimer.stop()
+	
+	for e in enemy_container.get_children(): e.queue_free()
+	for l in laser_container.get_children(): l.queue_free()
+	for p in pickups_container.get_children(): p.queue_free()
+	
 	if _bg_tween and _bg_tween.is_valid():
 		_bg_tween.kill()
 		_bg_tween = null
-			
-	await get_tree().create_timer(0.5).timeout
+	
+
+	await get_tree().create_timer(3).timeout
+		
+	$Sound/FastGameOver.stop()
+	
+	if player and player.is_inside_tree(): player.visible = false
+
+	if round_instance and round_instance.is_inside_tree():
+		round_instance.queue_free()
+		round_instance = null
+
+	_is_game_over = false
+	boss_phase_started = false
+	score = 0
+	emit_signal("score_changed", score)	
+	enemy_spawn_counter = 0
+	next_wave_at = randi_range(10, 15)
+	
 	gos.visible = true
+	$"Sound/Game-over-ost-ashen".play()
 
 func _on_player_laser_shot(laser_scene, location):
 	if _is_game_over: return
@@ -338,9 +375,11 @@ func _on_player_laser_shot(laser_scene, location):
 	laser_container.add_child(laser)
 
 func _on_enemy_died_with_score(points: int) -> void:
+	
 	if _is_game_over: return
+	
 	add_score(points)
-	# player có thể đã bị free
+	
 	if player == null or !is_instance_valid(player):
 		player = get_tree().get_first_node_in_group("Player")
 	if player and player.has_method("on_enemy_killed"):
@@ -665,10 +704,7 @@ func _on_player_dragonfire_cast(dmg: int, beam_scene: PackedScene, origin: Vecto
 			laser_container.add_child(beam)
 		else:
 			add_child(beam)
-
-	
 		
-
 func _on_pet_pickup_dialog_canceled() -> void:
 	_pet_ok = false
 	_pet_decided = true
@@ -682,7 +718,6 @@ func _on_pet_pickup_dialog_confirmed() -> void:
 func _on_label_pressed() -> void:
 	unpause_game()  
 
-# === game.gd ===
 func _on_label_2_pressed() -> void:
 
 	if enemyTimer: enemyTimer.stop()
@@ -718,12 +753,10 @@ func _on_label_2_pressed() -> void:
 	if is_instance_valid(uilayer): uilayer.visible = false
 	if player and player.is_inside_tree(): player.visible = false
 
-	# Free round instance
 	if round_instance and round_instance.is_inside_tree():
 		round_instance.queue_free()
 		round_instance = null
 
-	# Reset flags
 	_is_game_over = false
 	boss_phase_started = false
 	score = 0
@@ -731,7 +764,6 @@ func _on_label_2_pressed() -> void:
 	enemy_spawn_counter = 0
 	next_wave_at = randi_range(10, 15)
 
-	# Unpause + show main menu
 	get_tree().paused = false
 	var menu := get_node_or_null("MainMenu")
 	if menu and menu.has_method("reset_to_origin"):

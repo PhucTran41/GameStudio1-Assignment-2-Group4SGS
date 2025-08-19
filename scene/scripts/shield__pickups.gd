@@ -12,6 +12,8 @@ func _physics_process(delta: float) -> void:
 func _on_body_entered(body: Node2D) -> void:
 	if body is player:
 		body.add_shield(1)
+		var sound = get_tree().get_first_node_in_group("PowerUpSound")
+		sound.play()
 		queue_free()
 
 func _on_visible_on_screen_enabler_2d_screen_exited() -> void:

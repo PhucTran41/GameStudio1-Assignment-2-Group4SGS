@@ -1,4 +1,4 @@
-[gd_scene load_steps=51 format=3 uid="uid://ckfxl48qvgsnw"]
+[gd_scene load_steps=55 format=3 uid="uid://ckfxl48qvgsnw"]
 
 [ext_resource type="PackedScene" uid="uid://cn23rk5law4nm" path="res://scene/creep/creep.tscn" id="1_80nbo"]
 [ext_resource type="Script" uid="uid://cyk4ij8xb2o5s" path="res://scene/scripts/game.tres.gd" id="1_p1ry8"]
@@ -49,7 +49,11 @@
 [ext_resource type="AudioStream" uid="uid://dbo52deyml3k3" path="res://Sound/Map1_Creep.mp3" id="43_u414g"]
 [ext_resource type="AudioStream" uid="uid://bahhc6ngswkjr" path="res://Sound/Map2_Boss.mp3" id="44_x3x2e"]
 [ext_resource type="Script" uid="uid://cqfddvyadir1x" path="res://scene/scripts/label.gd" id="45_gs7ni"]
+[ext_resource type="AudioStream" uid="uid://c8uwbou4icb1i" path="res://Sound/Power-up-225608.mp3" id="46_6lyqh"]
+[ext_resource type="AudioStream" uid="uid://drnihkdw7ha4m" path="res://Sound/mixkit-piano-game-over-1941.wav" id="46_770mg"]
+[ext_resource type="AudioStream" uid="uid://sx283ji7cfyj" path="res://Sound/Game-Level-complete.wav" id="46_saluk"]
 [ext_resource type="AudioStream" uid="uid://dl0ae0dpk0uyi" path="res://Sound/Map3_Boss.mp3" id="46_u414g"]
+[ext_resource type="AudioStream" uid="uid://bdxs10qx6fl7y" path="res://Sound/GAME-OVER-OST-Ashen.mp3" id="47_6lyqh"]
 
 [node name="Game" type="Node2D" groups=["game"]]
 position = Vector2(452, -7)
@@ -488,6 +492,19 @@ text = "Score: 0"
 script = ExtResource("45_gs7ni")
 
 [node name="Sound" type="Node" parent="."]
+
+[node name="Power-up" type="AudioStreamPlayer" parent="Sound" groups=["PowerUpSound"]]
+stream = ExtResource("46_6lyqh")
+volume_db = -0.125
+
+[node name="FastGameOver" type="AudioStreamPlayer" parent="Sound"]
+stream = ExtResource("46_770mg")
+
+[node name="Game-over-ost-ashen" type="AudioStreamPlayer" parent="Sound"]
+stream = ExtResource("47_6lyqh")
+
+[node name="Game-level-complete" type="AudioStreamPlayer" parent="Sound"]
+stream = ExtResource("46_saluk")
 
 [node name="Map1_Creep" type="AudioStreamPlayer" parent="Sound"]
 stream = ExtResource("43_u414g")

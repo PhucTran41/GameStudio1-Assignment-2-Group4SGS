@@ -37,7 +37,7 @@ var patrol_max_x := 800.0
 
 # Health system
 var max_health = 120
-var current_health = 20
+var current_health = 10
 var current_phase = BossPhase.PHASE_1
 signal health_changed(new_health, max_health)
 signal phase_changed(new_phase)
@@ -430,7 +430,7 @@ func teleport_to_player():
 
 func take_damage(amount: int):
 	print("Boss taking ", amount, " damage!")
-	if current_health <= 0:
+	if current_health == 0:
 			boss_died()
 
 func trigger_phase_transition():

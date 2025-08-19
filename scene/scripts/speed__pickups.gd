@@ -14,7 +14,9 @@ func _physics_process(delta: float) -> void:
 
 func _on_body_entered(body: Node2D) -> void:
 	if body is player:
-		body.boost_speed(1.5, 3.0)  # 1.5x speed for 3 seconds
+		body.boost_speed(1.5, 3.0)  
+		var sound = get_tree().get_first_node_in_group("PowerUpSound")
+		sound.play()
 	queue_free()
 
 
