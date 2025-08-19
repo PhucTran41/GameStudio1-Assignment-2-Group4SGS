@@ -1,4 +1,4 @@
-[gd_scene load_steps=65 format=3 uid="uid://ckfxl48qvgsnw"]
+[gd_scene load_steps=66 format=3 uid="uid://ckfxl48qvgsnw"]
 
 [ext_resource type="PackedScene" uid="uid://cn23rk5law4nm" path="res://scene/creep/creep.tscn" id="1_80nbo"]
 [ext_resource type="Script" uid="uid://cyk4ij8xb2o5s" path="res://scene/scripts/game.tres.gd" id="1_p1ry8"]
@@ -52,6 +52,7 @@
 [ext_resource type="AudioStream" uid="uid://c8uwbou4icb1i" path="res://Sound/Power-up-225608.mp3" id="46_6lyqh"]
 [ext_resource type="AudioStream" uid="uid://drnihkdw7ha4m" path="res://Sound/mixkit-piano-game-over-1941.wav" id="46_770mg"]
 [ext_resource type="AudioStream" uid="uid://c668u67tb8wwx" path="res://Sound/Phoenix_Fire.mp3" id="46_b5wrk"]
+[ext_resource type="AudioStream" uid="uid://bd2uy6u8xq40p" path="res://Sound/unlockpet.mp3" id="46_hfg0d"]
 [ext_resource type="AudioStream" uid="uid://pt0dvj77pk48" path="res://Sound/wind-magic-4-378629.mp3" id="46_kobsv"]
 [ext_resource type="AudioStream" uid="uid://imfp1s0pg51d" path="res://Sound/enemydamage.mp3" id="46_l2xpq"]
 [ext_resource type="AudioStream" uid="uid://dp227qh183k7o" path="res://Sound/enemyshoot.mp3" id="46_pueyi"]
@@ -471,7 +472,7 @@ text = "Score: 0"
 script = ExtResource("45_gs7ni")
 
 [node name="PauseOverlay" type="ColorRect" parent="UILayer"]
-visible = false
+top_level = true
 anchors_preset = -1
 anchor_left = 0.335438
 anchor_right = 0.335438
@@ -518,11 +519,16 @@ re-play the game)"
 
 [node name="Sound" type="Node" parent="."]
 
+[node name="Unlockpet" type="AudioStreamPlayer" parent="Sound"]
+stream = ExtResource("46_hfg0d")
+
 [node name="Enemydamage" type="AudioStreamPlayer" parent="Sound"]
 stream = ExtResource("46_l2xpq")
+volume_db = -18.571
 
 [node name="Enemyshoot" type="AudioStreamPlayer" parent="Sound"]
 stream = ExtResource("46_pueyi")
+volume_db = -23.524
 
 [node name="Creep_die" type="AudioStreamPlayer" parent="Sound"]
 stream = ExtResource("46_tq4ud")

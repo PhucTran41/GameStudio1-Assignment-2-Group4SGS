@@ -32,10 +32,6 @@ func died():
 func _on_visible_on_screen_enabler_2d_screen_exited() -> void: 
 	queue_free()
 
-func _on_area_entered(area: Area2D) -> void:
-	if area.scene_file_path == "res://scene/player_laser.tscn":
-		take_damage()
-
 func _on_body_entered(body: Node2D) -> void: 
 	if body is player:
 		if body.shield > 0:

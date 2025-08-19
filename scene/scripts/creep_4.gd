@@ -2,7 +2,6 @@ class_name creep4
 extends creep1
 
 @onready var muzzle: Node2D = $Muzzle
-@onready var shoot_sound = get_node("/root/Game/Sound/Enemyshoot")
 
 signal laser_shot(location: Vector2)
 
@@ -71,7 +70,6 @@ func _physics_process(delta: float) -> void:
 		queue_free()
 
 func _process(delta: float) -> void:
-	sound_timer += delta
 	if state == State.MOVING:
 		time_since_last_shot += delta
 		if time_since_last_shot >= shoot_interval:
@@ -86,9 +84,6 @@ func _start_shoot() -> void:
 
 func _emit_shot() -> void:
 	laser_shot.emit(muzzle.global_position)
-	if sound_timer >= sound_cooldown:
-		shoot_sound.play()
-		sound_timer = 0.0
 
 func _point_in_rect(p: Vector2, top_left: Vector2, bottom_right: Vector2) -> bool:
 	return p.x >= top_left.x and p.x <= bottom_right.x \

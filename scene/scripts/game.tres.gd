@@ -309,6 +309,7 @@ func _on_creep_laser_shot(location: Vector2) -> void:
 	var laser := enemy_laser_scene.instantiate()
 	laser.global_position = location
 	laser.add_to_group("EnemyLaser")
+	$Sound/Enemyshoot.play()
 	laser_container.add_child(laser)
 
 func _wire_enemy(e: Node) -> void:
@@ -736,6 +737,7 @@ func _on_pet_pickup_dialog_canceled() -> void:
 func _on_pet_pickup_dialog_confirmed() -> void:
 	_pet_ok = true
 	_pet_decided = true
+	$Sound/Unlockpet.play()
 	get_tree().paused = false
 	
 func _on_label_pressed() -> void:
