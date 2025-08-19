@@ -97,6 +97,7 @@ script = ExtResource("17_3pnen")
 position = Vector2(487, 985)
 collision_layer = 3
 script = ExtResource("3_33cqm")
+fire_rate = 2.0
 move_min_path = NodePath("../MinMove")
 move_max_path = NodePath("../MaxMove")
 
@@ -337,49 +338,6 @@ initial_position = 1
 ok_button_text = "Activate"
 cancel_button_text = "Skip"
 
-[node name="PauseOverlay" type="ColorRect" parent="UILayer"]
-anchors_preset = -1
-anchor_left = 0.335438
-anchor_right = 0.645146
-anchor_bottom = 0.75463
-offset_left = 6.95996
-offset_top = -7.0
-offset_right = 5.31995
-offset_bottom = 262.0
-color = Color(1, 1, 1, 0.409)
-metadata/_edit_use_anchors_ = true
-
-[node name="Label2" type="Button" parent="UILayer/PauseOverlay"]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.0117743
-anchor_top = 0.445992
-anchor_right = 1.0053
-anchor_bottom = 0.605177
-offset_left = -6.98315
-offset_top = 50.4502
-offset_right = -1.14319
-offset_bottom = 50.9592
-theme_override_font_sizes/font_size = 50
-text = "Return To Main Menu"
-metadata/_edit_use_anchors_ = true
-
-[node name="Label" type="Button" parent="UILayer/PauseOverlay"]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.0084317
-anchor_top = 0.234738
-anchor_right = 1.00196
-anchor_bottom = 0.393923
-offset_left = -6.00098
-offset_top = -24.244
-offset_right = -0.161011
-offset_bottom = -23.735
-theme_override_font_sizes/font_size = 50
-text = "PAUSED
-(Pressed to 
-re-play the game)"
-
 [node name="X-button" type="Sprite2D" parent="UILayer"]
 position = Vector2(1680, 967)
 scale = Vector2(2, 2)
@@ -505,6 +463,52 @@ theme_override_font_sizes/font_size = 80
 text = "Score: 0"
 script = ExtResource("45_gs7ni")
 
+[node name="PauseOverlay" type="ColorRect" parent="UILayer"]
+visible = false
+anchors_preset = -1
+anchor_left = 0.335438
+anchor_right = 0.335438
+offset_left = 6.95898
+offset_top = -3.0
+offset_right = 595.959
+offset_bottom = 1084.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+color = Color(1, 1, 1, 0.409)
+
+[node name="Label2" type="Button" parent="UILayer/PauseOverlay"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.0117743
+anchor_top = 0.445992
+anchor_right = 1.0053
+anchor_bottom = 0.605177
+offset_left = -6.98315
+offset_top = 50.4502
+offset_right = -1.14319
+offset_bottom = 50.9592
+theme_override_font_sizes/font_size = 50
+text = "Return To Main Menu"
+metadata/_edit_use_anchors_ = true
+
+[node name="Label" type="Button" parent="UILayer/PauseOverlay"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.0084317
+anchor_top = 0.234738
+anchor_right = 1.00196
+anchor_bottom = 0.393923
+offset_left = -6.00098
+offset_top = -24.244
+offset_right = -0.161011
+offset_bottom = -23.735
+theme_override_font_sizes/font_size = 50
+text = "PAUSED
+(Pressed to 
+re-play the game)"
+
 [node name="Sound" type="Node" parent="."]
 
 [node name="PhoenixFire" type="AudioStreamPlayer" parent="Sound"]
@@ -538,6 +542,7 @@ volume_db = -8.667
 
 [node name="Map2_Creep" type="AudioStreamPlayer" parent="Sound"]
 stream = ExtResource("43_efr1a")
+volume_db = -6.19
 
 [node name="Map2_Boss" type="AudioStreamPlayer" parent="Sound"]
 stream = ExtResource("44_x3x2e")
@@ -551,8 +556,5 @@ stream = ExtResource("46_u414g")
 [connection signal="canceled" from="UILayer/PetPickupDialog" to="." method="_on_pet_pickup_dialog_canceled"]
 [connection signal="confirmed" from="UILayer/PetPickupDialog" to="." method="_on_pet_pickup_dialog_confirmed"]
 [connection signal="custom_action" from="UILayer/PetPickupDialog" to="." method="_on_pet_pickup_dialog_custom_action"]
-[connection signal="gui_input" from="UILayer/PauseOverlay" to="." method="_on_pause_overlay_gui_input"]
-[connection signal="mouse_entered" from="UILayer/PauseOverlay" to="." method="_on_pause_overlay_mouse_entered"]
-[connection signal="pressed" from="UILayer/PauseOverlay/Label2" to="." method="_on_label_pressed"]
 [connection signal="pressed" from="UILayer/PauseOverlay/Label2" to="." method="_on_label_2_pressed"]
 [connection signal="pressed" from="UILayer/PauseOverlay/Label" to="." method="_on_label_pressed"]

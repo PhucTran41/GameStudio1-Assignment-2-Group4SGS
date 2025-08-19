@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c6ya40ulmdvwy"
-path="res://.godot/imported/Map 1.png-49744916a2d7e41bb55f815be6686fbd.ctex"
+uid="uid://bjdlabrtctsdk"
+path="res://.godot/imported/Unicorn-Anim.png-8ef877410c5d4a0baba3d3dd096ab05e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://PNG/Asset/Map 1.png"
-dest_files=["res://.godot/imported/Map 1.png-49744916a2d7e41bb55f815be6686fbd.ctex"]
+source_file="res://PNG/Unicorn-Anim.png"
+dest_files=["res://.godot/imported/Unicorn-Anim.png-8ef877410c5d4a0baba3d3dd096ab05e.ctex"]
 
 [params]
 

@@ -9,6 +9,9 @@ const DUR_PHOENIX := 20.0
 const DUR_DRAGON  := 20.0
 const DUR_HORSE   := 15.0
 
+@onready var normal = $Sprite2D
+@onready var onpet = $AnimatedSprite2D
+
 @onready var muzzle: Node2D = $Muzzle
 @export var fire_rate := 4.0
 @export var laser_scene: PackedScene = preload("res://scene/player_laser.tscn")
@@ -25,6 +28,8 @@ const DUR_HORSE   := 15.0
 @export var CD_DRAGON  := 20.0
 @export var CD_HORSE   := 15.0
 
+enum Pet { NONE, PHOENIX, DRAGON, HORSE }
+var active_pet: Pet = Pet.NONE
 var _origin_captured := false
 var _origin_pos := Vector2.ZERO
 var _origin_health := 10
@@ -48,9 +53,9 @@ var dash_time_left := 0.0
 var dash_cooldown_left := 0.0
 var dash_direction := Vector2.ZERO
 
-var has_phoenix := true
-var has_dragon  := true
-var has_horse   := true
+var has_phoenix := false
+var has_dragon  := false
+var has_horse   := false
 
 var t_phoenix := 0.0
 var t_dragon  := 0.0
@@ -101,6 +106,8 @@ func _ready() -> void:
 	_reload_walk_polygon()
 	_load_rect_bounds()
 	start_auto_shoot()
+	active_pet = Pet.NONE
+	_use_normal_form()
 	_emit_timers_changed()
 
 func reset_stats_and_position() -> void:
@@ -195,7 +202,6 @@ func _process(delta: float) -> void:
 			velocity = (clipped - global_position) / max(delta, 0.000001)
 			move_and_slide()
 	else:
-		
 		move_and_slide()
 		global_position.x = clamp(global_position.x, min(_min_pos.x, _max_pos.x), max(_min_pos.x, _max_pos.x))
 		global_position.y = clamp(global_position.y, min(_min_pos.y, _max_pos.y), max(_min_pos.y, _max_pos.y))
@@ -218,6 +224,20 @@ func reload_walk_polygon() -> void:
 	for v in _walk_node.polygon:
 		_poly_global.append(xf * v)
 	_walk_xform_cache = xf
+
+func _use_normal_form() -> void:
+	normal.visible = true
+	onpet.visible = false
+	onpet.stop() 
+
+func _use_pet_form(which: Pet) -> void:
+	active_pet = which
+	normal.visible = false
+	onpet.visible = true
+	match which:
+		Pet.PHOENIX: onpet.play("phoenix")
+		Pet.DRAGON:  onpet.play("dragon")
+		Pet.HORSE:   onpet.play("horse")
 	
 # =======================
 #       SHOOTING
@@ -312,22 +332,25 @@ func is_phoenix_ready() -> bool:
 
 func activate_phoenix() -> void:
 	if not is_phoenix_ready(): return
+	if active_pet == Pet.NONE: 	_use_pet_form(Pet.PHOENIX)
 	t_phoenix = DUR_PHOENIX
 	multi_beam = 3
-	health_drain_per_sec = 1
+	health_drain_per_sec = 0.5
 	_emit_timers_changed()
 
 func _end_phoenix() -> void:
 	multi_beam = 1
 	health_drain_per_sec = 0
+	active_pet = Pet.NONE
+	_use_normal_form()
 
 # --- Dragon ---
 func is_dragon_ready() -> bool:
 	return has_dragon and t_dragon <= 0.0 and cd_dragon <= 0.0
 
 func activate_dragon() -> void:
-	if not is_dragon_ready(): 
-		return
+	if not is_dragon_ready(): return
+	if active_pet == Pet.NONE: 	_use_pet_form(Pet.DRAGON)
 	t_dragon = DUR_DRAGON
 	explosive_rounds = true
 	emit_signal("request_spawn_rate_multiplier", 1.4)
@@ -340,6 +363,8 @@ func activate_dragon() -> void:
 func _end_dragon() -> void:
 	explosive_rounds = false
 	emit_signal("request_spawn_rate_multiplier", 1.0)
+	active_pet = Pet.NONE
+	_use_normal_form()
 
 # --- Horse ---
 func is_horse_ready() -> bool:
@@ -347,6 +372,7 @@ func is_horse_ready() -> bool:
 
 func activate_horse() -> void:
 	if not is_horse_ready(): return
+	if active_pet == Pet.NONE: 	_use_pet_form(Pet.HORSE)
 	t_horse = DUR_HORSE
 	fire_rate_mul = 2.0
 	speed_mul = 0.6
@@ -355,7 +381,8 @@ func activate_horse() -> void:
 func _end_horse() -> void:
 	fire_rate_mul = 1.0
 	speed_mul = 1.0
-
+	active_pet = Pet.NONE
+	_use_normal_form()
 # =======================
 #     PHYSICS / MOVE
 # =======================
@@ -494,4 +521,24 @@ func reset_powers(full := true) -> void:
 		has_dragon  = false
 		has_horse   = false
 
+	active_pet = Pet.NONE
+	_use_normal_form()
 	_emit_timers_changed()
+
+var is_mounting := false
+
+func mount_phoenix_visual() -> void:
+	if is_mounting: return
+	is_mounting = true
+	# chỉ đổi hiển thị
+	normal.visible = false
+	onpet.visible = true
+	onpet.play("phoenix")  
+
+func unmount_visual() -> void:
+	if not is_mounting: return
+	is_mounting = false
+	if typeof(active_pet) != TYPE_NIL and active_pet != Pet.NONE:
+		_use_pet_form(active_pet)
+	else:
+		_use_normal_form()

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dwcncc12jw5vd"
-path="res://.godot/imported/playerShip1_green.png-e6c3d583fee12f3ae2b3aaa37fb74f1b.ctex"
+uid="uid://b2scctva0rmpm"
+path="res://.godot/imported/Map1-Clouds-Sheet.png-a2904ffb2cfcb7779e1c0792362be50b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://PNG/playerShip1_green.png"
-dest_files=["res://.godot/imported/playerShip1_green.png-e6c3d583fee12f3ae2b3aaa37fb74f1b.ctex"]
+source_file="res://PNG/Asset/Map1-Clouds-Sheet.png"
+dest_files=["res://.godot/imported/Map1-Clouds-Sheet.png-a2904ffb2cfcb7779e1c0792362be50b.ctex"]
 
 [params]
 

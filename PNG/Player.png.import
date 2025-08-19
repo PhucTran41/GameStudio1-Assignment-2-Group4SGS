@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dbam86yk3lf5x"
-path="res://.godot/imported/—Pngtree—red dragon fire breath clipart_8624971.png-02973f4c38f66280c04b411ca66270ce.ctex"
+uid="uid://fip88gh7y0q5"
+path="res://.godot/imported/Player.png-580747b9d82ed87f95dcba7aecf0047c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://PNG/Pets/—Pngtree—red dragon fire breath clipart_8624971.png"
-dest_files=["res://.godot/imported/—Pngtree—red dragon fire breath clipart_8624971.png-02973f4c38f66280c04b411ca66270ce.ctex"]
+source_file="res://PNG/Player.png"
+dest_files=["res://.godot/imported/Player.png-580747b9d82ed87f95dcba7aecf0047c.ctex"]
 
 [params]
 

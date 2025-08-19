@@ -92,7 +92,7 @@ func start_game_from_menu(round_index: int) -> void:
 	_adjust_for_round()
 
 func _process(delta: float) -> void:
-	if Input.is_action_just_pressed("pause_game"):
+	if Input.is_action_just_pressed("pause_game") and !$MainMenu.visible:
 			pause_game()
 			
 func pause_game() -> void:
@@ -135,6 +135,7 @@ func _initialize_round() -> void:
 		spawn_end = round_instance.get_node("Map1_ParallaxBackground/SpawnEnd")
 		boss = round_instance.get_node("Boss")
 		boss.visible = false
+		var m = _spawn_minmax()
 		bg = round_instance.get_node("Map1_ParallaxBackground")  		
 		
 		if boss:
@@ -149,10 +150,13 @@ func _initialize_round() -> void:
 		round2_normal_phase = round_instance.get_node("Map2_ParallaxBackground/Map2_ParallaxLayerPurple")  
 		round2_boss_phase = round_instance.get_node("Map2_ParallaxBackground/Map2_BossPhase")  
 		round2_boss_phase.visible = false
-
+		var m = _spawn_minmax()
 		if boss:
 			if not boss.killed.is_connected(on_boss_round_killed):
 				boss.killed.connect(on_boss_round_killed)		
+			if boss.has_method("hold_position"):
+				boss.hold_position()
+			boss.global_position = Vector2((m.minx + m.maxx) * 0.5, m.miny - 200.0)
 			
 	if current_round == 3:
 		spawn_begin = round_instance.get_node("Map3_ParallaxBackground/SpawnBegin")
@@ -161,10 +165,14 @@ func _initialize_round() -> void:
 		boss.visible = false
 		bg = round_instance.get_node("Map3_ParallaxBackground")  
 		_set_walkable_area(3)
-		
+		var m = _spawn_minmax()
 		if boss:
 			if not boss.killed.is_connected(on_boss_round_killed):
 				boss.killed.connect(on_boss_round_killed)		
+			if boss.has_method("hold_position"):
+				boss.hold_position()
+			boss.global_position = Vector2((m.minx + m.maxx) * 0.5, m.miny - 200.0)
+	
 	
 func _adjust_for_round() -> void:
 	if current_round == 1: 
@@ -197,7 +205,6 @@ func _set_walkable_area(round: int) -> void:
 		player.set_walkable_area_enabled(true)
 
 func changing_round():
-
 	var middle_x = get_viewport().size.x / 2
 	var player_tween = create_tween()
 	var target_y = player.global_position.y - 200  
@@ -207,6 +214,7 @@ func changing_round():
 	await player_tween.finished
 	
 func _on_player_move_finished() -> void:
+	current_round += 1
 	_start_round(current_round)
 	_adjust_for_round() 
 	
@@ -223,7 +231,6 @@ func on_boss_round_killed():
 		print('YOU ARE VICTORY!!!')
 		
 	else:
-		current_round += 1
 		boss_phase_started = false
 		await changing_round()
 		
@@ -315,7 +322,6 @@ var selected_pickup_scene : PackedScene
 func _on_pickups_spaw_timer_timeout() -> void:
 	if _is_game_over: return
 	var pickups_to_spawn = 1
-	print('yes')
 	selected_pickup_scene = pickups_scenes.pick_random()
 	for i in range(pickups_to_spawn):
 		var pickup = selected_pickup_scene.instantiate()
@@ -356,8 +362,6 @@ func _on_player_killed():
 
 	_is_game_over = false
 	boss_phase_started = false
-	score = 0
-	emit_signal("score_changed", score)	
 	enemy_spawn_counter = 0
 	next_wave_at = randi_range(10, 15)
 	
@@ -388,17 +392,14 @@ func add_score(points: int) -> void:
 	
 	emit_signal("score_changed", score)	
 	if not boss_phase_started and score >= 50 and current_round == 1: 
-		boss_phase_started = true
 		round1_begin_boss_phase_gs1()
 		return 
 		
 	if not boss_phase_started and score >= 100 and current_round == 2: 
-		boss_phase_started = true
 		round2_begin_boss_phase_gs1()
 		return 
 		
 	if not boss_phase_started and score >= 150 and current_round == 3: 
-		boss_phase_started = true
 		round3_begin_boss_phase_gs1()
 		return
 
@@ -446,7 +447,8 @@ func round1_begin_boss_phase_gs1() -> void:
 	tw.tween_property(player, "global_position", Vector2(middle_x, 900), 3.0) \
 		.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	await tw.finished
-
+	
+	boss_phase_started = true
 	await round1_summon_boss_gs1()
 
 func round1_summon_boss_gs1() -> void:
@@ -496,11 +498,14 @@ func round3_begin_boss_phase_gs1() -> void:
 	if player and player.has_method("set_walk_area_enabled"):
 		player.set_walk_area_enabled(false)
 		player.stop_auto_shoot()
+	if player and player.has_method("force_mount_phoenix"):
+		player.force_mount_phoenix()
 
 	_remove_walk_area_nodes()
 	var ann = $UILayer/FinalBossAnnoucement
 	ann.visible = true
 	
+	boss_phase_started = true
 	await get_tree().create_timer(5.0).timeout
 	
 	var tw := create_tween()
@@ -524,9 +529,13 @@ func _remove_walk_area_nodes() -> void:
 		return
 
 func _wait_clear_enemies_gs1() -> void:
+	var timeout := 10.0
+	var timer := 0.0
+
 	while true:
 		if _is_game_over:
 			return
+
 		var has_enemy := false
 		for n in get_tree().get_nodes_in_group("Enemy"):
 			if n.is_inside_tree() and not n.is_queued_for_deletion():
@@ -542,7 +551,17 @@ func _wait_clear_enemies_gs1() -> void:
 		if not has_enemy and not has_laser:
 			break
 
+		if timer >= timeout:
+			for n in get_tree().get_nodes_in_group("Enemy"):
+				if n.is_inside_tree() and not n.is_queued_for_deletion():
+					n.queue_free()
+			for l in get_tree().get_nodes_in_group("EnemyLaser"):
+				if l.is_inside_tree() and not l.is_queued_for_deletion():
+					l.queue_free()
+			break
+
 		await get_tree().process_frame
+		timer += get_process_delta_time()
 
 func round3_summon_boss_gs1() -> void:
 	if _is_game_over: return
@@ -601,6 +620,7 @@ func _on_fade_in_finished() -> void:
 	var m = _spawn_minmax()
 	var center = Vector2((m.minx + m.maxx) * 0.5, (m.miny + m.maxy))
 	var from = Vector2(center.x, m.miny - 100.0)
+	boss_phase_started = true
 	if boss.has_method("gs1_intro_fly_in"):
 		await boss.gs1_intro_fly_in(from, center, 1.6)
 	if boss.has_method("activate_patrol"):
@@ -641,7 +661,9 @@ func ask_pick_pet(title_text: String, body_text: String, pause_game := true) -> 
 
 	if pause_game:
 		$UILayer.process_mode = Node.PROCESS_MODE_WHEN_PAUSED
+		$UILayer.layer = 100                
 		get_tree().paused = true
+		
 		if pause_overlay:
 			pause_overlay.process_mode = Node.PROCESS_MODE_WHEN_PAUSED
 			pause_overlay.visible = true
@@ -679,7 +701,6 @@ func _on_player_dragonfire_cast(dmg: int, beam_scene: PackedScene, origin: Vecto
 				n.apply_damage(dmg)
 
 	if boss and boss.is_inside_tree() and not boss.is_queued_for_deletion() and boss_phase_started:
-		print('dam boss cmnl')
 		if boss.has_method("take_damage"):
 			boss.take_damage(dmg)
 		elif boss.has_method("apply_damage"):
