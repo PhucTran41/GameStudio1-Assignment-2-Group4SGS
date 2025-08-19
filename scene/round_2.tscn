@@ -1,13 +1,131 @@
-[gd_scene load_steps=44 format=3 uid="uid://dkv3rciures3u"]
+[gd_scene load_steps=58 format=3 uid="uid://dkv3rciures3u"]
 
 [ext_resource type="Script" uid="uid://v35r1qu0m32g" path="res://scene/scripts/Round2.gd" id="1_f7tq3"]
 [ext_resource type="Script" uid="uid://bgflghi0bc03r" path="res://scene/scripts/kraken_boss.gd" id="2_a3eux"]
+[ext_resource type="Texture2D" uid="uid://dkvweoth2vvdw" path="res://PNG/Kraken Sheet.png" id="2_ckmpq"]
+[ext_resource type="PackedScene" uid="uid://cj0qm8kk8kbk1" path="res://scene/kraken_tentacle.tscn" id="3_ckmpq"]
 [ext_resource type="Texture2D" uid="uid://csxbnd468i5wh" path="res://PNG/Asset/tentacle_throw-Sheet.png" id="4_6470u"]
 [ext_resource type="Texture2D" uid="uid://dwv5mq826j1bo" path="res://PNG/Asset/map2_bg_anim.png" id="4_ckmpq"]
-[ext_resource type="PackedScene" uid="uid://b0mibfvnvoiip" path="res://scene/angel_boss.tscn" id="4_da6ww"]
 [ext_resource type="Script" uid="uid://bbki01gb07y5l" path="res://scene/scripts/map_2_tentacle.gd" id="4_hcloo"]
 [ext_resource type="Texture2D" uid="uid://das8024r44e4p" path="res://PNG/Asset/tentacle_idle-Sheet.png" id="5_hcloo"]
 [ext_resource type="Texture2D" uid="uid://de56gwkp8glpq" path="res://PNG/Asset/bridge.png" id="8_a3eux"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_8ymet"]
+radius = 64.0
+height = 158.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l36rx"]
+atlas = ExtResource("2_ckmpq")
+region = Rect2(0, 0, 800, 940)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_43h7h"]
+atlas = ExtResource("2_ckmpq")
+region = Rect2(800, 0, 800, 940)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hghak"]
+atlas = ExtResource("2_ckmpq")
+region = Rect2(1600, 0, 800, 940)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ueiqr"]
+atlas = ExtResource("2_ckmpq")
+region = Rect2(2400, 0, 800, 940)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ulsxm"]
+atlas = ExtResource("2_ckmpq")
+region = Rect2(3200, 0, 800, 940)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0xgaf"]
+atlas = ExtResource("2_ckmpq")
+region = Rect2(4000, 0, 800, 940)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eho1o"]
+atlas = ExtResource("2_ckmpq")
+region = Rect2(4800, 0, 800, 940)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_78cqq"]
+atlas = ExtResource("2_ckmpq")
+region = Rect2(5600, 0, 800, 940)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_24jfs"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l36rx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_43h7h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hghak")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ueiqr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ulsxm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0xgaf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eho1o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_78cqq")
+}],
+"loop": true,
+"name": &"kraken_idle",
+"speed": 5.0
+}]
+
+[sub_resource type="Animation" id="Animation_btdjk"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1]
+}
+
+[sub_resource type="Animation" id="Animation_8ymet"]
+resource_name = "angel_phase"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"new_animation"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.133333, 0.266667, 0.4, 0.533333, 0.666667, 0.8, 0.933333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_btdjk"]
+_data = {
+&"RESET": SubResource("Animation_btdjk"),
+&"angel_phase": SubResource("Animation_8ymet")
+}
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_um1ri"]
 atlas = ExtResource("4_ckmpq")
@@ -264,11 +382,43 @@ radius = 52.4615
 
 [node name="Round2" type="Node2D"]
 
-[node name="Boss" parent="." instance=ExtResource("4_da6ww")]
-visible = false
+[node name="Boss" type="Area2D" parent="."]
 top_level = true
 position = Vector2(878, 169)
 script = ExtResource("2_a3eux")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Boss"]
+position = Vector2(79, 90)
+rotation = 1.5708
+shape = SubResource("CapsuleShape2D_8ymet")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Boss"]
+position = Vector2(78, 127)
+scale = Vector2(0.3, 0.3)
+sprite_frames = SubResource("SpriteFrames_24jfs")
+animation = &"kraken_idle"
+frame = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Boss"]
+libraries = {
+&"": SubResource("AnimationLibrary_btdjk")
+}
+autoplay = "angel_phase"
+
+[node name="KrakenTentacle" parent="Boss" instance=ExtResource("3_ckmpq")]
+position = Vector2(232, 262)
+
+[node name="KrakenTentacle2" parent="Boss" instance=ExtResource("3_ckmpq")]
+position = Vector2(184, 14)
+scale = Vector2(0.7, 0.7)
+
+[node name="KrakenTentacle3" parent="Boss" instance=ExtResource("3_ckmpq")]
+position = Vector2(-75, 259)
+scale = Vector2(-1, 1)
+
+[node name="KrakenTentacle4" parent="Boss" instance=ExtResource("3_ckmpq")]
+position = Vector2(-29, 18)
+scale = Vector2(-0.7, 0.7)
 
 [node name="Map2_ParallaxBackground" type="ParallaxBackground" parent="."]
 script = ExtResource("1_f7tq3")
@@ -280,7 +430,6 @@ position = Vector2(1220, 98.36)
 position = Vector2(676, 43.36)
 
 [node name="WalkArea" type="Polygon2D" parent="Map2_ParallaxBackground" groups=["WalkArea"]]
-visible = false
 position = Vector2(954.236, 761.235)
 scale = Vector2(1.57361, 0.962573)
 color = Color(1, 1, 1, 0.354)
@@ -291,21 +440,24 @@ position = Vector2(627, 0)
 motion_mirroring = Vector2(0, 960)
 
 [node name="Map2" type="AnimatedSprite2D" parent="Map2_ParallaxBackground/Map2_ParallaxLayerPurple"]
-position = Vector2(322, 548)
+position = Vector2(326, 550)
 scale = Vector2(0.422792, 0.426854)
 sprite_frames = SubResource("SpriteFrames_a3eux")
 autoplay = "default"
+metadata/_edit_lock_ = true
 
 [node name="Map2_Tentacle4" type="Area2D" parent="Map2_ParallaxBackground/Map2_ParallaxLayerPurple"]
+visible = false
 position = Vector2(1136, 957.36)
 scale = Vector2(1.5, 1.5)
 script = ExtResource("4_hcloo")
 
 [node name="Tentacle_AnimatedSprite2D" type="AnimatedSprite2D" parent="Map2_ParallaxBackground/Map2_ParallaxLayerPurple/Map2_Tentacle4"]
-position = Vector2(-408.5, -460.987)
-scale = Vector2(0.427083, 0.333389)
+position = Vector2(-395.333, -454.24)
+scale = Vector2(0.393576, 0.333389)
 sprite_frames = SubResource("SpriteFrames_tw6wd")
 animation = &"attack"
+metadata/_edit_lock_ = true
 
 [node name="Tentacle_AnimationPlayer" type="AnimationPlayer" parent="Map2_ParallaxBackground/Map2_ParallaxLayerPurple/Map2_Tentacle4"]
 root_node = NodePath("../../Map2_Tentacle4")
@@ -313,6 +465,7 @@ root_node = NodePath("../../Map2_Tentacle4")
 [node name="Tantacle_CollisionShape2D" type="CollisionShape2D" parent="Map2_ParallaxBackground/Map2_ParallaxLayerPurple/Map2_Tentacle4"]
 position = Vector2(-394.667, -454)
 shape = SubResource("CircleShape2D_hcloo")
+metadata/_edit_lock_ = true
 
 [node name="Map2_Tentacle5" type="Area2D" parent="Map2_ParallaxBackground/Map2_ParallaxLayerPurple"]
 position = Vector2(677, 1431.36)
@@ -320,7 +473,7 @@ scale = Vector2(1.5, 1.5)
 script = ExtResource("4_hcloo")
 
 [node name="Tentacle_AnimatedSprite2D" type="AnimatedSprite2D" parent="Map2_ParallaxBackground/Map2_ParallaxLayerPurple/Map2_Tentacle5"]
-position = Vector2(-368.667, -424)
+position = Vector2(-374, -426.24)
 rotation = -6.28319
 scale = Vector2(0.427083, 0.333389)
 skew = -0.0401426
@@ -336,7 +489,6 @@ position = Vector2(-377.333, -423.333)
 shape = SubResource("CircleShape2D_hcloo")
 
 [node name="Map2_BossPhase" type="Node2D" parent="Map2_ParallaxBackground"]
-visible = false
 
 [node name="ParallaxBackground" type="ParallaxBackground" parent="Map2_ParallaxBackground/Map2_BossPhase"]
 
@@ -345,15 +497,17 @@ position = Vector2(627, 0)
 motion_mirroring = Vector2(0, 960)
 
 [node name="Map2" type="AnimatedSprite2D" parent="Map2_ParallaxBackground/Map2_BossPhase/ParallaxBackground/Map2_ParallaxLayerPurple"]
-position = Vector2(328, 548)
+position = Vector2(325, 549)
 scale = Vector2(0.422792, 0.426854)
 sprite_frames = SubResource("SpriteFrames_a3eux")
 autoplay = "default"
+metadata/_edit_lock_ = true
 
 [node name="Sprite2D" type="Sprite2D" parent="Map2_ParallaxBackground/Map2_BossPhase"]
 position = Vector2(954.25, 905.724)
 scale = Vector2(0.429514, 0.431402)
 texture = ExtResource("8_a3eux")
+metadata/_edit_lock_ = true
 
 [connection signal="area_shape_entered" from="Map2_ParallaxBackground/Map2_ParallaxLayerPurple/Map2_Tentacle4" to="Map2_ParallaxBackground/Map2_ParallaxLayerPurple/Map2_Tentacle4" method="_on_area_shape_entered"]
 [connection signal="body_entered" from="Map2_ParallaxBackground/Map2_ParallaxLayerPurple/Map2_Tentacle4" to="Map2_ParallaxBackground/Map2_ParallaxLayerPurple/Map2_Tentacle4" method="_on_body_entered"]

@@ -1,0 +1,116 @@
+[gd_scene load_steps=17 format=3 uid="uid://cj0qm8kk8kbk1"]
+
+[ext_resource type="Script" uid="uid://i2b0njdbdaj0" path="res://scene/kraken_tentacle.gd" id="1_6yxco"]
+[ext_resource type="Texture2D" uid="uid://d3fn60leu85b8" path="res://PNG/kraken_throw.png" id="1_scpfr"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_6yxco"]
+radius = 82.5
+height = 420.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_edgju"]
+atlas = ExtResource("1_scpfr")
+region = Rect2(0, 0, 960, 960)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xp86d"]
+atlas = ExtResource("1_scpfr")
+region = Rect2(960, 0, 960, 960)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lacqg"]
+atlas = ExtResource("1_scpfr")
+region = Rect2(1920, 0, 960, 960)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hsa1v"]
+atlas = ExtResource("1_scpfr")
+region = Rect2(2880, 0, 960, 960)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u1dmn"]
+atlas = ExtResource("1_scpfr")
+region = Rect2(3840, 0, 960, 960)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x8gtl"]
+atlas = ExtResource("1_scpfr")
+region = Rect2(4800, 0, 960, 960)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hdou6"]
+atlas = ExtResource("1_scpfr")
+region = Rect2(5760, 0, 960, 960)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jrkro"]
+atlas = ExtResource("1_scpfr")
+region = Rect2(6720, 0, 960, 960)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0piiq"]
+atlas = ExtResource("1_scpfr")
+region = Rect2(7680, 0, 960, 960)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yspwv"]
+atlas = ExtResource("1_scpfr")
+region = Rect2(8640, 0, 960, 960)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hnyed"]
+atlas = ExtResource("1_scpfr")
+region = Rect2(9600, 0, 960, 960)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_716jp"]
+atlas = ExtResource("1_scpfr")
+region = Rect2(10560, 0, 960, 960)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_avpen"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_edgju")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xp86d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lacqg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hsa1v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u1dmn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x8gtl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hdou6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jrkro")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0piiq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yspwv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hnyed")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_716jp")
+}],
+"loop": true,
+"name": &"kraken_throw",
+"speed": 5.0
+}]
+
+[node name="KrakenTentacle" type="Area2D"]
+script = ExtResource("1_6yxco")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(9, -63)
+scale = Vector2(0.4, 0.4)
+shape = SubResource("CapsuleShape2D_6yxco")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+scale = Vector2(0.3, 0.3)
+sprite_frames = SubResource("SpriteFrames_avpen")
+animation = &"kraken_throw"
+frame = 6
+frame_progress = 0.211053
+metadata/_edit_lock_ = true
