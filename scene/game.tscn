@@ -1,4 +1,4 @@
-[gd_scene load_steps=58 format=3 uid="uid://ckfxl48qvgsnw"]
+[gd_scene load_steps=62 format=3 uid="uid://ckfxl48qvgsnw"]
 
 [ext_resource type="PackedScene" uid="uid://cn23rk5law4nm" path="res://scene/creep/creep.tscn" id="1_80nbo"]
 [ext_resource type="Script" uid="uid://cyk4ij8xb2o5s" path="res://scene/scripts/game.tres.gd" id="1_p1ry8"]
@@ -52,11 +52,15 @@
 [ext_resource type="AudioStream" uid="uid://c8uwbou4icb1i" path="res://Sound/Power-up-225608.mp3" id="46_6lyqh"]
 [ext_resource type="AudioStream" uid="uid://drnihkdw7ha4m" path="res://Sound/mixkit-piano-game-over-1941.wav" id="46_770mg"]
 [ext_resource type="AudioStream" uid="uid://c668u67tb8wwx" path="res://Sound/Phoenix_Fire.mp3" id="46_b5wrk"]
+[ext_resource type="AudioStream" uid="uid://pt0dvj77pk48" path="res://Sound/wind-magic-4-378629.mp3" id="46_kobsv"]
+[ext_resource type="AudioStream" uid="uid://ctcwo1rrjbnaq" path="res://Sound/male_hurt7-48124.mp3" id="46_q6g4f"]
 [ext_resource type="AudioStream" uid="uid://sx283ji7cfyj" path="res://Sound/Game-Level-complete.wav" id="46_saluk"]
 [ext_resource type="AudioStream" uid="uid://dl0ae0dpk0uyi" path="res://Sound/Map3_Boss.mp3" id="46_u414g"]
 [ext_resource type="AudioStream" uid="uid://bdxs10qx6fl7y" path="res://Sound/GAME-OVER-OST-Ashen.mp3" id="47_6lyqh"]
 [ext_resource type="AudioStream" uid="uid://bce4hu71u3aw3" path="res://Sound/Horse_Speed.mp3" id="47_sls07"]
 [ext_resource type="AudioStream" uid="uid://d1evtssxqwsgl" path="res://Sound/Dragon_Fire.mp3" id="48_kobsv"]
+[ext_resource type="AudioStream" uid="uid://dm5cnau86o0ao" path="res://Sound/health.mp3" id="58_sls07"]
+[ext_resource type="AudioStream" uid="uid://dj6tc8p5n5tsl" path="res://Sound/fire-magic-1-378636.mp3" id="60_h1f1y"]
 
 [node name="Game" type="Node2D" groups=["game"]]
 position = Vector2(452, -7)
@@ -511,8 +515,16 @@ re-play the game)"
 
 [node name="Sound" type="Node" parent="."]
 
+[node name="MaleHurt7-48124" type="AudioStreamPlayer" parent="Sound"]
+stream = ExtResource("46_q6g4f")
+
+[node name="Wind-magic-4-378629" type="AudioStreamPlayer" parent="Sound"]
+stream = ExtResource("46_kobsv")
+volume_db = -10.5
+
 [node name="PhoenixFire" type="AudioStreamPlayer" parent="Sound"]
 stream = ExtResource("46_b5wrk")
+volume_db = -9.905
 
 [node name="HorseSpeed" type="AudioStreamPlayer" parent="Sound"]
 stream = ExtResource("47_sls07")
@@ -550,6 +562,13 @@ volume_db = -11.143
 
 [node name="Map3_Boss" type="AudioStreamPlayer" parent="Sound"]
 stream = ExtResource("46_u414g")
+
+[node name="Health" type="AudioStreamPlayer" parent="Sound"]
+stream = ExtResource("58_sls07")
+
+[node name="Normalattack" type="AudioStreamPlayer" parent="Sound"]
+stream = ExtResource("60_h1f1y")
+volume_db = -13.564
 
 [connection signal="timeout" from="EnemySpawTimer" to="." method="_on_enemy_spaw_timer_timeout"]
 [connection signal="timeout" from="PickupsSpawTimer" to="." method="_on_pickups_spaw_timer_timeout"]

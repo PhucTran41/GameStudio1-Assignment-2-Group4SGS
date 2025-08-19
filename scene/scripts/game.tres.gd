@@ -96,6 +96,7 @@ func _process(delta: float) -> void:
 			pause_game()
 			
 func pause_game() -> void:
+	player.stop_auto_shoot()
 	pause_overlay.visible = true
 	get_tree().paused = true
 	$UILayer.process_mode = Node.PROCESS_MODE_WHEN_PAUSED	
@@ -664,12 +665,16 @@ func ask_pick_pet(title_text: String, body_text: String, pause_game := true) -> 
 		$UILayer.layer = 100                
 		get_tree().paused = true
 		
+		player.stop_auto_shoot()
+
 		if pause_overlay:
+			player.stop_auto_shoot()
 			pause_overlay.process_mode = Node.PROCESS_MODE_WHEN_PAUSED
 			pause_overlay.visible = true
 			pause_overlay.modulate.a = 0.0
 			var tw_in = create_tween()
 			tw_in.tween_property(pause_overlay, "modulate:a", 1.0, 0.12)
+			
 
 	pet_dialog.popup_centered()
 

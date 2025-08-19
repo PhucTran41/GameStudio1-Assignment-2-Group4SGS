@@ -19,7 +19,10 @@ const DUR_HORSE   := 15.0
 @onready var sfx_phoenix = $"../Sound/PhoenixFire"
 @onready var sfx_dragon = $"../Sound/DragonFire"
 @onready var sfx_horse = $"../Sound/HorseSpeed" 
-
+@onready var get_health = $"../Sound/Health"
+@onready var normal_attack = $"../Sound/Normalattack"
+@onready var unicorn_attack = $"../Sound/Wind-magic-4-378629"
+@onready var got_dame = $"../Sound/MaleHurt7-48124"
 @export var explosive_laser_scene: PackedScene
 @export var walkable_area_node = null
 @export var move_min_path: NodePath
@@ -53,9 +56,9 @@ var dash_time_left := 0.0
 var dash_cooldown_left := 0.0
 var dash_direction := Vector2.ZERO
 
-var has_phoenix := false
+var has_phoenix := true
 var has_dragon  := false
-var has_horse   := false
+var has_horse   := true
 
 var t_phoenix := 0.0
 var t_dragon  := 0.0
@@ -262,13 +265,18 @@ func shoot() -> void:
 		var angle_variation := deg_to_rad(12.0)  
 		var directions := [base_dir.rotated(-angle_variation), base_dir, base_dir.rotated(angle_variation)]
 		var offsets := [Vector2(-15, 0), Vector2(0, 0), Vector2(15, 0)]  
-
+		sfx_phoenix.play()
 		for i in range(3):
 			var start_pos = muzzle.global_position + offsets[i] 
 			laser_shot.emit(scene_to_emit, start_pos)
 			laser_shot_ex.emit(scene_to_emit, start_pos, directions[i])  
 		return
-
+		
+	if t_horse > 0.0:
+		unicorn_attack.play()
+	else:
+		normal_attack.play()
+		
 	laser_shot.emit(scene_to_emit, muzzle.global_position)
 	laser_shot_ex.emit(scene_to_emit, muzzle.global_position, Vector2(0, -1))
 	
@@ -281,6 +289,7 @@ func died() -> void:
 	queue_free()
 
 func apply_damage(amount: int) -> void:
+	got_dame.play()
 	if shield > 0:
 		shield -= 1
 	else:
@@ -291,9 +300,11 @@ func apply_damage(amount: int) -> void:
 
 func heal(amount: int) -> void:
 	health = min(health + amount, max_health)
+	get_health.play()
 	healthChanged.emit()
 
 func add_shield(amount: int) -> void:
+	get_health.play()
 	shield = min(shield + amount, max_shield)
 
 func boost_speed(multiplier: float, duration: float) -> void:
