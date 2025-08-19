@@ -90,7 +90,6 @@ func start_game_from_menu(round_index: int) -> void:
 	current_round = round_index
 	_start_round(current_round)
 	_adjust_for_round()
-	_play_music()
 
 func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("pause_game"):
@@ -120,7 +119,7 @@ func _start_round(round_index: int) -> void:
 	_initialize_round()
 	
 	_play_music()
-
+	
 func _play_music() -> void:
 	if current_round == 1 and !boss_phase_started:
 		$Sound/Map1_Creep.play()
@@ -184,22 +183,21 @@ func _set_walkable_area(round: int) -> void:
 	var walkable_area_path = ""
 	
 	if round == 1:
-		walkable_area_path = "Map1_ParallaxBackground/WalkArea"  # Set path for round 1
+		walkable_area_path = "Map1_ParallaxBackground/WalkArea" 
 	elif round == 2:
-		walkable_area_path = "Map2_ParallaxBackground/WalkArea"  # Set path for round 2
+		walkable_area_path = "Map2_ParallaxBackground/WalkArea"  
 	elif round == 3:
-		walkable_area_path = "Map3_ParallaxBackground/WalkArea"  # Set path for round 3
+		walkable_area_path = "Map3_ParallaxBackground/WalkArea"
 	else:
 		return
 
-	# Set the player walkable area node path
 	var walkable_area_node = round_instance.get_node(walkable_area_path)
 	if walkable_area_node:
 		player._walk_node = walkable_area_node
 		player.set_walkable_area_enabled(true)
 
 func changing_round():
-	# Set the player position to the middle of the screen (X)
+
 	var middle_x = get_viewport().size.x / 2
 	var player_tween = create_tween()
 	var target_y = player.global_position.y - 200  
@@ -346,7 +344,6 @@ func _on_player_killed():
 		_bg_tween.kill()
 		_bg_tween = null
 	
-
 	await get_tree().create_timer(3).timeout
 		
 	$Sound/FastGameOver.stop()
@@ -576,17 +573,17 @@ func round2_begin_boss_phase_gs1() -> void:
 	player_tween.finished.connect(Callable(self, "_on_player_movement_finished"))
 
 func _on_player_movement_finished() -> void:
-	# Fade out the normal phase
+
 	var fade_out_tween = create_tween()
 	fade_out_tween.tween_property(round2_normal_phase, "modulate:a", 0.0, 1.0)
-	fade_out_tween.set_trans(Tween.TRANS_SINE)  # Sine transition
-	fade_out_tween.set_ease(Tween.EASE_IN_OUT)  # In-Out easing
+	fade_out_tween.set_trans(Tween.TRANS_SINE)  
+	fade_out_tween.set_ease(Tween.EASE_IN_OUT)  
 	fade_out_tween.finished.connect(Callable(self, "_on_fade_out_finished"))
 	var walkable_area_tween = create_tween()
 	walkable_area_tween.tween_property(player._walk_node, "global_position:y", spawn_begin.global_position.y + 200, 3.0)
 
 func _on_fade_out_finished() -> void:
-	# Fade in the boss phase
+
 	var fade_in_tween = create_tween()
 	fade_in_tween.tween_property(round2_boss_phase, "modulate:a", 1.0, 1.0)
 	fade_in_tween.set_trans(Tween.TRANS_SINE)
@@ -598,7 +595,6 @@ func _on_fade_in_finished() -> void:
 	round2_normal_phase.visible = false
 	round2_boss_phase.visible = true
 	
-	# Enable the boss phase's walkable area
 	_set_walkable_area(2)
 		
 	player.set_walkable_area_enabled(true)
@@ -683,6 +679,7 @@ func _on_player_dragonfire_cast(dmg: int, beam_scene: PackedScene, origin: Vecto
 				n.apply_damage(dmg)
 
 	if boss and boss.is_inside_tree() and not boss.is_queued_for_deletion() and boss_phase_started:
+		print('dam boss cmnl')
 		if boss.has_method("take_damage"):
 			boss.take_damage(dmg)
 		elif boss.has_method("apply_damage"):

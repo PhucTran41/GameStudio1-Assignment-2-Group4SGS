@@ -1,0 +1,16 @@
+[gd_scene load_steps=4 format=3 uid="uid://ct2w0c23e7r67"]
+
+[ext_resource type="AudioStream" uid="uid://d1evtssxqwsgl" path="res://Sound/Dragon_Fire.mp3" id="1_o0mwn"]
+[ext_resource type="AudioStream" uid="uid://bce4hu71u3aw3" path="res://Sound/Horse_Speed.mp3" id="2_bexfw"]
+[ext_resource type="AudioStream" uid="uid://c668u67tb8wwx" path="res://Sound/Phoenix_Fire.mp3" id="3_sslpo"]
+
+[node name="PetSound" type="Node"]
+
+[node name="DragonFire" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("1_o0mwn")
+
+[node name="HorseSpeed" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2_bexfw")
+
+[node name="PhoenixFire" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_sslpo")

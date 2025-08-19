@@ -1,4 +1,4 @@
-[gd_scene load_steps=55 format=3 uid="uid://ckfxl48qvgsnw"]
+[gd_scene load_steps=58 format=3 uid="uid://ckfxl48qvgsnw"]
 
 [ext_resource type="PackedScene" uid="uid://cn23rk5law4nm" path="res://scene/creep/creep.tscn" id="1_80nbo"]
 [ext_resource type="Script" uid="uid://cyk4ij8xb2o5s" path="res://scene/scripts/game.tres.gd" id="1_p1ry8"]
@@ -26,7 +26,7 @@
 [ext_resource type="Texture2D" uid="uid://ctv1c2ff5vycp" path="res://PNG/DragonButton.png" id="18_ww6yf"]
 [ext_resource type="PackedScene" uid="uid://y3vrjc3hay3a" path="res://scene/main_menu.tscn" id="19_0v3qn"]
 [ext_resource type="Texture2D" uid="uid://kstxgtuw2lux" path="res://PNG/White.png" id="19_1it6f"]
-[ext_resource type="Script" path="res://scene/scripts/dragon_skill.gd" id="19_pp3pk"]
+[ext_resource type="Script" uid="uid://bq0l2g5yu2daq" path="res://scene/scripts/dragon_skill.gd" id="19_pp3pk"]
 [ext_resource type="Texture2D" uid="uid://cw8ij6nfsvlib" path="res://PNG/PhoenixButton.png" id="21_b8t8i"]
 [ext_resource type="Script" path="res://scene/scripts/pheonix_skill.gd" id="22_355h4"]
 [ext_resource type="Texture2D" uid="uid://bgelt8pgbkxe2" path="res://PNG/Unicorn.png" id="23_ca6q5"]
@@ -51,9 +51,12 @@
 [ext_resource type="Script" uid="uid://cqfddvyadir1x" path="res://scene/scripts/label.gd" id="45_gs7ni"]
 [ext_resource type="AudioStream" uid="uid://c8uwbou4icb1i" path="res://Sound/Power-up-225608.mp3" id="46_6lyqh"]
 [ext_resource type="AudioStream" uid="uid://drnihkdw7ha4m" path="res://Sound/mixkit-piano-game-over-1941.wav" id="46_770mg"]
+[ext_resource type="AudioStream" uid="uid://c668u67tb8wwx" path="res://Sound/Phoenix_Fire.mp3" id="46_b5wrk"]
 [ext_resource type="AudioStream" uid="uid://sx283ji7cfyj" path="res://Sound/Game-Level-complete.wav" id="46_saluk"]
 [ext_resource type="AudioStream" uid="uid://dl0ae0dpk0uyi" path="res://Sound/Map3_Boss.mp3" id="46_u414g"]
 [ext_resource type="AudioStream" uid="uid://bdxs10qx6fl7y" path="res://Sound/GAME-OVER-OST-Ashen.mp3" id="47_6lyqh"]
+[ext_resource type="AudioStream" uid="uid://bce4hu71u3aw3" path="res://Sound/Horse_Speed.mp3" id="47_sls07"]
+[ext_resource type="AudioStream" uid="uid://d1evtssxqwsgl" path="res://Sound/Dragon_Fire.mp3" id="48_kobsv"]
 
 [node name="Game" type="Node2D" groups=["game"]]
 position = Vector2(452, -7)
@@ -81,6 +84,7 @@ offset_right = 196.0
 offset_bottom = 1099.0
 
 [node name="MainMenu" parent="." instance=ExtResource("19_0v3qn")]
+visible = false
 anchor_right = 0.336
 anchor_bottom = 0.0
 offset_left = -483.0
@@ -151,14 +155,6 @@ ignore_texture_size = true
 stretch_mode = 0
 script = ExtResource("19_pp3pk")
 
-[node name="TextureProgressBar" type="TextureProgressBar" parent="UILayer/DragonSkill"]
-layout_mode = 0
-offset_right = 98.0
-offset_bottom = 103.0
-value = 50.0
-texture_progress = ExtResource("19_1it6f")
-tint_progress = Color(0, 0, 0, 0.647)
-
 [node name="Timer" type="Timer" parent="UILayer/DragonSkill"]
 wait_time = 20.0
 
@@ -176,6 +172,24 @@ grow_vertical = 2
 fill_mode = 3
 texture_progress = ExtResource("19_1it6f")
 tint_progress = Color(0.65, 0.65, 0.65, 0.304)
+
+[node name="CoolDownProccess" type="TextureProgressBar" parent="UILayer/DragonSkill"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.01
+anchor_right = 1.0
+anchor_bottom = 1.339
+offset_left = 1.0
+offset_top = 2.0
+offset_right = -8.99001
+offset_bottom = -37.578
+grow_horizontal = 2
+grow_vertical = 2
+step = 0.05
+value = 50.0
+fill_mode = 5
+texture_progress = ExtResource("19_1it6f")
+tint_progress = Color(0, 0, 0, 0.701)
 
 [node name="PheonixSkill" type="TextureButton" parent="UILayer"]
 anchors_preset = -1
@@ -492,6 +506,15 @@ text = "Score: 0"
 script = ExtResource("45_gs7ni")
 
 [node name="Sound" type="Node" parent="."]
+
+[node name="PhoenixFire" type="AudioStreamPlayer" parent="Sound"]
+stream = ExtResource("46_b5wrk")
+
+[node name="HorseSpeed" type="AudioStreamPlayer" parent="Sound"]
+stream = ExtResource("47_sls07")
+
+[node name="DragonFire" type="AudioStreamPlayer" parent="Sound"]
+stream = ExtResource("48_kobsv")
 
 [node name="Power-up" type="AudioStreamPlayer" parent="Sound" groups=["PowerUpSound"]]
 stream = ExtResource("46_6lyqh")

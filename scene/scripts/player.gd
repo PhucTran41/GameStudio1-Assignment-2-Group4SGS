@@ -1,43 +1,30 @@
 class_name player extends CharacterBody2D
 
-# =======================
-#          CONSTS
-# =======================
-# Movement / Dash
 const SPEED              := 200.0
 const DASH_SPEED         := 600.0
 const DASH_DURATION      := 0.2
 const DASH_COOLDOWN      := 5.0
 
-# SKILL DURATIONS
 const DUR_PHOENIX := 20.0
 const DUR_DRAGON  := 20.0
 const DUR_HORSE   := 15.0
 
-# =======================
-#         EXPORTS
-# =======================
 @onready var muzzle: Node2D = $Muzzle
-
-# Weapons
 @export var fire_rate := 4.0
 @export var laser_scene: PackedScene = preload("res://scene/player_laser.tscn")
 @export var dragonbeam_scene: PackedScene = preload("res://scene/player_dragonbeam.tscn")
+@onready var sfx_phoenix = $"../Sound/PhoenixFire"
+@onready var sfx_dragon = $"../Sound/DragonFire"
+@onready var sfx_horse = $"../Sound/HorseSpeed" 
 
 @export var explosive_laser_scene: PackedScene
 @export var walkable_area_node = null
 @export var move_min_path: NodePath
 @export var move_max_path: NodePath		
-# Cooldowns (có thể khác duration)
 @export var CD_PHOENIX := 20.0
 @export var CD_DRAGON  := 20.0
 @export var CD_HORSE   := 15.0
 
-# =======================
-#         STATE
-# =======================
-
-# --- add these fields ---
 var _origin_captured := false
 var _origin_pos := Vector2.ZERO
 var _origin_health := 10
@@ -45,52 +32,42 @@ var _origin_max_health := 10
 var _origin_shield := 1
 var _origin_max_shield := 2
 
-# Shooting
 var shoot_cd := false
 var auto_shoot_enabled := true
 
-# Health / Shield
 var health      := 10
 var max_health  := 10
 var shield      := 1
 var max_shield  := 2
 
-# Legacy power (nếu còn dùng)
 var power_speed_multiplier: float = 1.0
 var power_duration: float = 0.0
 
-# Dash
 var is_dashing := false
 var dash_time_left := 0.0
 var dash_cooldown_left := 0.0
 var dash_direction := Vector2.ZERO
 
-# SKILLS: unlock vĩnh viễn
-var has_phoenix := false
+var has_phoenix := true
 var has_dragon  := true
-var has_horse   := false
+var has_horse   := true
 
-# Timers ACTIVE (đang bật)
 var t_phoenix := 0.0
 var t_dragon  := 0.0
 var t_horse   := 0.0
 
-# Timers COOLDOWN (đếm ngược sau khi hết active)
 var cd_phoenix := 0.0
 var cd_dragon  := 0.0
 var cd_horse   := 0.0
 
-# Ảnh hưởng khi active
-var multi_beam := 1                 # Phoenix: bắn 3 tia
-var health_drain_per_sec := 0       # Phoenix: trừ máu mỗi giây
-var explosive_rounds := false       # Dragon: đạn nổ
-var fire_rate_mul := 1.0            # Horse: tăng tốc bắn
-var speed_mul := 1.0                # Horse: (ví dụ) giảm speed 30%
+var multi_beam := 1                 
+var health_drain_per_sec := 0       
+var explosive_rounds := false      
+var fire_rate_mul := 1.0        
+var speed_mul := 1.0               
 
-# Health drain tích lũy/giây cho Phoenix
 var _hp_accum := 0.0
 
-# --- Walk-area control ---
 var _walk_enabled := true
 var _walk_node: Polygon2D
 var _poly_global: PackedVector2Array
@@ -120,29 +97,27 @@ func _ready() -> void:
 		_origin_shield = shield
 		_origin_max_shield = max_shield
 		_origin_captured = true
+	
 	_reload_walk_polygon()
 	_load_rect_bounds()
 	start_auto_shoot()
 	_emit_timers_changed()
 
 func reset_stats_and_position() -> void:
-	# stop motion/dash
+
 	velocity = Vector2.ZERO
 	is_dashing = false
 	dash_time_left = 0.0
 	dash_cooldown_left = 0.0
 
-	# restore stats
 	max_health = _origin_max_health
 	health     = _origin_health
 	max_shield = _origin_max_shield
 	shield     = _origin_shield
-	healthChanged.emit()  # let UI update
+	healthChanged.emit() 
 
-	# restore position
 	global_position = _origin_pos
 
-	# optional: clear walk-area clamps when going back to menu
 	_walk_enabled = false
 	_reload_walk_polygon()
 	
@@ -152,13 +127,17 @@ func _process(delta: float) -> void:
 		if auto_shoot_enabled:
 			start_auto_shoot()
 
-	# ==== INPUT KÍCH HOẠT SKILL (chỉ khi ready) ====
 	if Input.is_action_just_pressed("activate_phoenix") and is_phoenix_ready():
 		activate_phoenix()
+		sfx_phoenix.play()
+		
 	if Input.is_action_just_pressed("activate_dragon") and is_dragon_ready():
 		activate_dragon()
+		sfx_dragon.play()
+		
 	if Input.is_action_just_pressed("activate_horse") and is_horse_ready():
 		activate_horse()
+		sfx_horse.play()
 
 	var changed := false
 
@@ -243,6 +222,7 @@ func reload_walk_polygon() -> void:
 # =======================
 #       SHOOTING
 # =======================
+
 func stop_auto_shoot() -> void:
 	auto_shoot_enabled = !auto_shoot_enabled
 	
@@ -271,9 +251,11 @@ func shoot() -> void:
 
 	laser_shot.emit(scene_to_emit, muzzle.global_position)
 	laser_shot_ex.emit(scene_to_emit, muzzle.global_position, Vector2(0, -1))
+	
 # =======================
 #         HEALTH
 # =======================
+
 func died() -> void:
 	killed.emit()
 	queue_free()
@@ -294,7 +276,6 @@ func heal(amount: int) -> void:
 func add_shield(amount: int) -> void:
 	shield = min(shield + amount, max_shield)
 
-# Legacy boost (nếu còn dùng)
 func boost_speed(multiplier: float, duration: float) -> void:
 	power_speed_multiplier = multiplier
 	power_duration = duration
@@ -324,6 +305,7 @@ func grant_power(kind: String) -> void:
 # =======================
 #      SKILL LOGIC
 # =======================
+
 # --- Phoenix ---
 func is_phoenix_ready() -> bool:
 	return has_phoenix and t_phoenix <= 0.0 and cd_phoenix <= 0.0
@@ -392,16 +374,14 @@ func _physics_process(delta: float) -> void:
 		power_duration -= delta
 		if power_duration <= 0.0:
 			power_speed_multiplier = 1.0
-	# Dash cooldown
 	if dash_cooldown_left > 0.0:
 		dash_cooldown_left -= delta
-	# ======== INPUT ========
+		
 	var input_vec := Vector2(
 		Input.get_axis("ui_left", "ui_right"),
 		Input.get_axis("ui_up", "ui_down")
 	)
 
-	# Start dash
 	if Input.is_action_just_pressed("ui_dash") and not is_dashing and dash_cooldown_left <= 0.0:
 		var dir := input_vec.normalized()
 		if dir != Vector2.ZERO:
@@ -410,7 +390,6 @@ func _physics_process(delta: float) -> void:
 			dash_direction = dir
 			dash_cooldown_left = DASH_COOLDOWN
 
-	# Set base velocity
 	if is_dashing:
 		velocity = dash_direction * DASH_SPEED
 		dash_time_left -= delta
@@ -422,28 +401,21 @@ func _physics_process(delta: float) -> void:
 		else:
 			velocity = velocity.move_toward(Vector2.ZERO, SPEED)
 
-	# ======== HẠN CHẾ THEO WALK-AREA (nếu bật) ========
 	var need_clamp := _walk_enabled and _walk_node != null
 
-	# Nếu walk-area có transform thay đổi (hiếm), reload đa giác
 	if need_clamp and _walk_node.get_global_transform() != _walk_xform_cache:
 		reload_walk_polygon()
 
 	if need_clamp and velocity != Vector2.ZERO:
-		# vị trí muốn tới trong frame này
 		var target := global_position + velocity * delta
 
 		if Geometry2D.is_point_in_polygon(target, _poly_global):
-			# OK: để slide bình thường
 			move_and_slide()
 		else:
-			# Kẹp về mép gần nhất → tạo cảm giác "trượt" theo biên
 			var clipped := _closest_point_on_polygon(target, _poly_global)
-			# chuyển lại thành vận tốc cho 1 frame để move_and_slide không đi quá
 			velocity = (clipped - global_position) / max(delta, 0.000001)
 			move_and_slide()
 	else:
-		# Không hạn chế (boss phase) hoặc không có polygon
 		move_and_slide()
 
 func _closest_point_on_polygon(p: Vector2, poly: PackedVector2Array) -> Vector2:
@@ -459,13 +431,14 @@ func _closest_point_on_polygon(p: Vector2, poly: PackedVector2Array) -> Vector2:
 			best_d2 = d2
 			best = q
 	return best
+	
 # =======================
 #       UI HELPERS
 # =======================
+
 func _emit_timers_changed() -> void:
 	emit_signal("power_timers_changed", t_phoenix, t_dragon, t_horse)
 
-# Cho UI đọc timers + cooldowns nếu cần
 func get_power_timers() -> Dictionary:
 	return {
 		"phoenix": t_phoenix,
@@ -479,21 +452,18 @@ func get_power_timers() -> Dictionary:
 		"has_horse":   has_horse
 	}
 
-# Phoenix getters cho UI progress bar
 func get_phoenix_timer() -> float: return t_phoenix
 func get_phoenix_max() -> float: return DUR_PHOENIX
 func get_phoenix_cooldown() -> float: return cd_phoenix
 func get_phoenix_cooldown_max() -> float: return CD_PHOENIX
 func has_phoenix_unlocked() -> bool: return has_phoenix
 
-# Dragon getters
 func get_dragon_timer() -> float: return t_dragon
 func get_dragon_max() -> float: return DUR_DRAGON
 func get_dragon_cooldown() -> float: return cd_dragon
 func get_dragon_cooldown_max() -> float: return CD_DRAGON
 func has_dragon_unlocked() -> bool: return has_dragon
 
-# Horse getters
 func get_horse_timer() -> float: return t_horse
 func get_horse_max() -> float: return DUR_HORSE
 func get_horse_cooldown() -> float: return cd_horse
@@ -504,7 +474,7 @@ func get_dash_cooldown() -> float: return max(dash_cooldown_left, 0.0)
 func get_dash_cooldown_max() -> float: return DASH_COOLDOWN
 
 func reset_powers(full := true) -> void:
-	# Dừng mọi hiệu ứng đang chạy
+
 	t_phoenix = 0.0
 	t_dragon  = 0.0
 	t_horse   = 0.0

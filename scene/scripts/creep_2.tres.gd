@@ -9,12 +9,11 @@ var shoot_interval = 1
 var time_since_last_shot = 0.0 
 var direction := 1 
 
-# Giới hạn x
 var min_x := 0.0
 var max_x := 0.0
 
 func _ready() -> void:
-	# Tìm SpawnBegin/SpawnEnd trong scene cha
+
 	var spawn_begin = get_tree().get_first_node_in_group("SpawnBegin")
 	var spawn_end = get_tree().get_first_node_in_group("SpawnEnd")
 	if spawn_begin and spawn_end:
@@ -23,10 +22,11 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	global_position.x += speed * direction * delta
-	# Đảo chiều khi chạm biên
+
 	if global_position.x < min_x:
 		global_position.x = min_x
 		direction = 1	
+		
 	elif global_position.x > max_x:
 		global_position.x = max_x
 		direction = -1
