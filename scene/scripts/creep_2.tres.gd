@@ -1,11 +1,13 @@
 class_name creep2 extends "res://scene/scripts/creep.gd"
 
 @onready var muzzle = $Muzzle
-
+@onready var shoot_sound = get_node("/root/Game/Sound/Enemyshoot")
+var sound_cooldown := 2.0 
+var sound_timer := 0.0
 signal laser_shot(location: Vector2)
 
 var laser_scene: PackedScene = preload("res://scene/creep_laser.tscn")
-var shoot_interval = 1
+var shoot_interval = 2
 var time_since_last_shot = 0.0 
 var direction := 1 
 
@@ -33,6 +35,8 @@ func _physics_process(delta: float) -> void:
 		
 func _process(delta: float) -> void:
 	time_since_last_shot += delta
+	sound_timer += delta
+
 	if time_since_last_shot >= shoot_interval:
 		shoot()
 		shoot()
@@ -40,3 +44,6 @@ func _process(delta: float) -> void:
 
 func shoot():
 	laser_shot.emit(muzzle.global_position)
+	if sound_timer >= sound_cooldown:
+		shoot_sound.play()
+		sound_timer = 0.0

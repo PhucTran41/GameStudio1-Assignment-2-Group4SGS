@@ -3,6 +3,8 @@ class_name creep1 extends Area2D
 @export var hp = 1
 @export var score = 1
 @onready var player = get_node("/root/Game/player") 
+@onready var die_sound =  get_node("/root/Game/Sound/Creep_die")
+@onready var take_damage_sound = get_node("/root/Game/Sound/Enemydamage")
 var original_position = Vector2()
 
 signal died_with_score(points: int)
@@ -17,11 +19,14 @@ func _physics_process(delta: float) -> void:
 
 func take_damage(amount = 1):
 	hp -= 1
-	if hp == 0:
+	if hp <= 0:
 		died()
+	else:
+		take_damage_sound.play()
 
 func died():
 	emit_signal("died_with_score", score)
+	die_sound.play()
 	queue_free()
 
 func _on_visible_on_screen_enabler_2d_screen_exited() -> void: 
