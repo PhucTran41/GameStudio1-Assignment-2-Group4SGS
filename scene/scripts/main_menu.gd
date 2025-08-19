@@ -36,7 +36,7 @@ func reset_to_origin() -> void:
 	if player: player.visible = false
 
 	get_tree().paused = false
-
+	$"../Sound/Ssvid_net--persona-4-golden-main-menu-4k-60fps-pc".play()
 	if btn_new: btn_new.grab_focus()
 
 func _show_main(): if main_panel: main_panel.visible = true
@@ -46,6 +46,7 @@ func _hide_round(): if round_panel: round_panel.visible = false
 
 func _start_game(round_index: int) -> void:
 	visible = false
+	$"../Sound/Ssvid_net--persona-4-golden-main-menu-4k-60fps-pc".stop()
 	if ui_layer: ui_layer.visible = true
 
 	if game.has_method("unpause_game"): game.unpause_game()

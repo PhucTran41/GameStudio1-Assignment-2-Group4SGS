@@ -1,4 +1,4 @@
-[gd_scene load_steps=66 format=3 uid="uid://ckfxl48qvgsnw"]
+[gd_scene load_steps=67 format=3 uid="uid://ckfxl48qvgsnw"]
 
 [ext_resource type="PackedScene" uid="uid://cn23rk5law4nm" path="res://scene/creep/creep.tscn" id="1_80nbo"]
 [ext_resource type="Script" uid="uid://cyk4ij8xb2o5s" path="res://scene/scripts/game.tres.gd" id="1_p1ry8"]
@@ -65,6 +65,7 @@
 [ext_resource type="AudioStream" uid="uid://d1evtssxqwsgl" path="res://Sound/Dragon_Fire.mp3" id="48_kobsv"]
 [ext_resource type="AudioStream" uid="uid://dm5cnau86o0ao" path="res://Sound/health.mp3" id="58_sls07"]
 [ext_resource type="AudioStream" uid="uid://dj6tc8p5n5tsl" path="res://Sound/fire-magic-1-378636.mp3" id="60_h1f1y"]
+[ext_resource type="AudioStream" uid="uid://cbaprh3hsyb3k" path="res://Sound/ssvid.net--Persona-4-Golden-Main-Menu-4K-60FPS-PC.mp3" id="66_fyii8"]
 
 [node name="Game" type="Node2D" groups=["game"]]
 position = Vector2(452, -7)
@@ -566,28 +567,35 @@ stream = ExtResource("46_saluk")
 
 [node name="Map1_Creep" type="AudioStreamPlayer" parent="Sound"]
 stream = ExtResource("43_u414g")
+volume_db = -11.143
 
 [node name="Map3_Creep" type="AudioStreamPlayer" parent="Sound"]
 stream = ExtResource("43_c6ddg")
-volume_db = -8.667
+volume_db = -24.762
 
 [node name="Map2_Creep" type="AudioStreamPlayer" parent="Sound"]
 stream = ExtResource("43_efr1a")
-volume_db = -6.19
+volume_db = -14.857
 
 [node name="Map2_Boss" type="AudioStreamPlayer" parent="Sound"]
 stream = ExtResource("44_x3x2e")
-volume_db = -11.143
+volume_db = -35.904
 
 [node name="Map3_Boss" type="AudioStreamPlayer" parent="Sound"]
 stream = ExtResource("46_u414g")
+volume_db = -23.653
 
 [node name="Health" type="AudioStreamPlayer" parent="Sound"]
 stream = ExtResource("58_sls07")
+volume_db = -3.714
 
 [node name="Normalattack" type="AudioStreamPlayer" parent="Sound"]
 stream = ExtResource("60_h1f1y")
 volume_db = -13.564
+
+[node name="Ssvid_net--persona-4-golden-main-menu-4k-60fps-pc" type="AudioStreamPlayer" parent="Sound"]
+stream = ExtResource("66_fyii8")
+volume_db = -35.904
 
 [connection signal="timeout" from="EnemySpawTimer" to="." method="_on_enemy_spaw_timer_timeout"]
 [connection signal="timeout" from="PickupsSpawTimer" to="." method="_on_pickups_spaw_timer_timeout"]
