@@ -1,7 +1,8 @@
-[gd_scene load_steps=8 format=3 uid="uid://y3vrjc3hay3a"]
+[gd_scene load_steps=9 format=3 uid="uid://y3vrjc3hay3a"]
 
 [ext_resource type="FontFile" uid="uid://bj237srlks2l5" path="res://GrapeSoda.ttf" id="1_3er1b"]
 [ext_resource type="Texture2D" uid="uid://c17mqvkkrmxxt" path="res://PNG/UI/Background.png" id="1_hxu56"]
+[ext_resource type="Script" uid="uid://w0cxlmlradp0" path="res://scene/scripts/scoreboard.gd" id="3_2fwvj"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2fwvj"]
 texture = ExtResource("1_hxu56")
@@ -211,3 +212,11 @@ theme_override_font_sizes/font_size = 75
 text = "Assignment 1:
 2D Top-View Shoot 'Em Up Game"
 horizontal_alignment = 1
+
+[node name="Scoreboard" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 1017.0
+offset_top = 560.0
+offset_right = 1225.0
+offset_bottom = 910.0
+script = ExtResource("3_2fwvj")

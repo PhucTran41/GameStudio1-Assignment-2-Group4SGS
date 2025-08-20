@@ -12,12 +12,12 @@ extends Control
 @onready var btn_new: Button = $MainContainer/Newgame
 @onready var btn_choose: Button = $MainContainer/Chooseround
 @onready var btn_exit: Button = $MainContainer/Exit
+@onready var scoreboard = $Scoreboard
 
 func reset_to_origin() -> void:
 	visible = true
 	_show_main()
 	_hide_round()
-
 	if ui_layer: ui_layer.visible = false
 	player = get_tree().get_first_node_in_group("Player")
 	if player: player.visible = false
@@ -25,6 +25,9 @@ func reset_to_origin() -> void:
 	get_tree().paused = false
 	$"../Sound/Ssvid_net--persona-4-golden-main-menu-4k-60fps-pc".play()
 	if btn_new: btn_new.grab_focus()
+
+	if is_instance_valid(scoreboard) and scoreboard.has_method("refresh_scores"):
+		scoreboard.refresh_scores()
 
 func _show_main(): if main_panel: main_panel.visible = true
 func _hide_main(): if main_panel: main_panel.visible = false
@@ -34,7 +37,8 @@ func _hide_round(): if round_panel: round_panel.visible = false
 func _ready() -> void:
 	reset_to_origin()
 
-	btn_new.pressed.connect(func(): _start_game(1, false)) 
+	# Bắt sự kiện nút
+	btn_new.pressed.connect(func(): _start_game(1, false))
 	btn_choose.pressed.connect(func():
 		_hide_main()
 		_show_round()
@@ -44,6 +48,12 @@ func _ready() -> void:
 	btn_r1.pressed.connect(func(): _start_game(1, true))
 	btn_r2.pressed.connect(func(): _start_game(2, true))
 	btn_r3.pressed.connect(func(): _start_game(3, true))
+	
+	if game and game.has_signal("game_over"):
+		game.game_over.connect(func(_final:int):
+			if is_instance_valid(scoreboard) and scoreboard.has_method("refresh_scores"):
+				scoreboard.refresh_scores()
+		)
 
 func _start_game(round_index: int, endless := false) -> void:
 	visible = false
@@ -63,3 +73,6 @@ func _start_game(round_index: int, endless := false) -> void:
 		if game.has_method("_start_round"): game.call_deferred("_start_round", round_index)
 		if game.has_method("_adjust_for_round"): game.call_deferred("_adjust_for_round")
 		if game.has_method("_play_music"): game.call_deferred("_play_music")
+
+
+	

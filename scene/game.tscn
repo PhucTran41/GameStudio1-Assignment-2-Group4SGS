@@ -101,7 +101,9 @@ script = ExtResource("16_yk3to")
 wait_time = 5.0
 autostart = true
 
-[node name="Panel2" type="Panel" parent="."]
+[node name="UILayer" type="CanvasLayer" parent="."]
+
+[node name="Panel2" type="Panel" parent="UILayer"]
 modulate = Color(0, 0, 0, 0.556863)
 top_level = true
 offset_left = 1242.0
@@ -109,15 +111,13 @@ offset_top = -2.0
 offset_right = 1910.0
 offset_bottom = 1097.0
 
-[node name="Panel" type="Panel" parent="."]
+[node name="Panel" type="Panel" parent="UILayer"]
 modulate = Color(0, 0, 0, 0.556863)
 self_modulate = Color(0, 0, 0, 1)
 top_level = true
 offset_left = -3.0
-offset_right = 1237.0
+offset_right = 650.0
 offset_bottom = 1099.0
-
-[node name="UILayer" type="CanvasLayer" parent="."]
 
 [node name="Shoot" type="Sprite2D" parent="UILayer"]
 position = Vector2(316, 915)

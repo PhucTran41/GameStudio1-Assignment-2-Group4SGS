@@ -45,6 +45,7 @@ var _is_game_over := false
 var _in_boss_transition := false
 
 signal score_changed(new_score: int)
+signal game_over(final_score:int)
 
 func _ready() -> void:
 
@@ -130,6 +131,7 @@ func unpause_game() -> void:
 func _start_endless_flow_after_boss() -> void:
 	boss_phase_started = true
 	_arm_round_timers(true)  
+	_update_endless_spawn_rate()
 
 func _start_round(round_index: int) -> void:
 	if round_instance:
@@ -242,14 +244,14 @@ func _customize_map_for_round(r: int) -> void:
 func _arm_round_timers(start_now := true) -> void:
 	match current_round:
 		1:
-			enemyTimer.wait_time   = 2.0
-			pickupsTimer.wait_time = 3.0
+			enemyTimer.wait_time   = ( _endless_spawn_wait_time() if endless_mode else 2.0)
+			pickupsTimer.wait_time = 2.0
 		2:
-			enemyTimer.wait_time   = 1.5
-			pickupsTimer.wait_time = 4.5
+			enemyTimer.wait_time   = (_endless_spawn_wait_time() if endless_mode else 1.5)
+			pickupsTimer.wait_time = 2.5
 		3:
-			enemyTimer.wait_time   = 1.0
-			pickupsTimer.wait_time = 5.0
+			enemyTimer.wait_time   = (_endless_spawn_wait_time() if endless_mode else 1.0)
+			pickupsTimer.wait_time = 2.5
 
 	if start_now:
 		if not enemyTimer.is_stopped(): enemyTimer.stop()
@@ -381,6 +383,18 @@ func _clamp_to_spawn_rect(p: Vector2) -> Vector2:
 	var m = _spawn_minmax()
 	return Vector2(clamp(p.x, m.minx, m.maxx), clamp(p.y, m.miny, m.maxy))
 
+func _endless_spawn_wait_time() -> float:
+	var base := 2.0
+	var steps := int(score / 50)       
+	var wt := base - 0.25 * steps
+	return max(wt, 1.0)                
+
+func _update_endless_spawn_rate() -> void:
+	if endless_mode and enemyTimer:
+		var new_wait := _endless_spawn_wait_time()
+		if abs(enemyTimer.wait_time - new_wait) > 0.001:
+			enemyTimer.wait_time = new_wait
+			
 func _on_enemy_spaw_timer_timeout() -> void:
 	if _is_game_over: return
 	enemy_spawn_counter += 1
@@ -540,7 +554,11 @@ func _on_player_killed():
 	if round_instance and round_instance.is_inside_tree():
 		round_instance.queue_free()
 		round_instance = null
-
+	
+	var mode :=  "endless" if endless_mode else "normal"
+	Highscore.add_score(score, mode)
+	emit_signal("game_over", score)
+	
 	_is_game_over = false
 	boss_phase_started = false
 	enemy_spawn_counter = 0
@@ -591,6 +609,7 @@ func add_score(points: int) -> void:
 	emit_signal("score_changed", score)	
 	
 	if endless_mode:
+		_update_endless_spawn_rate()
 		return 
 		
 	if not boss_phase_started and score >= 100 and current_round == 1: 
@@ -960,7 +979,7 @@ func _on_label_2_pressed() -> void:
 		if n.is_inside_tree(): n.queue_free()
 	for n in get_tree().get_nodes_in_group("PetCompanion"):
 		if n.is_inside_tree(): n.queue_free()
-
+	
 	if is_instance_valid(pet_dialog):
 		pet_dialog.hide()
 		_pet_decided = true
@@ -981,7 +1000,16 @@ func _on_label_2_pressed() -> void:
 	
 	if is_instance_valid(uilayer): uilayer.visible = false
 	if player and player.is_inside_tree(): player.visible = false
-
+	
+	if current_round == 1:
+		boss = round_instance.get_node("Boss")
+	elif current_round == 2:
+		boss = round_instance.get_node("Boss")
+	elif current_round == 3:
+		boss = round_instance.get_node("Map3_ParallaxBackground/Boss")
+		
+	boss.queue_free()
+	
 	if round_instance and round_instance.is_inside_tree():
 		round_instance.queue_free()
 		round_instance = null
