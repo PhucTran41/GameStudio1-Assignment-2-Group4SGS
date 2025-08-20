@@ -20,6 +20,9 @@ extends Node2D
 @onready var pet_dialog: ConfirmationDialog = $UILayer/PetPickupDialog
 @onready var pause_overlay: ColorRect = $UILayer/PauseOverlay
 @onready var pause_text = $UILayer/PauseOverlay/Label
+
+var endless_mode := false
+var endless_respawn_boss := true
 var player: Node = null
 var boss: Node = null
 
@@ -76,8 +79,7 @@ func _ready() -> void:
 	boss_phase_started = false
 	score = 0
 
-func start_game_from_menu(round_index: int) -> void:
-
+func start_game_from_menu(round_index: int, endless := false) -> void:
 	if round_index < 1 or round_index > rounds.size():
 		push_error("Invalid round index: %d" % round_index)
 		return
@@ -94,8 +96,15 @@ func start_game_from_menu(round_index: int) -> void:
 	score = 0
 
 	current_round = round_index
+	endless_mode = endless
+
 	_start_round(current_round)
 	_adjust_for_round()
+
+	if endless_mode:
+		_spawn_boss_now()
+		_play_music()  
+
 
 func _process(delta: float) -> void:
 	var menu := get_node_or_null("MainMenu")
@@ -125,13 +134,19 @@ func _start_round(round_index: int) -> void:
 	add_child(round_instance)
 	
 	for s in $Sound.get_children():
-		if s is AudioStreamPlayer: s.stop()
-		
+		if s is AudioStreamPlayer: s.stop()	
 	_initialize_round()
-	
 	_play_music()
 	
 func _play_music() -> void:
+	
+	if endless_mode:
+		match current_round:
+			1: $Sound/Map1_Creep .play() 
+			2: $Sound/Map2_Boss.play()
+			3: $Sound/Map3_Boss.play() 
+		return
+
 	if current_round == 1 and !boss_phase_started:
 		$Sound/Map1_Creep.play()
 	elif current_round == 2 and !boss_phase_started:
@@ -196,7 +211,7 @@ func _adjust_for_round() -> void:
 		
 	if current_round == 3: 
 		pickupsTimer.start(5)
-		enemyTimer.start(0.5)
+		enemyTimer.start(1)
 		
 func _set_walkable_area(round: int) -> void:
 	if round_instance == null or !is_instance_valid(round_instance):
@@ -232,8 +247,6 @@ func _set_walkable_area(round: int) -> void:
 	if player.has_method("set_walkable_area_enabled"):
 		player.set_walkable_area_enabled(true)
 
-
-	# đảm bảo player có field/method tương ứng
 	if "._walk_node" in player:
 		player._walk_node = walkable_area_node
 	if player.has_method("set_walkable_area_enabled"):
@@ -377,6 +390,53 @@ func _on_pickups_spaw_timer_timeout() -> void:
 		pickup.global_position = _rand_in_spawn_rect()
 		pickups_container.add_child(pickup)
 
+func _spawn_boss_now() -> void:
+	if current_round == 1:
+		boss = round_instance.get_node("Boss")
+	elif current_round == 2:
+		boss = round_instance.get_node("Boss")
+	elif current_round == 3:
+		boss = round_instance.get_node("Map3_ParallaxBackground/Boss")
+
+	if boss == null:
+		push_warning("Endless: boss not found for round %d" % current_round)
+		return
+
+	var m := _spawn_minmax()
+	var center := Vector2((m.minx + m.maxx) * 0.5, m.miny + 180.0)
+	var from   := Vector2(center.x, m.miny - 200.0)
+
+	_apply_endless_boss_settings(boss)
+
+	if boss.has_method("gs1_intro_fly_in"):
+		boss.visible = true
+		await boss.gs1_intro_fly_in(from, center, 1.5)
+	else:
+		boss.visible = true
+		boss.global_position = center
+	
+	if boss.has_method("activate_patrol"):
+		boss.activate_patrol(m.minx, m.maxx)
+	elif boss.has_method("activate_following"):
+		boss.activate_following()
+
+	boss_phase_started = true
+
+	if endless_respawn_boss and (not boss.killed.is_connected(_on_endless_boss_killed)):
+		boss.killed.connect(_on_endless_boss_killed)
+
+func _apply_endless_boss_settings(b: Node) -> void:
+	if "max_health" in b and "current_health" in b:
+		b.max_health = int(b.max_health * 2)
+		b.current_health = b.max_health
+		if b.has_signal("health_changed"):
+			b.health_changed.emit(b.current_health, b.max_health)
+			
+func _on_endless_boss_killed() -> void:
+	if _is_game_over or not endless_mode: return
+	await get_tree().create_timer(6.0).timeout
+	_spawn_boss_now()
+	
 # =========================================
 #             SCORING FUNCTIONS
 # =========================================
@@ -454,8 +514,13 @@ func _on_enemy_died_with_score(points: int) -> void:
 
 func add_score(points: int) -> void:
 	if _is_game_over: return
+	
 	score += points
 	emit_signal("score_changed", score)	
+	
+	if endless_mode:
+		return 
+		
 	if not boss_phase_started and score >= 100 and current_round == 1: 
 		round1_begin_boss_phase_gs1()
 		return 
@@ -495,6 +560,8 @@ func add_score(points: int) -> void:
 
 func round1_begin_boss_phase_gs1() -> void:
 	if _is_game_over: return
+	if endless_mode: return
+
 	_in_boss_transition = true
 	enemyTimer.stop()
 	pickupsTimer.stop()
@@ -539,6 +606,7 @@ func round1_summon_boss_gs1() -> void:
 
 func round3_begin_boss_phase_gs1() -> void:
 	if _is_game_over: return
+	if endless_mode: return
 	_in_boss_transition = true
 	enemyTimer.stop()
 	pickupsTimer.stop()
@@ -645,6 +713,7 @@ func round3_summon_boss_gs1() -> void:
 
 func round2_begin_boss_phase_gs1() -> void:
 	if _is_game_over: return
+	if endless_mode: return
 	_in_boss_transition = true
 	enemyTimer.stop()
 	pickupsTimer.stop()

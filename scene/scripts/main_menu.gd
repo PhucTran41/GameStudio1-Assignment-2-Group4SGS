@@ -13,19 +13,6 @@ extends Control
 @onready var btn_choose: Button = $MainContainer/Chooseround
 @onready var btn_exit: Button = $MainContainer/Exit
 
-func _ready() -> void:
-	reset_to_origin()
-
-	btn_new.pressed.connect(func(): _start_game(1))
-	btn_choose.pressed.connect(func():
-		_hide_main()
-		_show_round()
-	)
-	btn_exit.pressed.connect(func(): get_tree().quit())
-	btn_r1.pressed.connect(func(): _start_game(1))
-	btn_r2.pressed.connect(func(): _start_game(2))
-	btn_r3.pressed.connect(func(): _start_game(3))
-
 func reset_to_origin() -> void:
 	visible = true
 	_show_main()
@@ -44,7 +31,21 @@ func _hide_main(): if main_panel: main_panel.visible = false
 func _show_round(): if round_panel: round_panel.visible = true
 func _hide_round(): if round_panel: round_panel.visible = false
 
-func _start_game(round_index: int) -> void:
+func _ready() -> void:
+	reset_to_origin()
+
+	btn_new.pressed.connect(func(): _start_game(1, false)) 
+	btn_choose.pressed.connect(func():
+		_hide_main()
+		_show_round()
+	)
+	btn_exit.pressed.connect(func(): get_tree().quit())
+
+	btn_r1.pressed.connect(func(): _start_game(1, true))
+	btn_r2.pressed.connect(func(): _start_game(2, true))
+	btn_r3.pressed.connect(func(): _start_game(3, true))
+
+func _start_game(round_index: int, endless := false) -> void:
 	visible = false
 	$"../Sound/Ssvid_net--persona-4-golden-main-menu-4k-60fps-pc".stop()
 	if ui_layer: ui_layer.visible = true
@@ -53,7 +54,7 @@ func _start_game(round_index: int) -> void:
 	else: get_tree().paused = false
 
 	if game.has_method("start_game_from_menu"):
-		game.start_game_from_menu(round_index)
+		game.start_game_from_menu(round_index, endless)
 	else:
 		if game.has_variable("score"): game.score = 0
 		if game.has_variable("boss_phase_started"): game.boss_phase_started = false
