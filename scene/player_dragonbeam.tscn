@@ -1,7 +1,7 @@
 [gd_scene load_steps=4 format=3 uid="uid://bmy5liqr422c"]
 
 [ext_resource type="Script" uid="uid://bwsq4yi62wpec" path="res://scene/scripts/player_laser.gd" id="1_o705s"]
-[ext_resource type="Texture2D" uid="uid://bdn2ephk41x6i" path="res://PNG/DragonFire.png" id="2_eaho0"]
+[ext_resource type="Texture2D" uid="uid://bdn2ephk41x6i" path="res://PNG/UI/DragonFire.png" id="2_eaho0"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_8sewo"]
 radius = 189.125

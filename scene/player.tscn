@@ -1,9 +1,9 @@
 [gd_scene load_steps=31 format=3 uid="uid://c5n5ckuv06csu"]
 
-[ext_resource type="Texture2D" uid="uid://beljcvpgq2xqp" path="res://PNG/Dragon-Anim.png" id="1_hjaqi"]
-[ext_resource type="Texture2D" uid="uid://c5j5h7t8ix7gx" path="res://PNG/Phoenix-Anim.png" id="2_ct4mp"]
-[ext_resource type="Texture2D" uid="uid://fip88gh7y0q5" path="res://PNG/Player.png" id="2_fvtld"]
-[ext_resource type="Texture2D" uid="uid://bjdlabrtctsdk" path="res://PNG/Unicorn-Anim.png" id="2_s4jxa"]
+[ext_resource type="Texture2D" uid="uid://beljcvpgq2xqp" path="res://PNG/Pets+Eggs/Dragon-Anim.png" id="1_hjaqi"]
+[ext_resource type="Texture2D" uid="uid://c5j5h7t8ix7gx" path="res://PNG/Pets+Eggs/Phoenix-Anim.png" id="2_ct4mp"]
+[ext_resource type="Texture2D" uid="uid://fip88gh7y0q5" path="res://PNG/UI/Player.png" id="2_fvtld"]
+[ext_resource type="Texture2D" uid="uid://bjdlabrtctsdk" path="res://PNG/Pets+Eggs/Unicorn-Anim.png" id="2_s4jxa"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ct4mp"]
 atlas = ExtResource("1_hjaqi")

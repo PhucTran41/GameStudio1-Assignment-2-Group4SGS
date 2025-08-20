@@ -1,7 +1,7 @@
 [gd_scene load_steps=8 format=3 uid="uid://y3vrjc3hay3a"]
 
 [ext_resource type="FontFile" uid="uid://bj237srlks2l5" path="res://GrapeSoda.ttf" id="1_3er1b"]
-[ext_resource type="Texture2D" uid="uid://c17mqvkkrmxxt" path="res://PNG/Background.png" id="1_hxu56"]
+[ext_resource type="Texture2D" uid="uid://c17mqvkkrmxxt" path="res://PNG/UI/Background.png" id="1_hxu56"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2fwvj"]
 texture = ExtResource("1_hxu56")

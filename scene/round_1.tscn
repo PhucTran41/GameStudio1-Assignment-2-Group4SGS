@@ -2,10 +2,10 @@
 
 [ext_resource type="Script" uid="uid://b3xsx7si82h08" path="res://scene/scripts/Round1.gd" id="1_a1764"]
 [ext_resource type="Script" uid="uid://c3bmyym2uhj3u" path="res://scene/scripts/plants_boss.gd" id="2_a1764"]
-[ext_resource type="Texture2D" uid="uid://b2scctva0rmpm" path="res://PNG/Asset/Map1-Clouds-Sheet.png" id="4_nnnpm"]
+[ext_resource type="Texture2D" uid="uid://b2scctva0rmpm" path="res://PNG/Map_Asset/Map1-Clouds-Sheet.png" id="4_nnnpm"]
 [ext_resource type="PackedScene" uid="uid://b0mibfvnvoiip" path="res://scene/angel_boss.tscn" id="4_qxf3l"]
-[ext_resource type="Texture2D" uid="uid://dohljauj710g3" path="res://PNG/Asset/Map 1-Sunshine-Sheet.png" id="5_dqlci"]
-[ext_resource type="Texture2D" uid="uid://dv02ubm0wc4mb" path="res://PNG/Asset/Map 1_baseGrass-Sheet.png" id="5_nnnpm"]
+[ext_resource type="Texture2D" uid="uid://dohljauj710g3" path="res://PNG/Map_Asset/Map 1-Sunshine-Sheet.png" id="5_dqlci"]
+[ext_resource type="Texture2D" uid="uid://dv02ubm0wc4mb" path="res://PNG/Map_Asset/Map 1_baseGrass-Sheet.png" id="5_nnnpm"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_xtdsy"]
 atlas = ExtResource("5_nnnpm")

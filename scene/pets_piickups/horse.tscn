@@ -1,7 +1,7 @@
 [gd_scene load_steps=4 format=3 uid="uid://rvfi5hwcimh8"]
 
 [ext_resource type="Script" uid="uid://yudhjhoqk7jn" path="res://scene/scripts/horse.gd" id="1_tjl56"]
-[ext_resource type="Texture2D" uid="uid://bx314k7vgur5" path="res://PNG/Pets/Uni_Egg.png" id="2_tjl56"]
+[ext_resource type="Texture2D" uid="uid://bx314k7vgur5" path="res://PNG/Pets+Eggs/Uni_Egg.png" id="2_tjl56"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_tjl56"]
 radius = 22.0
