@@ -1,8 +1,9 @@
-[gd_scene load_steps=6 format=3 uid="uid://k3vopqgvbi0t"]
+[gd_scene load_steps=7 format=3 uid="uid://k3vopqgvbi0t"]
 
 [ext_resource type="Script" uid="uid://dpdqj7uibaycv" path="res://scene/scripts/creep_3.gd" id="1_aojw0"]
 [ext_resource type="Texture2D" uid="uid://jpl8b3eidy4p" path="res://PNG/Enemies/flower.png" id="2_llulj"]
 [ext_resource type="Texture2D" uid="uid://lj2502aqxq6r" path="res://PNG/Enemies/normal.png" id="3_u26o3"]
+[ext_resource type="Texture2D" uid="uid://dcedf7cp870eq" path="res://PNG/Enemies/Map3_Creep2.png" id="4_ivqe2"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_wmkwl"]
 radius = 41.1947
@@ -27,6 +28,14 @@ animations = [{
 "loop": true,
 "name": &"round_2",
 "speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_ivqe2")
+}],
+"loop": true,
+"name": &"round_3",
+"speed": 5.0
 }]
 
 [node name="Creep3" type="Area2D"]
@@ -43,7 +52,7 @@ position = Vector2(0, -37)
 position = Vector2(-1, 17)
 scale = Vector2(0.3, 0.319)
 sprite_frames = SubResource("SpriteFrames_u26o3")
-animation = &"round_1"
+animation = &"round_3"
 
 [connection signal="area_entered" from="." to="." method="_on_area_entered"]
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
