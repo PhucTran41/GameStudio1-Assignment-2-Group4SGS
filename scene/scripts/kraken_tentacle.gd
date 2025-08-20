@@ -1,37 +1,30 @@
 extends Area2D
 
 signal tentacle_killed
+@export var projectile_scene: PackedScene
 
 var max_health = 30
 var current_health = 30
 var is_active = false
-
-# Projectile system
-@export var projectile_scene: PackedScene
 var can_shoot = true
 var shoot_cooldown = 0.6
 var last_frame = -1
 
 func _ready():
-	# Start invisible like the main boss
 	visible = false
 	current_health = max_health
 	
-	# Start tentacle animation
 	if $AnimatedSprite2D:
 		$AnimatedSprite2D.play("kraken_throw")
 		$AnimatedSprite2D.frame_changed.connect(_on_frame_changed)
 
 func activate_tentacle():
-	# Called when boss phase starts
 	visible = true
 	is_active = true
 	
-	# Connect collision detection
 	area_entered.connect(_on_area_entered)
 	body_entered.connect(_on_body_entered)
 	
-	# Ensure sprite visibility
 	if $AnimatedSprite2D:
 		$AnimatedSprite2D.visible = true
 		$AnimatedSprite2D.z_index = 90
@@ -43,7 +36,6 @@ func _on_frame_changed():
 	
 	var current_frame = $AnimatedSprite2D.frame
 	
-	# Shoot projectile at frame 5
 	if current_frame == 5 and last_frame != current_frame:
 		shoot_projectile()
 	
@@ -56,13 +48,11 @@ func shoot_projectile():
 	can_shoot = false
 	print("Attempting to shoot 2 projectiles from tentacle")
 	
-	# Create 2 projectiles
 	for i in range(2):
 		var projectile
 		if projectile_scene:
 			projectile = projectile_scene.instantiate()
 		else:
-			# Try to use kraken_bullet.tscn
 			var bullet_path = "res://scene/kraken_bullet.tscn"
 			if ResourceLoader.exists(bullet_path):
 				var bullet_scene = load(bullet_path)
@@ -76,30 +66,20 @@ func shoot_projectile():
 			print("Failed to create projectile ", i)
 			continue
 		
-		# Add to scene
 		get_tree().current_scene.add_child(projectile)
 		
-		# Position at tentacle tip with slight offset for each bullet
-		var tip_offset = Vector2(20, 45)  # Adjusted based on visual measurement
-		var spread_offset = Vector2((i - 0.5) * 20, 0)  # Spread bullets horizontally
+		var tip_offset = Vector2(20, 45) 
+		var spread_offset = Vector2((i - 0.5) * 20, 0)  
 		
-		# Debug: Draw a temporary marker at tip position (remove after finding correct offset)
-		# var debug_marker = ColorRect.new()
-		# debug_marker.size = Vector2(5, 5)
-		# debug_marker.color = Color.RED
-		# get_parent().add_child(debug_marker)
-		# debug_marker.global_position = global_position + tip_offset
-		
-		if scale.y < 0:  # If tentacle is flipped vertically
+		if scale.y < 0: 
 			tip_offset.y = -60
-		if scale.x < 0:  # If tentacle is flipped horizontally
+		if scale.x < 0: 
 			tip_offset.x = -tip_offset.x
 			spread_offset.x = -spread_offset.x
 			
 		projectile.global_position = global_position + tip_offset + spread_offset
 		print("Projectile ", i, " spawned at: ", projectile.global_position)
 		
-		# Set projectile direction toward player
 		var player = get_tree().get_first_node_in_group("Player")
 		if player:
 			if projectile.has_method("set_target"):
@@ -110,7 +90,6 @@ func shoot_projectile():
 	
 	print("Tentacle fired 2 projectiles at frame: ", $AnimatedSprite2D.frame)
 	
-	# Start cooldown
 	var timer = Timer.new()
 	timer.wait_time = shoot_cooldown
 	timer.one_shot = true
@@ -144,7 +123,6 @@ func take_damage(damage):
 	current_health -= damage
 	print("Tentacle Health: ", current_health, "/", max_health)
 	
-	# Flash damage effect
 	flash_damage()
 	
 	if current_health <= 0:
@@ -162,7 +140,6 @@ func die():
 	print("Tentacle destroyed!")
 	is_active = false
 	
-	# Death animation
 	var death_tween = create_tween()
 	death_tween.tween_property(self, "modulate:a", 0.0, 0.5)
 	await death_tween.finished

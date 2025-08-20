@@ -50,7 +50,6 @@ func set_round_theme(r: int) -> void:
 		if anim.sprite_frames.has_animation(anim_name):
 			anim.play(anim_name)
 		else:
-			# fallback: dùng animation đầu tiên nếu không có round_x
 			var names := anim.sprite_frames.get_animation_names()
 			if names.size() > 0:
 				anim.play(names[0])

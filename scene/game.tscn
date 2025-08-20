@@ -110,6 +110,7 @@ offset_left = 1242.0
 offset_top = -2.0
 offset_right = 1910.0
 offset_bottom = 1097.0
+metadata/_edit_use_anchors_ = true
 
 [node name="Panel" type="Panel" parent="UILayer"]
 modulate = Color(0, 0, 0, 0.556863)
@@ -118,6 +119,7 @@ top_level = true
 offset_left = -3.0
 offset_right = 650.0
 offset_bottom = 1099.0
+metadata/_edit_use_anchors_ = true
 
 [node name="Shoot" type="Sprite2D" parent="UILayer"]
 position = Vector2(316, 915)
@@ -182,6 +184,7 @@ texture_normal = ExtResource("18_ww6yf")
 ignore_texture_size = true
 stretch_mode = 0
 script = ExtResource("19_pp3pk")
+metadata/_edit_use_anchors_ = true
 
 [node name="Timer" type="Timer" parent="UILayer/DragonSkill"]
 wait_time = 20.0
@@ -203,6 +206,7 @@ value = 100.0
 fill_mode = 3
 texture_progress = ExtResource("19_1it6f")
 tint_progress = Color(0.65098, 0.65098, 0.65098, 0.694118)
+metadata/_edit_use_anchors_ = true
 
 [node name="CoolDownProccess" type="TextureProgressBar" parent="UILayer/DragonSkill"]
 layout_mode = 1
@@ -221,6 +225,7 @@ value = 100.0
 fill_mode = 5
 texture_progress = ExtResource("19_1it6f")
 tint_progress = Color(0, 0, 0, 0.701)
+metadata/_edit_use_anchors_ = true
 
 [node name="PheonixSkill" type="TextureButton" parent="UILayer"]
 anchors_preset = -1
@@ -234,6 +239,7 @@ texture_normal = ExtResource("21_b8t8i")
 ignore_texture_size = true
 stretch_mode = 0
 script = ExtResource("22_355h4")
+metadata/_edit_use_anchors_ = true
 
 [node name="AccitveProccess" type="TextureProgressBar" parent="UILayer/PheonixSkill"]
 layout_mode = 1
@@ -252,6 +258,7 @@ value = 100.0
 fill_mode = 3
 texture_progress = ExtResource("19_1it6f")
 tint_progress = Color(0.65098, 0.65098, 0.65098, 0.694118)
+metadata/_edit_use_anchors_ = true
 
 [node name="CoolDownProccess" type="TextureProgressBar" parent="UILayer/PheonixSkill"]
 layout_mode = 1
@@ -270,6 +277,7 @@ value = 100.0
 fill_mode = 5
 texture_progress = ExtResource("19_1it6f")
 tint_progress = Color(0, 0, 0, 0.701)
+metadata/_edit_use_anchors_ = true
 
 [node name="Timer" type="Timer" parent="UILayer/PheonixSkill"]
 wait_time = 15.0
@@ -286,6 +294,7 @@ texture_normal = ExtResource("23_ca6q5")
 ignore_texture_size = true
 stretch_mode = 0
 script = ExtResource("24_yerfe")
+metadata/_edit_use_anchors_ = true
 
 [node name="Timer" type="Timer" parent="UILayer/HorseSkill"]
 wait_time = 15.0
@@ -307,6 +316,7 @@ value = 100.0
 fill_mode = 3
 texture_progress = ExtResource("19_1it6f")
 tint_progress = Color(0.65098, 0.65098, 0.65098, 0.694118)
+metadata/_edit_use_anchors_ = true
 
 [node name="CoolDownProccess" type="TextureProgressBar" parent="UILayer/HorseSkill"]
 layout_mode = 1
@@ -325,6 +335,7 @@ value = 100.0
 fill_mode = 5
 texture_progress = ExtResource("19_1it6f")
 tint_progress = Color(0, 0, 0, 0.701)
+metadata/_edit_use_anchors_ = true
 
 [node name="Dashing" type="TextureButton" parent="UILayer"]
 anchors_preset = -1
@@ -338,6 +349,7 @@ texture_normal = ExtResource("29_lip20")
 ignore_texture_size = true
 stretch_mode = 0
 script = ExtResource("30_efr1a")
+metadata/_edit_use_anchors_ = true
 
 [node name="Timer" type="Timer" parent="UILayer/Dashing"]
 wait_time = 5.0
@@ -358,6 +370,7 @@ value = 100.0
 fill_mode = 5
 texture_progress = ExtResource("19_1it6f")
 tint_progress = Color(0, 0, 0, 0.701)
+metadata/_edit_use_anchors_ = true
 
 [node name="PickupAnnouncement" type="Label" parent="UILayer"]
 visible = false
@@ -408,6 +421,7 @@ theme_override_fonts/font = ExtResource("25_gs7ni")
 theme_override_font_sizes/font_size = 80
 text = "Score: 0"
 script = ExtResource("45_gs7ni")
+metadata/_edit_use_anchors_ = true
 
 [node name="PauseOverlay" type="ColorRect" parent="UILayer"]
 top_level = true
@@ -423,6 +437,7 @@ grow_vertical = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 color = Color(1, 1, 1, 0.409)
+metadata/_edit_use_anchors_ = true
 
 [node name="Label2" type="Button" parent="UILayer/PauseOverlay"]
 layout_mode = 1
@@ -454,6 +469,7 @@ theme_override_font_sizes/font_size = 50
 text = "PAUSED
 (Pressed to 
 re-play the game)"
+metadata/_edit_use_anchors_ = true
 
 [node name="MainMenu" parent="." instance=ExtResource("19_0v3qn")]
 visible = false

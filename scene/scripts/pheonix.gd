@@ -32,13 +32,11 @@ func _on_body_entered(body: Node2D) -> void:
 		$CollisionShape2D.set_deferred("disabled", true)
 	visible = false
 
-	# already owned?
 	if player.has_phoenix_unlocked():
 		_show_toast("You already own the %s!" % display_name)
 		queue_free()
 		return
 
-	# ask through Game (Game handles pause & signals)
 	var title = "Pick up the %s?" % display_name
 	var desc  = "GOOD: %s\nBAD: %s\nActivate now?" % [good_text, bad_text]
 	var ok: bool = await game.ask_pick_pet(title, desc, true)
@@ -50,7 +48,6 @@ func _on_body_entered(body: Node2D) -> void:
 	queue_free()
 
 func _show_toast(text: String, hold := 1.4) -> void:
-	# Simple inline toast using a temporary label so we don't rely on Game helpers
 	var label := Label.new()
 	label.text = text
 	label.modulate.a = 0.0

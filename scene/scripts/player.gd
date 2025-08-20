@@ -301,10 +301,8 @@ func apply_damage(amount: int) -> void:
 func apply_slow_effect(slow_factor: float, duration: float) -> void:
 	print("Player slowed! Factor: ", slow_factor, " Duration: ", duration)
 	
-	# Apply the slow effect by reducing speed_mul
 	speed_mul = slow_factor
 	
-	# Create a timer to restore normal speed after duration
 	var slow_timer = Timer.new()
 	slow_timer.wait_time = duration
 	slow_timer.one_shot = true
@@ -313,11 +311,10 @@ func apply_slow_effect(slow_factor: float, duration: float) -> void:
 	slow_timer.start()
 
 func _on_slow_effect_finished() -> void:
-	# Restore normal speed (unless Horse skill is active)
 	if t_horse > 0.0:
-		speed_mul = 0.6  # Horse skill speed reduction
+		speed_mul = 0.6 
 	else:
-		speed_mul = 1.0  # Normal speed
+		speed_mul = 1.0 
 	
 	print("Slow effect ended, speed restored")
 
@@ -564,7 +561,6 @@ var is_mounting := false
 func mount_phoenix_visual() -> void:
 	if is_mounting: return
 	is_mounting = true
-	# chỉ đổi hiển thị
 	normal.visible = false
 	onpet.visible = true
 	onpet.play("phoenix")  

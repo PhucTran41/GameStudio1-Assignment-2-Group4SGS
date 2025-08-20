@@ -37,7 +37,6 @@ func _hide_round(): if round_panel: round_panel.visible = false
 func _ready() -> void:
 	reset_to_origin()
 
-	# Bắt sự kiện nút
 	btn_new.pressed.connect(func(): _start_game(1, false))
 	btn_choose.pressed.connect(func():
 		_hide_main()

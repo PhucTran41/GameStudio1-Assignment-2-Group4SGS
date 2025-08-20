@@ -117,7 +117,6 @@ func shoot_slow_bullet():
 	get_tree().current_scene.add_child(projectile)
 	projectile.global_position = global_position + Vector2(0, 40)
 	
-	# Target the player
 	var player = get_tree().get_first_node_in_group("Player")
 	if player and projectile.has_method("set_target"):
 		projectile.set_target(player.global_position)

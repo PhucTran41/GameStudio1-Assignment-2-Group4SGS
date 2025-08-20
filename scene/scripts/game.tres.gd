@@ -335,7 +335,9 @@ func _on_player_move_finished() -> void:
 	_adjust_for_round() 
 	
 func on_boss_round_killed():
-	
+	score += 100*current_round
+	if endless_mode: 
+		return
 	player.stop_auto_shoot()
 	
 	for s in $Sound.get_children():
@@ -616,11 +618,11 @@ func add_score(points: int) -> void:
 		round1_begin_boss_phase_gs1()
 		return 
 		
-	if not boss_phase_started and score >= 200 and current_round == 2: 
+	if not boss_phase_started and score >= 300 and current_round == 2: 
 		round2_begin_boss_phase_gs1()
 		return 
 		
-	if not boss_phase_started and score >= 300 and current_round == 3: 
+	if not boss_phase_started and score >= 700 and current_round == 3: 
 		round3_begin_boss_phase_gs1()
 		return
 
@@ -851,7 +853,6 @@ func _on_fade_in_finished() -> void:
 	center.x += VISUAL_OFFSET_X
 	var from   := Vector2(center.x, m.miny - 120.0)  
 	boss_phase_started = true
-	print("Boss center position: ", center, " from position: ", from)
 	if boss.has_method("gs1_intro_fly_in"):
 		await boss.gs1_intro_fly_in(from, center, 1.6)
 	boss.visible = true
@@ -1000,15 +1001,6 @@ func _on_label_2_pressed() -> void:
 	
 	if is_instance_valid(uilayer): uilayer.visible = false
 	if player and player.is_inside_tree(): player.visible = false
-	
-	if current_round == 1:
-		boss = round_instance.get_node("Boss")
-	elif current_round == 2:
-		boss = round_instance.get_node("Boss")
-	elif current_round == 3:
-		boss = round_instance.get_node("Map3_ParallaxBackground/Boss")
-		
-	boss.queue_free()
 	
 	if round_instance and round_instance.is_inside_tree():
 		round_instance.queue_free()

@@ -1,6 +1,6 @@
 extends TextureButton
 
-@onready var bar: TextureProgressBar = $CoolDownProccess      # cooldown bar
+@onready var bar: TextureProgressBar = $CoolDownProccess    
 @onready var ActiveBar: TextureProgressBar = $AccitveProccess
 
 @export var player_path: NodePath
@@ -9,12 +9,10 @@ var player: Node = null
 var pulse_tween: Tween = null
 
 func _ready() -> void:
-	# Lấy player
 	player = (get_node(player_path) if player_path != NodePath("") else get_tree().get_first_node_in_group("Player"))
 	if player == null:
 		push_warning("HorseButton: Player not found."); disabled = true; return
 
-	# Nghe cập nhật timer
 	if player.has_signal("power_timers_changed"):
 		player.power_timers_changed.connect(_on_power_timers_changed)
 
@@ -22,7 +20,6 @@ func _ready() -> void:
 	self.pressed.connect(_on_pressed)
 
 func _on_pressed() -> void:
-	# chỉ kích hoạt khi đã mở khóa + KHÔNG active + KHÔNG cooldown
 	var unlocked: bool = player.has_method("has_horse_unlocked") and player.has_horse_unlocked()
 	var t: float = player.get_horse_timer() if player.has_method("get_horse_timer") else 0.0
 	var cd: float = player.get_horse_cooldown() if player.has_method("get_horse_cooldown") else 0.0

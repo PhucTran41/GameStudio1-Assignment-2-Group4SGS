@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://cjaqrsexw68ln" path="res://PNG/Map_Asset/night sky.png" id="3_5b86u"]
 [ext_resource type="PackedScene" uid="uid://b0mibfvnvoiip" path="res://scene/angel_boss.tscn" id="4_5b86u"]
 [ext_resource type="Texture2D" uid="uid://b6valok11wh5c" path="res://PNG/Map_Asset/Right Clouds.png" id="4_dk0ei"]
-[ext_resource type="Texture2D" uid="uid://cr8erknv4qn0r" path="res://PNG/Left Clouds.png" id="5_f1utc"]
+[ext_resource type="Texture2D" uid="uid://cr8erknv4qn0r" path="res://PNG/Map_Asset/Left Clouds.png" id="5_f1utc"]
 [ext_resource type="Texture2D" uid="uid://bcg7dd8cfe5nx" path="res://PNG/Map_Asset/bridge (1).png" id="6_3clnt"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qvub7"]

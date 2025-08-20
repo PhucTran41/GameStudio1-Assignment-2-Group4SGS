@@ -1,21 +1,18 @@
-# res://scripts/Highscore.gd
 extends Node
 
 const SAVE_PATH := "user://highscores.json"
 const LIMIT := 5
 
-# Lưu mảng các entry: [{ "score": int, "mode": String, "ts": String }]
 var _scores: Array = []
 
 func _ready() -> void:
 	load_scores()
 
 func add_score(score: int, mode: String = "normal") -> void:
-	# Tạo entry kèm timestamp ISO, có thể gắn mode (vd: endless/normal)
 	var entry := {
 		"score": int(score),
 		"mode": mode,
-		"ts": Time.get_datetime_string_from_system()  # "YYYY-MM-DDTHH:MM:SS"
+		"ts": Time.get_datetime_string_from_system() 
 	}
 	_scores.append(entry)
 	_scores.sort_custom(func(a, b): return a["score"] > b["score"])

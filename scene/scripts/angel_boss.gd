@@ -1,4 +1,4 @@
-extends Area2D #1
+extends Area2D
 
 enum BossState {
 	PATROL,
@@ -35,7 +35,6 @@ var active := false
 var patrol_min_x := 400.0
 var patrol_max_x := 800.0
 
-# Health system
 var max_health = 120
 var current_health = 120
 var current_phase = BossPhase.PHASE_1
@@ -43,24 +42,20 @@ signal health_changed(new_health, max_health)
 signal phase_changed(new_phase)
 signal killed
 
-# Projectile scenes
 var beam_scene = preload("res://scene/boss_beam.tscn")
 var bullet_scene = preload("res://scene/boss_bullet.tscn")
 var simple_bullet_scene = preload("res://scene/boss_simple_bullet.tscn")
 var circle_bomb_scene = preload("res://scene/boss_circle_bomb.tscn")
 
-# Attack timing
 var next_beam_attack = 8.0
 var beam_cooldown = 10.0
 var next_bullet_attack = 2.0
 var bullet_cooldown = 2.0
 var is_shooting_bullets = false
 
-# Simple bullet timing
 var simple_bullet_timer = 0.0
 var simple_bullet_cooldown = 0.5
 
-# Transition phase - bomb count system
 var circle_bombs_fired = 0
 var max_circle_bombs = 8
 var circle_bomb_cooldown = 1.0
@@ -134,17 +129,14 @@ func _physics_process(delta: float) -> void:
 	global_timer += delta
 	simple_bullet_timer += delta
 	
-	# Fire simple bullets constantly (except during beam states, transition, and circle bomb states)
 	if current_state != BossState.CHARGING_BEAM and current_state != BossState.FIRING_BEAM and current_state != BossState.TRANSITION_FREEZE and current_state != BossState.CHARGING_CIRCLE_BOMBS and current_state != BossState.FIRING_CIRCLE_BOMBS:
 		if simple_bullet_timer >= simple_bullet_cooldown:
 			fire_simple_bullet()
 			simple_bullet_timer = 0.0
 	
-	# Handle transition phase circle bomb states
 	if current_phase == BossPhase.TRANSITION:
 		pass
 	else:
-		# Normal phase behavior
 		if global_timer >= next_beam_attack and current_state != BossState.CHARGING_BEAM and current_state != BossState.FIRING_BEAM and current_state != BossState.SHOOTING_BULLETS:
 			change_state(BossState.CHARGING_BEAM)
 			next_beam_attack = global_timer + beam_cooldown
