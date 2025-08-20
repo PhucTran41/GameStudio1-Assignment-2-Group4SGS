@@ -585,11 +585,12 @@ volume_db = -24.762
 
 [node name="Map2_Creep" type="AudioStreamPlayer" parent="Sound"]
 stream = ExtResource("43_efr1a")
-volume_db = -14.857
+volume_db = -12.983
+stream_paused = true
 
 [node name="Map2_Boss" type="AudioStreamPlayer" parent="Sound"]
 stream = ExtResource("44_x3x2e")
-volume_db = -35.904
+volume_db = -17.14
 
 [node name="Map3_Boss" type="AudioStreamPlayer" parent="Sound"]
 stream = ExtResource("46_u414g")

@@ -1,4 +1,4 @@
-[gd_scene load_steps=58 format=3 uid="uid://dkv3rciures3u"]
+[gd_scene load_steps=59 format=3 uid="uid://dkv3rciures3u"]
 
 [ext_resource type="Script" uid="uid://v35r1qu0m32g" path="res://scene/scripts/Round2.gd" id="1_f7tq3"]
 [ext_resource type="Script" uid="uid://bgflghi0bc03r" path="res://scene/scripts/kraken_boss.gd" id="2_a3eux"]
@@ -448,7 +448,6 @@ autoplay = "default"
 metadata/_edit_lock_ = true
 
 [node name="Map2_Tentacle4" type="Area2D" parent="Map2_ParallaxBackground/Map2_ParallaxLayerPurple"]
-visible = false
 position = Vector2(1136, 957.36)
 scale = Vector2(1.5, 1.5)
 script = ExtResource("5_ckmpq")

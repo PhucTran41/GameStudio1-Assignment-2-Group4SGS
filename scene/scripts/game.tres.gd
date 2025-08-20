@@ -415,7 +415,7 @@ func add_score(points: int) -> void:
 		round1_begin_boss_phase_gs1()
 		return 
 		
-	if not boss_phase_started and score >= 20 and current_round == 2: 
+	if not boss_phase_started and score >= 2 and current_round == 2: 
 		round2_begin_boss_phase_gs1()
 		return 
 		
@@ -640,23 +640,16 @@ func _on_fade_in_finished() -> void:
 	# Debug viewport and camera info
 	var viewport_size = get_viewport().size
 	var camera = get_viewport().get_camera_2d()
-	print("Viewport size: ", viewport_size)
-	if camera:
-		print("Camera position: ", camera.global_position)
-	
 	var m = _spawn_minmax()
-	print("Spawn bounds - minx: ", m.minx, " maxx: ", m.maxx, " miny: ", m.miny, " maxy: ", m.maxy)
-	
-	# Position boss in center of viewport instead of spawn bounds
-	var center = Vector2(viewport_size.x * 0.5, 200.0)  # Top center of screen
-	var from = Vector2(center.x, -100.0)
+
+	var center := Vector2((m.minx + m.maxx) * 0.5, 180)
+	var VISUAL_OFFSET_X := -100.0   
+	center.x += VISUAL_OFFSET_X
+	var from   := Vector2(center.x, m.miny - 120.0)  
 	boss_phase_started = true
 	print("Boss center position: ", center, " from position: ", from)
-	
 	if boss.has_method("gs1_intro_fly_in"):
 		await boss.gs1_intro_fly_in(from, center, 1.6)
-	if boss.has_method("activate_patrol"):
-		boss.activate_patrol(m.minx, m.maxx)
 	boss.visible = true
 
 # =========================================

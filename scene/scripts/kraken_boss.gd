@@ -14,47 +14,37 @@ var direction = 1
 var can_boss_shoot = true
 var boss_shoot_cooldown = 4.0
 
+@export var visual_offset := Vector2.ZERO
+
 func _ready():
-	# Don't connect collision signals yet - boss shouldn't take damage during creep phase
-	# area_entered.connect(_on_area_entered)
-	# body_entered.connect(_on_body_entered)
-	
-	# Start kraken animation
 	if $AnimatedSprite2D:
 		$AnimatedSprite2D.play("kraken_idle")
-	
-	# Boss should be invisible during creep phase
 	visible = false
 
 func gs1_intro_fly_in(from_pos: Vector2, to_pos: Vector2, duration: float):
-	print("Boss moving from: ", from_pos, " to: ", to_pos)
-	print("Boss current position before override: ", global_position)
-	# global_position = to_pos  # Comment this out to keep manual positioning
 	visible = true
 	
-	# NOW connect collision detection - boss phase has started
 	area_entered.connect(_on_area_entered)
 	body_entered.connect(_on_body_entered)
 	
-	# Force sprite visibility and bring to front
 	if $AnimatedSprite2D:
 		$AnimatedSprite2D.visible = true
-		$AnimatedSprite2D.z_index = 100  # Bring sprite to front
+		$AnimatedSprite2D.z_index = 100  
 		$AnimatedSprite2D.modulate = Color.WHITE
-		# Don't override scale - let manual editor changes stick
-		$AnimatedSprite2D.play("default")  # Use correct animation name
-		print("Sprite setup - visible: ", $AnimatedSprite2D.visible, " z_index: ", $AnimatedSprite2D.z_index)
+		$AnimatedSprite2D.play("default") 
 	
-	# Also bring the boss node itself to front
 	z_index = 100
 	
-	# Activate all child tentacles
+	global_position = from_pos
+	var tw := create_tween()
+	tw.tween_property(self, "global_position", to_pos + visual_offset, duration) \
+		.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	await tw.finished
 	activate_tentacles()
 	
 	print("Boss final position: ", global_position, " visible: ", visible, " z_index: ", z_index)
 	is_active = true
 
-# Required method for game.gd
 func activate_patrol(min_x: float, max_x: float):
 	patrol_min_x = min_x
 	patrol_max_x = max_x
@@ -65,18 +55,15 @@ func hold_position():
 
 func _process(delta):
 	if is_active:
-		# Check if AnimatedSprite2D node still exists
 		var sprite = get_node_or_null("AnimatedSprite2D")
 		if not sprite:
 			print("CRITICAL: AnimatedSprite2D node has been removed!")
 			return
 		
-		# Check if it's the same node we set up
 		if sprite != $AnimatedSprite2D:
 			print("CRITICAL: AnimatedSprite2D node has been replaced!")
 			return
 		
-		# Force sprite to stay visible every frame
 		if not sprite.visible:
 			print("SPRITE BECAME INVISIBLE - forcing back to visible")
 			sprite.visible = true
