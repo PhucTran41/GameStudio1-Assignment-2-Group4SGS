@@ -1,0 +1,113 @@
+[gd_scene load_steps=17 format=3 uid="uid://chy5h8fi4iamf"]
+
+[ext_resource type="Script" uid="uid://s8614rmvgabw" path="res://scene/scripts/ice_shooter.gd" id="1_kx7q6"]
+[ext_resource type="Texture2D" uid="uid://cekqcl6abyavy" path="res://PNG/iceshooter_idle.png" id="1_lxft3"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kx7q6"]
+atlas = ExtResource("1_lxft3")
+region = Rect2(0, 0, 640, 640)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u61lr"]
+atlas = ExtResource("1_lxft3")
+region = Rect2(640, 0, 640, 640)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g7216"]
+atlas = ExtResource("1_lxft3")
+region = Rect2(1280, 0, 640, 640)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_17h7f"]
+atlas = ExtResource("1_lxft3")
+region = Rect2(1920, 0, 640, 640)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mgnf2"]
+atlas = ExtResource("1_lxft3")
+region = Rect2(2560, 0, 640, 640)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d5k64"]
+atlas = ExtResource("1_lxft3")
+region = Rect2(3200, 0, 640, 640)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b3jva"]
+atlas = ExtResource("1_lxft3")
+region = Rect2(3840, 0, 640, 640)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4pqpd"]
+atlas = ExtResource("1_lxft3")
+region = Rect2(4480, 0, 640, 640)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_30oup"]
+atlas = ExtResource("1_lxft3")
+region = Rect2(5120, 0, 640, 640)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jysa5"]
+atlas = ExtResource("1_lxft3")
+region = Rect2(5760, 0, 640, 640)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vtus0"]
+atlas = ExtResource("1_lxft3")
+region = Rect2(6400, 0, 640, 640)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xkvsx"]
+atlas = ExtResource("1_lxft3")
+region = Rect2(7040, 0, 640, 640)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_mcxk8"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kx7q6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u61lr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g7216")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_17h7f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mgnf2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d5k64")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b3jva")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4pqpd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_30oup")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jysa5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vtus0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xkvsx")
+}],
+"loop": true,
+"name": &"ice_shooter_idle",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_agk41"]
+radius = 73.8095
+height = 276.19
+
+[node name="ice_shooter" type="Area2D"]
+script = ExtResource("1_kx7q6")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+scale = Vector2(0.42, 0.42)
+sprite_frames = SubResource("SpriteFrames_mcxk8")
+animation = &"ice_shooter_idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-1, -24)
+scale = Vector2(0.42, 0.42)
+shape = SubResource("CapsuleShape2D_agk41")

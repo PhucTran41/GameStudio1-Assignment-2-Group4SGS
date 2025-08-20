@@ -1,17 +1,142 @@
-[gd_scene load_steps=5 format=3 uid="uid://caxd3j1nu1o3v"]
+[gd_scene load_steps=22 format=3 uid="uid://caxd3j1nu1o3v"]
 
 [ext_resource type="Script" uid="uid://b3xsx7si82h08" path="res://scene/scripts/Round1.gd" id="1_a1764"]
 [ext_resource type="Script" uid="uid://c3bmyym2uhj3u" path="res://scene/scripts/plants_boss.gd" id="2_a1764"]
+[ext_resource type="Texture2D" uid="uid://c87rjhondrv1p" path="res://PNG/chomper_idle.png" id="2_nnnpm"]
+[ext_resource type="PackedScene" uid="uid://bwat602qxupe8" path="res://scene/peashooter.tscn" id="3_nnnpm"]
 [ext_resource type="Texture2D" uid="uid://c6ya40ulmdvwy" path="res://PNG/Asset/Map 1.png" id="3_vu16u"]
-[ext_resource type="PackedScene" uid="uid://b0mibfvnvoiip" path="res://scene/angel_boss.tscn" id="4_qxf3l"]
+[ext_resource type="PackedScene" uid="uid://chy5h8fi4iamf" path="res://scene/ice_shooter.tscn" id="4_dqlci"]
+[ext_resource type="PackedScene" uid="uid://ceyyyv52rggqq" path="res://scene/sunflower.tscn" id="5_qxf3l"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dqlci"]
+atlas = ExtResource("2_nnnpm")
+region = Rect2(0, 0, 800, 960)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qxf3l"]
+atlas = ExtResource("2_nnnpm")
+region = Rect2(800, 0, 800, 960)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wnjb5"]
+atlas = ExtResource("2_nnnpm")
+region = Rect2(1600, 0, 800, 960)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gxfmm"]
+atlas = ExtResource("2_nnnpm")
+region = Rect2(2400, 0, 800, 960)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rtirv"]
+atlas = ExtResource("2_nnnpm")
+region = Rect2(3200, 0, 800, 960)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4g7kb"]
+atlas = ExtResource("2_nnnpm")
+region = Rect2(4000, 0, 800, 960)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u12wr"]
+atlas = ExtResource("2_nnnpm")
+region = Rect2(4800, 0, 800, 960)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c582o"]
+atlas = ExtResource("2_nnnpm")
+region = Rect2(5600, 0, 800, 960)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rrd6i"]
+atlas = ExtResource("2_nnnpm")
+region = Rect2(6400, 0, 800, 960)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t4exn"]
+atlas = ExtResource("2_nnnpm")
+region = Rect2(7200, 0, 800, 960)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w5tio"]
+atlas = ExtResource("2_nnnpm")
+region = Rect2(8000, 0, 800, 960)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c8dvy"]
+atlas = ExtResource("2_nnnpm")
+region = Rect2(8800, 0, 800, 960)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_e36c2"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dqlci")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qxf3l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wnjb5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gxfmm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rtirv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4g7kb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u12wr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c582o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rrd6i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t4exn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w5tio")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c8dvy")
+}],
+"loop": true,
+"name": &"chomper_idle",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_a1764"]
+radius = 96.0
+height = 192.0
 
 [node name="Round1" type="Node2D"]
-position = Vector2(184, 0.36002)
 
-[node name="Boss" parent="." instance=ExtResource("4_qxf3l")]
-visible = false
-position = Vector2(878, 169)
+[node name="Boss" type="Area2D" parent="."]
 script = ExtResource("2_a1764")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Boss"]
+position = Vector2(482, 323)
+scale = Vector2(0.4, 0.4)
+sprite_frames = SubResource("SpriteFrames_e36c2")
+animation = &"chomper_idle"
+frame_progress = 0.75586
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Boss"]
+position = Vector2(482, 244)
+shape = SubResource("CapsuleShape2D_a1764")
+
+[node name="peashooter" parent="Boss" instance=ExtResource("3_nnnpm")]
+position = Vector2(626, 313)
+
+[node name="peashooter2" parent="Boss" instance=ExtResource("3_nnnpm")]
+position = Vector2(342, 311)
+
+[node name="ice_shooter" parent="Boss" instance=ExtResource("4_dqlci")]
+position = Vector2(578, 420)
+
+[node name="ice_shooter2" parent="Boss" instance=ExtResource("4_dqlci")]
+position = Vector2(387, 420)
+
+[node name="sunflower" parent="Boss" instance=ExtResource("5_qxf3l")]
+position = Vector2(727, 184)
+
+[node name="sunflower2" parent="Boss" instance=ExtResource("5_qxf3l")]
+position = Vector2(244, 188)
 
 [node name="Map1_ParallaxBackground" type="ParallaxBackground" parent="."]
 script = ExtResource("1_a1764")
@@ -20,7 +145,7 @@ script = ExtResource("1_a1764")
 position = Vector2(1220, 70)
 
 [node name="SpawnBegin" type="Marker2D" parent="Map1_ParallaxBackground" groups=["SpawnBegin"]]
-position = Vector2(676, 38.36)
+position = Vector2(947, 56)
 
 [node name="WalkArea" type="Polygon2D" parent="Map1_ParallaxBackground" groups=["WalkArea"]]
 visible = false
@@ -37,3 +162,4 @@ motion_mirroring = Vector2(0, 960)
 position = Vector2(325, 490.736)
 scale = Vector2(0.419444, 0.37755)
 texture = ExtResource("3_vu16u")
+metadata/_edit_lock_ = true

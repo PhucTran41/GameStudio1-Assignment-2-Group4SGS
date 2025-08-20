@@ -1,0 +1,102 @@
+[gd_scene load_steps=15 format=3 uid="uid://ceyyyv52rggqq"]
+
+[ext_resource type="Texture2D" uid="uid://b1gb4x14i5r0g" path="res://PNG/sunflower.png" id="1_ik86v"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5bfia"]
+atlas = ExtResource("1_ik86v")
+region = Rect2(0, 0, 640, 640)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cir47"]
+atlas = ExtResource("1_ik86v")
+region = Rect2(640, 0, 640, 640)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cth4e"]
+atlas = ExtResource("1_ik86v")
+region = Rect2(1280, 0, 640, 640)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nrkiq"]
+atlas = ExtResource("1_ik86v")
+region = Rect2(1920, 0, 640, 640)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jfk2l"]
+atlas = ExtResource("1_ik86v")
+region = Rect2(2560, 0, 640, 640)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fts21"]
+atlas = ExtResource("1_ik86v")
+region = Rect2(3200, 0, 640, 640)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7ownr"]
+atlas = ExtResource("1_ik86v")
+region = Rect2(3840, 0, 640, 640)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ut10a"]
+atlas = ExtResource("1_ik86v")
+region = Rect2(4480, 0, 640, 640)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6ticw"]
+atlas = ExtResource("1_ik86v")
+region = Rect2(5120, 0, 640, 640)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ddkv4"]
+atlas = ExtResource("1_ik86v")
+region = Rect2(5760, 0, 640, 640)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y4gc8"]
+atlas = ExtResource("1_ik86v")
+region = Rect2(6400, 0, 640, 640)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qku30"]
+atlas = ExtResource("1_ik86v")
+region = Rect2(7040, 0, 640, 640)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_yesky"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5bfia")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cir47")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cth4e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nrkiq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jfk2l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fts21")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7ownr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ut10a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6ticw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ddkv4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y4gc8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qku30")
+}],
+"loop": true,
+"name": &"sunflower",
+"speed": 5.0
+}]
+
+[node name="sunflower" type="Node2D"]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+scale = Vector2(0.42, 0.42)
+sprite_frames = SubResource("SpriteFrames_yesky")
+animation = &"sunflower"

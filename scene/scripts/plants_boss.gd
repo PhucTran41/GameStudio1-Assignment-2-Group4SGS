@@ -1,425 +1,255 @@
 extends Area2D
 
-enum BossState {
-	PATROL,
-	FOLLOWING,
-	SHOOTING_BULLETS,
-	CHARGING_BEAM,
-	FIRING_BEAM,
-	TELEPORTING,
-	TRANSITION_FREEZE,
-	CHARGING_CIRCLE_BOMBS,
-	FIRING_CIRCLE_BOMBS
-}
-
-enum BossPhase {
-	PHASE_1,
-	TRANSITION,
-	PHASE_2
-}
-
-const SPEED = 100
-const FOLLOW_SPEED = 150
-const TELEPORT_THRESHOLD = 300  # Distance before teleporting
-const BEAM_CHARGE_TIME = 2.0
-const BEAM_FIRE_TIME = 3.0
-
-var current_state = BossState.PATROL
-var state_timer = 0.0
-var global_timer = 0.0  # Separate timer just for beam attacks
-var direction := 1
-var original_position = Vector2()
-var player: CharacterBody2D
-
-var active := false           
-var patrol_min_x := 400.0
-var patrol_max_x := 800.0
-
-# Health system
-var max_health = 1
-var current_health = 1
-var current_phase = BossPhase.PHASE_1
-signal health_changed(new_health, max_health)
-signal phase_changed(new_phase)
 signal killed
 
-# Projectile scenes (your designer will create these)
-var beam_scene = preload("res://scene/boss_beam.tscn")  # Create this .tscn file
-var bullet_scene = preload("res://scene/boss_bullet.tscn")  # Spread bullets
-var simple_bullet_scene = preload("res://scene/boss_simple_bullet.tscn")  # Simple straight bullets
-var circle_bomb_scene = preload("res://scene/boss_circle_bomb.tscn")  # Circle bombs for transition
+var max_health = 100
+var current_health = 100
+var is_active = false
 
-# Attack timing
-var next_beam_attack = 8.0  # First beam after 8 seconds
-var beam_cooldown = 10.0    # Beam every 10 seconds
-var next_bullet_attack = 2.0  # First bullets after 2 seconds
-var bullet_cooldown = 2.0   # Bullets every 2 seconds (constant firing)
-var is_shooting_bullets = false  # Prevent bullet spam
+# Boss shooting system - big orbs, slower rate
+var can_boss_shoot = true
+var boss_shoot_cooldown = 3.0
 
-# Simple bullet timing (like player auto-shoot)
-var simple_bullet_timer = 0.0
-var simple_bullet_cooldown = 0.5  # Fire simple bullet every 0.5 seconds
-
-# Transition phase timing
-var transition_duration = 15.0  # 15 seconds of freeze
-var circle_bomb_timer = 0.0
-var circle_bomb_cooldown = 3.0  # Spawn circle bombs every 3 seconds
-var has_fired_circle_bombs = false  # Prevent multiple firings per state
+# Healing system
+var can_heal = false  # Start disabled
+var heal_cooldown = 10.0
+var heal_amount = 10
 
 func _ready():
-	original_position = global_position
-	player = get_tree().get_first_node_in_group("Player")
-	if not player:
-		player = get_node("../player")  # Fallback to direct path
-	# Connect damage detection
-	area_entered.connect(_on_area_entered)
+	# Force position to center immediately when scene loads
+	position = Vector2(0, 0)  # Reset local position to origin
 	
-	# Emit initial health for UI
-	health_changed.emit(current_health, max_health)
+	# Start invisible during creep phase
+	visible = false
+	current_health = max_health
 
-func hold_position() -> void:
-	active = false
-
-func activate_patrol(min_x: float = 400.0, max_x: float = 800.0) -> void:
-	patrol_min_x = min_x
-	patrol_max_x = max_x
-	active = true
-	_reset_timers_and_state(BossState.PATROL)
-
-func activate_following() -> void:
-	active = true
-	_reset_timers_and_state(BossState.FOLLOWING)
-
-func _reset_timers_and_state(start_state: BossState) -> void:
-	# reset per-fight & per-state timers so schedules start fresh
-	state_timer = 0.0
-	# let global_timer keep counting if you want “scripted” schedule,
-	# or reset it if you want schedules to start right now:
-	global_timer = 0.0
-
-	simple_bullet_timer = 0.0
-	is_shooting_bullets = false
-	has_fired_circle_bombs = false
-	circle_bomb_timer = 0.0
-
-	# restart attack schedules from now
-	next_beam_attack = beam_cooldown
-	next_bullet_attack = bullet_cooldown
-
-	current_state = start_state
-
-func gs1_intro_fly_in(from: Vector2, to: Vector2, duration := 1.5) -> void:
+func gs1_intro_fly_in(from_pos: Vector2, to_pos: Vector2, duration: float):
+	print("Plant Boss activating at position: ", global_position)
+	
 	visible = true
-	active = false
-	global_position = from
-	var tw = create_tween()
-	tw.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
-	tw.tween_property(self, "global_position", to, duration)
-	await tw.finished
-	emit_signal("intro_finished")
 	
+	# Connect collision detection
+	area_entered.connect(_on_area_entered)
+	body_entered.connect(_on_body_entered)
+	
+	# Setup sprite
+	if $AnimatedSprite2D:
+		$AnimatedSprite2D.visible = true
+		$AnimatedSprite2D.z_index = 100
+		$AnimatedSprite2D.modulate = Color.WHITE
+		$AnimatedSprite2D.play("chomper_idle")
+		print("AnimatedSprite2D setup complete")
+	
+	z_index = 100
+	is_active = true
+	
+	# Activate peashooters
+	activate_peashooters()
+	
+	# Activate ice shooters  
+	activate_ice_shooters()
+	
+	# Activate sunflowers
+	activate_sunflowers()
+	
+	# Start healing timer after 10 seconds
+	var initial_heal_timer = Timer.new()
+	initial_heal_timer.wait_time = heal_cooldown
+	initial_heal_timer.one_shot = true
+	initial_heal_timer.timeout.connect(_on_initial_heal_ready)
+	add_child(initial_heal_timer)
+	initial_heal_timer.start()
+	
+	print("Boss using scene editor position: ", global_position)
+
+func _on_initial_heal_ready():
+	can_heal = true
+	
+func activate_patrol(min_x: float, max_x: float):
+	is_active = true
+
+func hold_position():
+	is_active = false
+
+func _process(delta):
+	if is_active:
+		# Keep sprite visible and animated
+		var sprite = get_node_or_null("AnimatedSprite2D")
+		if sprite:
+			if not sprite.visible:
+				sprite.visible = true
+			if not sprite.is_playing():
+				sprite.play("chomper_idle")
+		
+		# Boss shooting system
+		if can_boss_shoot:
+			shoot_big_orb()
+		
+		# Boss healing system
+		if can_heal:
+			heal_boss()
+
 func _on_area_entered(area):
+	if area.is_in_group("PlayerLaser"):
+		take_damage(10)
+		area.queue_free()
+
+func _on_body_entered(body):
+	if body.is_in_group("PlayerLaser"):
+		take_damage(10)
+		body.queue_free()
+
+func take_damage(damage):
+	current_health -= damage
+	print("Plant Boss Health: ", current_health, "/", max_health)
 	
-	if not active:
-		return 
-		
-
-	if area.scene_file_path == "res://scene/player_laser.tscn":
-		# Check if boss is invincible during transition
-		if current_phase == BossPhase.TRANSITION:
-
-			return  # Don't take damage
-		
-
-		take_damage(1)
-
-func _physics_process(delta: float) -> void:
-	if not active:
-		return 
-		
-	state_timer += delta
-	global_timer += delta  # This timer never resets
-	simple_bullet_timer += delta  # Timer for simple bullets
+	# Flash damage effect
+	flash_damage()
 	
-	# Fire simple bullets constantly (except during beam states, transition, and circle bomb states)
-	if current_state != BossState.CHARGING_BEAM and current_state != BossState.FIRING_BEAM and current_state != BossState.TRANSITION_FREEZE and current_state != BossState.CHARGING_CIRCLE_BOMBS and current_state != BossState.FIRING_CIRCLE_BOMBS:
-		if simple_bullet_timer >= simple_bullet_cooldown:
-			fire_simple_bullet()
-			simple_bullet_timer = 0.0
-	
-	# Handle transition phase and circle bomb states
-	if current_phase == BossPhase.TRANSITION:
-		handle_transition_phase(delta)
-		# Don't return here - let the match statement handle circle bomb states
-		if current_state == BossState.TRANSITION_FREEZE:
-			check_state_transitions()
-			return
-	else:
-		# Normal phase behavior
-		# Check for beam attack FIRST - using global_timer instead of state_timer
-		if global_timer >= next_beam_attack and current_state != BossState.CHARGING_BEAM and current_state != BossState.FIRING_BEAM and current_state != BossState.SHOOTING_BULLETS:
-			change_state(BossState.CHARGING_BEAM)
-			next_beam_attack = global_timer + beam_cooldown
-			return
+	if current_health <= 0:
+		die()
+
+func flash_damage():
+	if $AnimatedSprite2D:
+		var original_modulate = $AnimatedSprite2D.modulate
+		$AnimatedSprite2D.modulate = Color.RED
 		
-		# Check for bullet attack SECOND (only if not already shooting bullets)
-		if global_timer >= next_bullet_attack and not is_shooting_bullets and current_state != BossState.CHARGING_BEAM and current_state != BossState.FIRING_BEAM:
-			change_state(BossState.SHOOTING_BULLETS)
-			next_bullet_attack = global_timer + bullet_cooldown
-			is_shooting_bullets = true
-			return
-	
-	match current_state:
-		BossState.PATROL:
-			handle_patrol_state(delta)
-		BossState.FOLLOWING:
-			handle_following_state(delta)
-		BossState.SHOOTING_BULLETS:
-			handle_shooting_bullets_state(delta)
-		BossState.CHARGING_BEAM:
-			handle_charging_beam_state(delta)
-		BossState.FIRING_BEAM:
-			handle_firing_beam_state(delta)
-		BossState.TELEPORTING:
-			handle_teleporting_state(delta)
-		BossState.TRANSITION_FREEZE:
-			handle_transition_freeze_state(delta)
-		BossState.CHARGING_CIRCLE_BOMBS:
-			handle_charging_circle_bombs_state(delta)
-		BossState.FIRING_CIRCLE_BOMBS:
-			handle_firing_circle_bombs_state(delta)
-	
-	# Check for state transitions
-	check_state_transitions()
-
-func handle_patrol_state(delta: float):
-	# Your original patrol movement
-	global_position.x += SPEED * direction * delta
-	
-	if global_position.x < 400:
-		global_position.x = 400
-		direction = 1
-	elif global_position.x > 800:
-		global_position.x = 800
-		direction = -1
-
-func handle_following_state(delta: float):
-	if player:
-		# Slowly move towards player's X position
-		var target_x = player.global_position.x
-		var current_x = global_position.x
+		var tween = create_tween()
+		tween.tween_property($AnimatedSprite2D, "modulate", original_modulate, 0.2)
 		
-		if abs(target_x - current_x) > 10:  # Dead zone to prevent jittering
-			var move_direction = sign(target_x - current_x)
-			global_position.x += FOLLOW_SPEED * move_direction * delta
-			
-		# Keep within bounds
-		global_position.x = clamp(global_position.x, 400, 800)
-
-func handle_shooting_bullets_state(delta: float):
-	# Stay still and shoot bullets (no velocity for Area2D)
-	if state_timer < 0.1:  # Fire bullets once at start
-		fire_bullets()
-
-func handle_charging_beam_state(delta: float):
-	print("Charging beam... ", BEAM_CHARGE_TIME - state_timer, " seconds left")
-
-func handle_firing_beam_state(delta: float):
-	# Stay still and fire beam (no velocity for Area2D)
-	if state_timer < 0.1:  # Fire beam once at start
-		fire_beam()
-
-func handle_teleporting_state(delta: float):
-	# Brief pause, then teleport (no velocity for Area2D)
-	if state_timer > 0.5:  # Half second delay
-		teleport_to_player()
-		change_state(BossState.FOLLOWING)
-
-func handle_transition_freeze_state(delta: float):
-	# Boss is frozen, do nothing except wait
-	print("Boss frozen in transition... ", transition_duration - state_timer, " seconds left")
-
-func handle_charging_circle_bombs_state(delta: float):
-	# Charging circle bomb attack
-	print(" circle bombs...")
-
-func handle_firing_circle_bombs_state(delta: float):
-	# Fire circle bombs only once per state entry
-
-	if not has_fired_circle_bombs:
-		fire_circle_bombs()
-		has_fired_circle_bombs = true
-
-
-func handle_transition_phase(delta: float):
-	circle_bomb_timer += delta
-	
-	# Spawn circle bombs every 3 seconds during transition
-	if circle_bomb_timer >= circle_bomb_cooldown:
-		change_state(BossState.CHARGING_CIRCLE_BOMBS)
-		circle_bomb_timer = 0.0
-
-func check_state_transitions():
-	if not player:
-		return
-	
-	# Handle shooting bullets state (MOST IMPORTANT - must be first)
-	if current_state == BossState.SHOOTING_BULLETS and state_timer >= 0.5:
-		is_shooting_bullets = false
-		change_state(BossState.PATROL)
-		return
-	
-	var distance_to_player = global_position.distance_to(player.global_position)
-	
-	# Handle other states
-	match current_state:
-		BossState.PATROL:
-			if distance_to_player < 350:
-				change_state(BossState.FOLLOWING)
-		
-		BossState.FOLLOWING:
-			if distance_to_player > TELEPORT_THRESHOLD:
-				change_state(BossState.TELEPORTING)
-		
-		BossState.CHARGING_BEAM:
-			if state_timer >= BEAM_CHARGE_TIME:
-				change_state(BossState.FIRING_BEAM)
-		
-		BossState.FIRING_BEAM:
-			if state_timer >= BEAM_FIRE_TIME:
-				change_state(BossState.PATROL)
-		
-		BossState.TRANSITION_FREEZE:
-			if state_timer >= transition_duration:
-				enter_phase_2()
-		
-		BossState.CHARGING_CIRCLE_BOMBS:
-			if state_timer >= 2.0:  # 2 second charge time
-				change_state(BossState.FIRING_CIRCLE_BOMBS)
-		
-		BossState.FIRING_CIRCLE_BOMBS:
-			if state_timer >= 1.0:  # 1 second firing time
-				change_state(BossState.TRANSITION_FREEZE)
-
-func change_state(new_state: BossState):
-	
-	# Reset circle bomb flag when entering firing state
-	if new_state == BossState.FIRING_CIRCLE_BOMBS:
-		has_fired_circle_bombs = false
-	
-	current_state = new_state
-	state_timer = 0.0
-
-func fire_circle_bombs():
-
-	
-	if circle_bomb_scene and player:
-		var player_pos = player.global_position
-		
-		# Spawn 4 circle bombs in a pattern around the player
-		for i in range(4):
-			var bomb = circle_bomb_scene.instantiate()
-			get_parent().add_child(bomb)
-			
-			# Create bombs in a cross/diamond pattern around player
-			var angle = (i * PI / 2)  # 0, 90, 180, 270 degrees
-			var distance = randf_range(40, 90)  # Random distance from player
-			
-			var bomb_x = player_pos.x + cos(angle) * distance
-			var bomb_y = player_pos.y + sin(angle) * distance
-			
-			# Keep bombs within screen bounds
-			bomb_x = clamp(bomb_x, 50, 1100)
-			bomb_y = clamp(bomb_y, 50, 600)
-			
-			bomb.global_position = Vector2(bomb_x, bomb_y)
-
-
-func fire_simple_bullet():
-	# Fire a simple straight-down bullet (like player laser but downward)
-	if simple_bullet_scene:
-		var bullet = simple_bullet_scene.instantiate()
-		get_parent().add_child(bullet)
-		
-		# Position bullet directly below boss
-		bullet.global_position = Vector2(global_position.x, global_position.y + 30)
-		
-		# Set straight down direction
-		if bullet.has_method("set_direction"):
-			bullet.set_direction(Vector2.DOWN)  # Straight down
-		elif bullet.has_method("set_target"):
-			# Set target far below boss for straight down movement
-			var target_pos = Vector2(global_position.x, global_position.y + 1000)
-			bullet.set_target(target_pos)
-
-func fire_bullets():
-	if bullet_scene and player:
-		# Fire 3 bullets in a spread pattern
-		for i in range(3):
-			var bullet = bullet_scene.instantiate()
-			get_parent().add_child(bullet)
-			
-			# Position bullets with wider spread
-			var spread_offset = (i - 1) * 80  # -80, 0, +80 pixel spread (wider)
-			bullet.global_position = Vector2(global_position.x + spread_offset, global_position.y + 50)
-			
-			# Calculate different angles for each bullet
-			var angle_spread = (i - 1) * 0.3  # -0.3, 0, +0.3 radian spread
-			var direction_to_player = (player.global_position - bullet.global_position).normalized()
-			var rotated_direction = direction_to_player.rotated(angle_spread)
-			
-			# Set bullet direction (if bullet has this method)
-			if bullet.has_method("set_direction"):
-				bullet.set_direction(rotated_direction)
-			elif bullet.has_method("set_target"):
-				# Calculate target position based on rotated direction
-				var target_pos = bullet.global_position + rotated_direction * 1000
-				bullet.set_target(target_pos)
-
-func fire_beam():
-	if beam_scene:
-		var beam = beam_scene.instantiate()
-		get_parent().add_child(beam)
-		# Position beam directly under the boss
-		beam.global_position = Vector2(global_position.x, global_position.y + 50)  # 50 pixels below boss
-
-func teleport_to_player():
-	if player:
-		# Teleport near player with some offset
-		var offset_x = randf_range(-150, 150)
-		var new_x = player.global_position.x + offset_x
-		
-		# Keep within screen bounds
-		new_x = clamp(new_x, 400, 800)
-		global_position.x = new_x
-		
-func take_damage(amount: int):
-	print('yes')
-	print(current_health)
-	if current_health == 1:
-		print('HE DIED!!!!')
-		boss_died()
-
-func trigger_phase_transition():
-	current_phase = BossPhase.TRANSITION
-	phase_changed.emit(current_phase)
-	change_state(BossState.TRANSITION_FREEZE)
-
-func enter_phase_2():
-	current_phase = BossPhase.PHASE_2
-	phase_changed.emit(current_phase)
-	
-	# Make attacks more frequent in phase 2
-	bullet_cooldown = 1.5  # Faster bullets (was 2.0)
-	beam_cooldown = 8.0   # Faster beams (was 10.0)
-	simple_bullet_cooldown = 0.3  # Much faster simple bullets (was 0.5)
-	
-	is_shooting_bullets = false
-	next_bullet_attack = global_timer + bullet_cooldown
-	next_beam_attack = global_timer + beam_cooldown
-	
-	change_state(BossState.PATROL)
-
-func boss_died() -> void:
+func die():
+	print("Plant Boss defeated!")
 	killed.emit()
 	queue_free()
+
+func shoot_big_orb():
+	can_boss_shoot = false
+	
+	var orb_path = "res://scene/plant_orb.tscn"
+	if not ResourceLoader.exists(orb_path):
+		print("No plant_orb.tscn found!")
+		can_boss_shoot = true
+		return
+	
+	var orb_scene = load(orb_path)
+	var projectile = orb_scene.instantiate()
+	
+	if not projectile:
+		print("Failed to create plant orb!")
+		can_boss_shoot = true
+		return
+	
+	get_tree().current_scene.add_child(projectile)
+	
+	# Force spawn at fixed screen position where boss appears visually
+	var spawn_pos = Vector2(930, 270)  # Adjust these coordinates to match boss mouth
+	projectile.global_position = spawn_pos
+	
+	# Shoot straight down
+	if projectile.has_method("set_direction"):
+		projectile.set_direction(Vector2.DOWN)
+	
+	print("Plant boss fired orb from fixed position: ", spawn_pos)
+	
+	var timer = Timer.new()
+	timer.wait_time = boss_shoot_cooldown
+	timer.one_shot = true
+	timer.timeout.connect(_on_orb_cooldown_finished)
+	add_child(timer)
+	timer.start()
+
+func activate_peashooters():
+	# Find and activate all peashooter nodes
+	for child in get_children():
+		if child.has_method("activate_peashooter"):
+			child.activate_peashooter()
+			print("Activated peashooter: ", child.name)
+
+func activate_ice_shooters():
+	for child in get_children():
+		if child.has_method("activate_ice_shooter"):
+			child.activate_ice_shooter()
+			print("Activated ice shooter: ", child.name)
+			
+func activate_sunflowers():
+	for child in get_children():
+		if child.name.begins_with("sunflower") or child.name.begins_with("Sunflower"):
+			child.visible = true
+			if child.has_node("AnimatedSprite2D"):
+				var sprite = child.get_node("AnimatedSprite2D")
+				sprite.visible = true
+				sprite.z_index = 85
+				sprite.play("sunflower_idle")
+			print("Activated sunflower: ", child.name)
+	
+func heal_boss():
+	can_heal = false
+	
+	# Spawn and animate fairy
+	spawn_healing_fairy()
+	
+	# Start healing cooldown
+	var timer = Timer.new()
+	timer.wait_time = heal_cooldown
+	timer.one_shot = true
+	timer.timeout.connect(_on_heal_cooldown_finished)
+	add_child(timer)
+	timer.start()
+
+func _on_heal_cooldown_finished():
+	can_heal = true
+
+func _on_orb_cooldown_finished():
+	can_boss_shoot = true
+	
+func spawn_healing_fairy():
+	var fairy_path = "res://scene/healing_fairy.tscn"
+	if not ResourceLoader.exists(fairy_path):
+		print("No healing_fairy.tscn found!")
+		apply_healing()
+		return
+	
+	var fairy_scene = load(fairy_path)
+	var fairy = fairy_scene.instantiate()
+	
+	if not fairy:
+		print("Failed to create fairy!")
+		apply_healing()
+		return
+	
+	get_tree().current_scene.add_child(fairy)
+	
+	# Start fairy animation
+	if fairy.has_node("AnimatedSprite2D"):
+		var sprite = fairy.get_node("AnimatedSprite2D")
+		sprite.play("fairy_fly")
+		sprite.z_index = 110
+	
+	# Position fairy off-screen RIGHT and higher up
+	var viewport_size = get_viewport().size
+	fairy.global_position = Vector2(viewport_size.x + 50, 150)  # Higher position
+	
+	# Animate fairy flying RIGHT TO LEFT
+	var tween = create_tween()
+	tween.tween_property(fairy, "global_position", Vector2(-50, 150), 2.0)
+	tween.set_trans(Tween.TRANS_SINE)
+	tween.set_ease(Tween.EASE_IN_OUT)
+	
+	tween.tween_callback(apply_healing).set_delay(1.0)
+	tween.finished.connect(func(): fairy.queue_free())
+
+func apply_healing():
+	# Play healing sound effect
+	if $HealSound:
+		$HealSound.play()
+	
+	# Heal the boss
+	current_health = min(current_health + heal_amount, max_health)
+	print("Boss healed by fairy! Health: ", current_health, "/", max_health)
+	
+	# Visual healing effect
+	if $AnimatedSprite2D:
+		var original_modulate = $AnimatedSprite2D.modulate
+		$AnimatedSprite2D.modulate = Color.GREEN
+		var tween = create_tween()
+		tween.tween_property($AnimatedSprite2D, "modulate", original_modulate, 0.3)

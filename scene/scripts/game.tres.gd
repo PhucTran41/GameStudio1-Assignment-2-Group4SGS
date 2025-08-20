@@ -24,7 +24,7 @@ var player: Node = null
 var boss: Node = null
 
 var score: int = 0
-var current_round := 2
+var current_round := 1
 var boss_phase_started := false
 var round_instance: Node = null
 var spawn_begin: Node = null
@@ -316,7 +316,7 @@ func add_score(points: int) -> void:
 	score += points
 	
 	emit_signal("score_changed", score)	
-	if not boss_phase_started and score >= 50 and current_round == 1: 
+	if not boss_phase_started and score >= 2 and current_round == 1: 
 		boss_phase_started = true
 		round1_begin_boss_phase_gs1()
 		return 
@@ -370,9 +370,11 @@ func round1_begin_boss_phase_gs1() -> void:
 
 	player.stop_auto_shoot()
 
-	var middle_x: float = (spawn_begin.global_position.x + spawn_end.global_position.x) * 0.5
+	# Center player in viewport instead of spawn bounds
+	var viewport_size = get_viewport().size
+	var center_x = viewport_size.x * 0.5
 	var tw := create_tween()
-	tw.tween_property(player, "global_position", Vector2(middle_x, 900), 3.0) \
+	tw.tween_property(player, "global_position", Vector2(center_x, 900), 3.0) \
 		.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	await tw.finished
 
@@ -383,16 +385,17 @@ func round1_summon_boss_gs1() -> void:
 	if not boss or !is_instance_valid(boss): 
 		return
 
-	var m := _spawn_minmax()
-	var center := Vector2((m.minx + m.maxx) * 0.5, (m.miny + m.maxy) * 0.5)
-	var from := Vector2(center.x, m.miny - 100.0)
+	# Position boss in center of viewport
+	var viewport_size = get_viewport().size
+	var center := Vector2(viewport_size.x * 0.5, 200.0)
+	var from := Vector2(center.x, -100.0)
 
 	if boss.has_method("gs1_intro_fly_in"):
 		boss.visible = true           
 		await boss.gs1_intro_fly_in(from, center, 1.6)
 
 	if boss.has_method("activate_patrol"):
-		boss.activate_patrol(m.minx, m.maxx)
+		boss.activate_patrol(center.x - 200, center.x + 200)
 
 # =========================================
 #             Round 3 FUNCTIONS

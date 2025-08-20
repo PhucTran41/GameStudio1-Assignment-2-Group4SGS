@@ -1,0 +1,17 @@
+[gd_scene load_steps=4 format=3 uid="uid://co3dke151bwqm"]
+
+[ext_resource type="Script" uid="uid://cw7sbnpmlxqvb" path="res://scene/scripts/plant_pea.gd" id="1_b6c2s"]
+[ext_resource type="Texture2D" uid="uid://bu563uiidcnat" path="res://PNG/Lasers/laserGreen14.png" id="1_uanvd"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_b6c2s"]
+radius = 36.0555
+
+[node name="plant_pea" type="Area2D"]
+script = ExtResource("1_b6c2s")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("1_uanvd")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_b6c2s")
