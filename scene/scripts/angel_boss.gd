@@ -46,6 +46,7 @@ var beam_scene = preload("res://scene/boss_beam.tscn")
 var bullet_scene = preload("res://scene/boss_bullet.tscn")
 var simple_bullet_scene = preload("res://scene/boss_simple_bullet.tscn")
 var circle_bomb_scene = preload("res://scene/boss_circle_bomb.tscn")
+@onready var take_damage_sound = get_node("/root/Game/Sound/Enemydamage")
 
 var next_beam_attack = 8.0
 var beam_cooldown = 10.0
@@ -364,7 +365,7 @@ func teleport_to_player():
 
 func take_damage(amount: int):
 	print("Boss taking ", amount, " damage!")
-	
+	take_damage_sound.play()
 	if current_health <= 0:
 		boss_died()
 		return

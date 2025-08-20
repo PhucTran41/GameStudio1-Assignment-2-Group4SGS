@@ -1,6 +1,7 @@
 extends Area2D
 
 signal killed
+@onready var take_damage_sound = get_node("/root/Game/Sound/Enemydamage")
 
 var max_health = 100
 var current_health = 100
@@ -83,6 +84,7 @@ func _on_body_entered(body):
 		body.queue_free()
 
 func take_damage(damage):
+	take_damage_sound.play()
 	current_health -= damage
 	print("Kraken Boss Health: ", current_health)
 	
