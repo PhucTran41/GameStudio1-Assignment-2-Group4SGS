@@ -1,17 +1,51 @@
-[gd_scene load_steps=4 format=3 uid="uid://w2hfqd1e6cu1"]
+[gd_scene load_steps=6 format=3 uid="uid://w2hfqd1e6cu1"]
 
-[ext_resource type="PackedScene" uid="uid://cn23rk5law4nm" path="res://scene/creep/creep.tscn" id="1_lc7gs"]
 [ext_resource type="Script" uid="uid://bnmf6rs5osirn" path="res://scene/scripts/creep_4.gd" id="2_lc7gs"]
-[ext_resource type="Texture2D" uid="uid://vfnvn3yjauq0" path="res://PNG/Enemies/enemyGreen5.png" id="3_lc7gs"]
+[ext_resource type="Texture2D" uid="uid://bbjh7esf45kqo" path="res://PNG/Enemies/shooter.png" id="3_8h38o"]
+[ext_resource type="Texture2D" uid="uid://ctnfuaomoy1cy" path="res://PNG/Enemies/single_shoot.png" id="3_cm08b"]
 
-[node name="Creep 4" instance=ExtResource("1_lc7gs")]
+[sub_resource type="CircleShape2D" id="CircleShape2D_wmkwl"]
+radius = 27.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_cm08b"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_8h38o")
+}],
+"loop": true,
+"name": &"round_1",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_cm08b")
+}],
+"loop": true,
+"name": &"round_2",
+"speed": 5.0
+}]
+
+[node name="Creep 4" type="Area2D"]
 script = ExtResource("2_lc7gs")
 speed = 50
-hp = 1
-score = 1
 
-[node name="Sprite2D" parent="." index="0"]
-texture = ExtResource("3_lc7gs")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 1)
+shape = SubResource("CircleShape2D_wmkwl")
 
-[node name="Muzzle" type="Marker2D" parent="." index="3"]
+[node name="VisibleOnScreenEnabler2D" type="VisibleOnScreenEnabler2D" parent="."]
+position = Vector2(0, -32)
+
+[node name="Muzzle" type="Marker2D" parent="."]
 position = Vector2(0, 37)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(-5.96046e-08, 10)
+scale = Vector2(0.3, 0.24)
+sprite_frames = SubResource("SpriteFrames_cm08b")
+animation = &"round_2"
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="screen_exited" from="VisibleOnScreenEnabler2D" to="." method="_on_visible_on_screen_enabler_2d_screen_exited"]

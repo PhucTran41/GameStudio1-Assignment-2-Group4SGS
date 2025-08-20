@@ -1,7 +1,7 @@
 extends TextureButton
 
-@onready var bar: TextureProgressBar =  $TextureProgressBar    # cooldown bar
-@onready var ActiveBar: TextureProgressBar = $AccitveProccess # active-time bar
+@onready var bar: TextureProgressBar =  $CoolDownProccess
+@onready var ActiveBar: TextureProgressBar = $AccitveProccess
 
 @export var player_path: NodePath
 
@@ -20,7 +20,7 @@ func _ready() -> void:
 	self.pressed.connect(_on_pressed)
 
 func _on_pressed() -> void:
-	# only when unlocked + NOT active + NOT cooldown
+
 	if player.has_method("has_dragon_unlocked") and player.has_dragon_unlocked():
 		var t: float = player.get_dragon_timer() if player.has_method("get_dragon_timer") else 0.0
 		var cd: float = player.get_dragon_cooldown() if player.has_method("get_dragon_cooldown") else 0.0
@@ -39,7 +39,6 @@ func _update_visual() -> void:
 	var dur: float = player.get_dragon_max() if player.has_method("get_dragon_max") else 20.0
 	var cd_max: float = player.get_dragon_cooldown_max() if player.has_method("get_dragon_cooldown_max") else dur
 
-	# Locked
 	if not unlocked:
 		disabled = true
 		_stop_pulse()
@@ -49,7 +48,6 @@ func _update_visual() -> void:
 		scale = Vector2.ONE
 		return
 
-	# Active
 	if t > 0.0:
 		disabled = true
 		_start_pulse()
@@ -60,7 +58,6 @@ func _update_visual() -> void:
 		bar.visible = false
 		return
 
-	# Cooldown
 	if cd > 0.0:
 		disabled = true
 		_stop_pulse()
@@ -73,7 +70,6 @@ func _update_visual() -> void:
 		scale = Vector2.ONE
 		return
 
-	# Ready
 	disabled = false
 	_stop_pulse()
 	bar.visible = false

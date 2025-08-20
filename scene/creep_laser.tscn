@@ -5,6 +5,7 @@
 
 [node name="Creep_Laser" instance=ExtResource("1_1ex3j")]
 script = ExtResource("2_8p5u4")
+speed = 300
 
 [node name="VisibleOnScreenEnabler2D" parent="." index="2"]
 position = Vector2(0, -25)

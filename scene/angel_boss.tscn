@@ -1,6 +1,6 @@
 [gd_scene load_steps=24 format=3 uid="uid://b0mibfvnvoiip"]
 
-[ext_resource type="Texture2D" uid="uid://cssq3nj8e5001" path="res://PNG/Angel-boss.png" id="1_8ymet"]
+[ext_resource type="Texture2D" uid="uid://cssq3nj8e5001" path="res://PNG/UI/Angel-boss.png" id="1_8ymet"]
 [ext_resource type="Script" uid="uid://dmafuhfnby8te" path="res://scene/scripts/angel_boss.gd" id="1_btdjk"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_8ymet"]

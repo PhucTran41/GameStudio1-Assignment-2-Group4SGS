@@ -1,25 +1,49 @@
-[gd_scene load_steps=4 format=3 uid="uid://k3vopqgvbi0t"]
+[gd_scene load_steps=6 format=3 uid="uid://k3vopqgvbi0t"]
 
 [ext_resource type="Script" uid="uid://dpdqj7uibaycv" path="res://scene/scripts/creep_3.gd" id="1_aojw0"]
-[ext_resource type="Texture2D" uid="uid://uvpje0jrkae5" path="res://PNG/Enemies/enemyRed2.png" id="2_aojw0"]
+[ext_resource type="Texture2D" uid="uid://jpl8b3eidy4p" path="res://PNG/Enemies/flower.png" id="2_llulj"]
+[ext_resource type="Texture2D" uid="uid://lj2502aqxq6r" path="res://PNG/Enemies/normal.png" id="3_u26o3"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_wmkwl"]
-radius = 35.0143
+radius = 41.1947
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_u26o3"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_llulj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_llulj")
+}],
+"loop": true,
+"name": &"round_1",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_u26o3")
+}],
+"loop": true,
+"name": &"round_2",
+"speed": 5.0
+}]
 
 [node name="Creep3" type="Area2D"]
 script = ExtResource("1_aojw0")
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
-position = Vector2(0, 2.35)
-scale = Vector2(0.65, 0.705952)
-texture = ExtResource("2_aojw0")
-
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(0, 1)
+position = Vector2(-1, 25)
 shape = SubResource("CircleShape2D_wmkwl")
 
 [node name="VisibleOnScreenEnabler2D" type="VisibleOnScreenEnabler2D" parent="."]
 position = Vector2(0, -37)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(-1, 17)
+scale = Vector2(0.3, 0.319)
+sprite_frames = SubResource("SpriteFrames_u26o3")
+animation = &"round_1"
 
 [connection signal="area_entered" from="." to="." method="_on_area_entered"]
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
