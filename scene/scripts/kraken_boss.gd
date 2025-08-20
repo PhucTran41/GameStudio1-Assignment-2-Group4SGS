@@ -10,13 +10,16 @@ var patrol_max_x = 800.0
 var movement_speed = 50.0
 var direction = 1
 
-# Boss shooting system
+# Slow bullet shooting system
 var can_boss_shoot = true
-var boss_shoot_cooldown = 4.0
+var boss_shoot_cooldown = 6.0  # Longer cooldown than tentacles
 
 @export var visual_offset := Vector2.ZERO
 
 func _ready():
+	# Don't connect collision signals yet - boss shouldn't take damage during creep phase
+	
+	# Start kraken animation
 	if $AnimatedSprite2D:
 		$AnimatedSprite2D.play("kraken_idle")
 	visible = false
@@ -68,71 +71,18 @@ func _process(delta):
 			print("SPRITE BECAME INVISIBLE - forcing back to visible")
 			sprite.visible = true
 		
-		# Check for other properties being changed
 		if sprite.modulate.a < 1.0:
 			print("SPRITE ALPHA CHANGED TO: ", sprite.modulate.a, " - forcing back to 1.0")
 			sprite.modulate.a = 1.0
 		
-		# Don't force scale - let manual editor changes stick
-		# if sprite.scale.x <= 0 or sprite.scale.y <= 0:
-		#	print("SPRITE SCALE CHANGED TO: ", sprite.scale, " - forcing back to (1,1)")
-		#	sprite.scale = Vector2(1, 1)
-		
-		# Force animation to keep playing
 		if not sprite.is_playing():
 			print("Animation stopped, restarting")
 			sprite.play("kraken_idle")
 		
-		# Boss shooting system - shoots straight down
+		# Slow bullet shooting system
 		if can_boss_shoot:
-			shoot_boss_projectile()
+			shoot_slow_bullet()
 
-func shoot_boss_projectile():
-	can_boss_shoot = false
-	
-	# Create boss projectile
-	var bullet_path = "res://scene/kraken_bullet.tscn"
-	if not ResourceLoader.exists(bullet_path):
-		print("No kraken_bullet.tscn found for boss!")
-		can_boss_shoot = true
-		return
-	
-	var bullet_scene = load(bullet_path)
-	var projectile = bullet_scene.instantiate()
-	
-	if not projectile:
-		print("Failed to create boss projectile!")
-		can_boss_shoot = true
-		return
-	
-	# Add to scene
-	get_tree().current_scene.add_child(projectile)
-	
-	# Position at boss center, slightly below
-	projectile.global_position = global_position + Vector2(0, 40)
-	
-	# Set straight down direction (no player targeting)
-	if projectile.has_method("set_direction"):
-		projectile.set_direction(Vector2.DOWN)
-	elif projectile.has_method("set_target"):
-		# Set target far below boss for straight down movement
-		var target_pos = global_position + Vector2(0, 1000)
-		projectile.set_target(target_pos)
-	
-	print("Boss fired straight-down projectile")
-	
-	# Start longer cooldown
-	var timer = Timer.new()
-	timer.wait_time = boss_shoot_cooldown
-	timer.one_shot = true
-	timer.timeout.connect(_on_boss_shoot_cooldown_finished)
-	add_child(timer)
-	timer.start()
-
-func _on_boss_shoot_cooldown_finished():
-	can_boss_shoot = true  # Explicitly specify animation name  # Play whatever animation is set
-
-# Handle player bullet collisions
 func _on_area_entered(area):
 	if area.is_in_group("PlayerLaser"):
 		take_damage(10)
@@ -156,8 +106,44 @@ func die():
 	queue_free()
 
 func activate_tentacles():
-	# Find and activate all child tentacle nodes
 	for child in get_children():
 		if child.has_method("activate_tentacle"):
 			child.activate_tentacle()
 			print("Activated tentacle: ", child.name)
+
+func shoot_slow_bullet():
+	can_boss_shoot = false
+	
+	var bullet_path = "res://scene/kraken_slow_bullet.tscn"
+	if not ResourceLoader.exists(bullet_path):
+		print("No kraken_slow_bullet.tscn found for boss!")
+		can_boss_shoot = true
+		return
+	
+	var bullet_scene = load(bullet_path)
+	var projectile = bullet_scene.instantiate()
+	
+	if not projectile:
+		print("Failed to create slow bullet!")
+		can_boss_shoot = true
+		return
+	
+	get_tree().current_scene.add_child(projectile)
+	projectile.global_position = global_position + Vector2(0, 40)
+	
+	# Target the player
+	var player = get_tree().get_first_node_in_group("Player")
+	if player and projectile.has_method("set_target"):
+		projectile.set_target(player.global_position)
+	
+	print("Boss fired slow bullet toward player")
+	
+	var timer = Timer.new()
+	timer.wait_time = boss_shoot_cooldown
+	timer.one_shot = true
+	timer.timeout.connect(_on_slow_bullet_cooldown_finished)
+	add_child(timer)
+	timer.start()
+
+func _on_slow_bullet_cooldown_finished():
+	can_boss_shoot = true

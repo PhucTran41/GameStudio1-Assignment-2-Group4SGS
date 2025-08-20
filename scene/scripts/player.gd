@@ -298,6 +298,29 @@ func apply_damage(amount: int) -> void:
 	if health <= 0:
 		died()
 
+func apply_slow_effect(slow_factor: float, duration: float) -> void:
+	print("Player slowed! Factor: ", slow_factor, " Duration: ", duration)
+	
+	# Apply the slow effect by reducing speed_mul
+	speed_mul = slow_factor
+	
+	# Create a timer to restore normal speed after duration
+	var slow_timer = Timer.new()
+	slow_timer.wait_time = duration
+	slow_timer.one_shot = true
+	slow_timer.timeout.connect(_on_slow_effect_finished)
+	add_child(slow_timer)
+	slow_timer.start()
+
+func _on_slow_effect_finished() -> void:
+	# Restore normal speed (unless Horse skill is active)
+	if t_horse > 0.0:
+		speed_mul = 0.6  # Horse skill speed reduction
+	else:
+		speed_mul = 1.0  # Normal speed
+	
+	print("Slow effect ended, speed restored")
+
 func heal(amount: int) -> void:
 	health = min(health + amount, max_health)
 	get_health.play()
