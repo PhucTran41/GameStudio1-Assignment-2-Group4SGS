@@ -1,5 +1,4 @@
-class_name creep4
-extends creep1
+class_name creep4 extends creep1
 
 @onready var muzzle: Node2D = $Muzzle
 

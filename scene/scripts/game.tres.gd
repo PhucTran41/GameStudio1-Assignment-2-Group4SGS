@@ -276,7 +276,7 @@ func on_boss_round_killed():
 
 func _pick_enemy_scene() -> PackedScene:
 	var pool_size := 1
-	if score >= 65:
+	if score >= 1:
 		pool_size = 4
 	elif score >= 45:
 		pool_size = 3
@@ -339,6 +339,17 @@ func _on_enemy_spaw_timer_timeout() -> void:
 		enemy_container.add_child(e)
 		_wire_enemy(e)
 
+func _apply_round_skin(e: Node) -> void:
+	if e.has_method("set_round_theme"):
+		e.set_round_theme(current_round)
+		return
+
+	if e.has_node("AnimatedSprite2D"):
+		var s: AnimatedSprite2D = e.get_node("AnimatedSprite2D")
+		var anim_name := "round_%d" % current_round
+		if s.sprite_frames and s.sprite_frames.has_animation(anim_name):
+			s.play(anim_name)
+			
 func _on_creep_laser_shot(location: Vector2) -> void:
 	if _is_game_over: return
 	var laser := enemy_laser_scene.instantiate()
@@ -353,7 +364,8 @@ func _wire_enemy(e: Node) -> void:
 		e.laser_shot.connect(_on_creep_laser_shot)
 	if e.has_signal("died_with_score") and not e.died_with_score.is_connected(_on_enemy_died_with_score):
 		e.died_with_score.connect(_on_enemy_died_with_score)
-
+		
+	_apply_round_skin(e) 
 var selected_pickup_scene : PackedScene
 
 func _on_pickups_spaw_timer_timeout() -> void:
