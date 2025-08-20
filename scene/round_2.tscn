@@ -396,7 +396,7 @@ shape = SubResource("CapsuleShape2D_8ymet")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Boss"]
 position = Vector2(78, 127)
-scale = Vector2(0.3, 0.3)
+scale = Vector2(0.4, 0.4)
 sprite_frames = SubResource("SpriteFrames_24jfs")
 animation = &"kraken_idle"
 frame = 1
@@ -408,18 +408,34 @@ libraries = {
 autoplay = "angel_phase"
 
 [node name="KrakenTentacle" parent="Boss" instance=ExtResource("3_ckmpq")]
-position = Vector2(232, 262)
+position = Vector2(207, 272)
 
 [node name="KrakenTentacle2" parent="Boss" instance=ExtResource("3_ckmpq")]
-position = Vector2(184, 14)
+position = Vector2(171, -51)
 scale = Vector2(0.7, 0.7)
 
 [node name="KrakenTentacle3" parent="Boss" instance=ExtResource("3_ckmpq")]
-position = Vector2(-75, 259)
+position = Vector2(-57, 268)
 scale = Vector2(-1, 1)
 
 [node name="KrakenTentacle4" parent="Boss" instance=ExtResource("3_ckmpq")]
-position = Vector2(-29, 18)
+position = Vector2(-14, -51)
+scale = Vector2(-0.7, 0.7)
+
+[node name="KrakenTentacle5" parent="Boss" instance=ExtResource("3_ckmpq")]
+position = Vector2(326, 4.00001)
+scale = Vector2(0.7, 0.7)
+
+[node name="KrakenTentacle6" parent="Boss" instance=ExtResource("3_ckmpq")]
+position = Vector2(-167, 3.00001)
+scale = Vector2(-0.7, 0.7)
+
+[node name="KrakenTentacle7" parent="Boss" instance=ExtResource("3_ckmpq")]
+position = Vector2(283, 129)
+scale = Vector2(0.7, 0.7)
+
+[node name="KrakenTentacle8" parent="Boss" instance=ExtResource("3_ckmpq")]
+position = Vector2(-131, 128)
 scale = Vector2(-0.7, 0.7)
 
 [node name="Map2_ParallaxBackground" type="ParallaxBackground" parent="."]

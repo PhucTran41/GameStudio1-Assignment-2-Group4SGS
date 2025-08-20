@@ -1,6 +1,6 @@
 extends Area2D
 
-@export var speed = 150  # Slower than normal kraken_bullet (which is 250)
+@export var speed = 400  # Slower than normal kraken_bullet (which is 250)
 @export var slow_duration = 3.0
 @export var slow_factor = 0.5  # Reduces player speed to 50%
 

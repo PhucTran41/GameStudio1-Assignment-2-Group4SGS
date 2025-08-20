@@ -96,7 +96,7 @@ animations = [{
 }],
 "loop": true,
 "name": &"kraken_throw",
-"speed": 5.0
+"speed": 8.0
 }]
 
 [node name="KrakenTentacle" type="Area2D"]
@@ -111,6 +111,5 @@ shape = SubResource("CapsuleShape2D_6yxco")
 scale = Vector2(0.3, 0.3)
 sprite_frames = SubResource("SpriteFrames_avpen")
 animation = &"kraken_throw"
-frame = 6
-frame_progress = 0.211053
+frame_progress = 0.247112
 metadata/_edit_lock_ = true

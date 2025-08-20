@@ -9,7 +9,7 @@ var is_active = false
 # Projectile system
 @export var projectile_scene: PackedScene
 var can_shoot = true
-var shoot_cooldown = 2.0
+var shoot_cooldown = 0.6
 var last_frame = -1
 
 func _ready():
