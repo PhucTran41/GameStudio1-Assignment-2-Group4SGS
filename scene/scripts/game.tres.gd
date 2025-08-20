@@ -630,23 +630,34 @@ func _on_fade_out_finished() -> void:
 	fade_in_tween.finished.connect(Callable(self, "_on_fade_in_finished"))
 
 func _on_fade_in_finished() -> void:
-	
 	round2_normal_phase.visible = false
 	round2_boss_phase.visible = true
 	
 	_set_walkable_area(2)
-		
+	
 	player.set_walkable_area_enabled(true)
+	
+	# Debug viewport and camera info
+	var viewport_size = get_viewport().size
+	var camera = get_viewport().get_camera_2d()
+	print("Viewport size: ", viewport_size)
+	if camera:
+		print("Camera position: ", camera.global_position)
+	
 	var m = _spawn_minmax()
-	var center = Vector2((m.minx + m.maxx) * 0.5, (m.miny + m.maxy))
-	var from = Vector2(center.x, m.miny - 100.0)
+	print("Spawn bounds - minx: ", m.minx, " maxx: ", m.maxx, " miny: ", m.miny, " maxy: ", m.maxy)
+	
+	# Position boss in center of viewport instead of spawn bounds
+	var center = Vector2(viewport_size.x * 0.5, 200.0)  # Top center of screen
+	var from = Vector2(center.x, -100.0)
 	boss_phase_started = true
+	print("Boss center position: ", center, " from position: ", from)
+	
 	if boss.has_method("gs1_intro_fly_in"):
 		await boss.gs1_intro_fly_in(from, center, 1.6)
 	if boss.has_method("activate_patrol"):
 		boss.activate_patrol(m.minx, m.maxx)
 	boss.visible = true
-	boss.activate_patrol(spawn_begin.global_position.x - 200, spawn_end.global_position.x + 200)
 
 # =========================================
 #               PET FUNCTIONS

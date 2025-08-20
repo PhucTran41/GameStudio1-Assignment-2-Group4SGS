@@ -35,7 +35,7 @@
 [ext_resource type="Texture2D" uid="uid://dohyeby7a1dlv" path="res://PNG/KeyBoards/X-Button.png" id="29_kv4hp"]
 [ext_resource type="Texture2D" uid="uid://wtxagct1j7qi" path="res://PNG/KeyBoards/DASHING.png" id="29_lip20"]
 [ext_resource type="Texture2D" uid="uid://b2hcnhadsngi8" path="res://PNG/KeyBoards/Z-Button.png" id="30_0jy4g"]
-[ext_resource type="Script" path="res://scene/scripts/dashing.gd" id="30_efr1a"]
+[ext_resource type="Script" uid="uid://cd2ro7jb7fknc" path="res://scene/scripts/dashing.gd" id="30_efr1a"]
 [ext_resource type="Texture2D" uid="uid://cdg6n67jnhytd" path="res://PNG/KeyBoards/keyboard_73.png" id="31_0pyxt"]
 [ext_resource type="Texture2D" uid="uid://blphotvk61txe" path="res://PNG/KeyBoards/Space.png" id="32_o16ra"]
 [ext_resource type="Texture2D" uid="uid://bq7e7mwmdbyum" path="res://PNG/KeyBoards/keyboard_72.png" id="33_imfdu"]
