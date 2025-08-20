@@ -41,7 +41,6 @@ func _update_visual() -> void:
 	var dur: float = player.get_horse_max() if player.has_method("get_horse_max") else 15.0
 	var cd_max: float = player.get_horse_cooldown_max() if player.has_method("get_horse_cooldown_max") else dur
 
-	# Locked
 	if not unlocked:
 		disabled = true
 		_stop_pulse()
@@ -51,7 +50,6 @@ func _update_visual() -> void:
 		scale = Vector2.ONE
 		return
 
-	# Active
 	if t > 0.0:
 		disabled = true
 		_start_pulse()
@@ -62,7 +60,6 @@ func _update_visual() -> void:
 		bar.visible = false
 		return
 
-	# Cooldown
 	if cd > 0.0:
 		disabled = true
 		_stop_pulse()
@@ -75,7 +72,6 @@ func _update_visual() -> void:
 		scale = Vector2.ONE
 		return
 
-	# Ready
 	disabled = false
 	_stop_pulse()
 	bar.visible = false
