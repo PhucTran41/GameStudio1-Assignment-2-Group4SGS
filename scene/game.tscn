@@ -1,4 +1,4 @@
-[gd_scene load_steps=64 format=3 uid="uid://ckfxl48qvgsnw"]
+[gd_scene load_steps=65 format=3 uid="uid://ckfxl48qvgsnw"]
 
 [ext_resource type="PackedScene" uid="uid://cn23rk5law4nm" path="res://scene/creep/creep.tscn" id="1_80nbo"]
 [ext_resource type="Script" uid="uid://cyk4ij8xb2o5s" path="res://scene/scripts/game.tres.gd" id="1_p1ry8"]
@@ -59,6 +59,7 @@
 [ext_resource type="AudioStream" uid="uid://bdxs10qx6fl7y" path="res://Sound/GAME-OVER-OST-Ashen.mp3" id="47_6lyqh"]
 [ext_resource type="AudioStream" uid="uid://bce4hu71u3aw3" path="res://Sound/Horse_Speed.mp3" id="47_sls07"]
 [ext_resource type="AudioStream" uid="uid://d1evtssxqwsgl" path="res://Sound/Dragon_Fire.mp3" id="48_kobsv"]
+[ext_resource type="AudioStream" uid="uid://boa6gm3cji6tt" path="res://Sound/fairy_time.mp3" id="56_l2xpq"]
 [ext_resource type="AudioStream" uid="uid://dm5cnau86o0ao" path="res://Sound/health.mp3" id="58_sls07"]
 [ext_resource type="AudioStream" uid="uid://dj6tc8p5n5tsl" path="res://Sound/fire-magic-1-378636.mp3" id="60_h1f1y"]
 [ext_resource type="Texture2D" uid="uid://rk3xwnory0xp" path="res://PNG/UI/shoot.png" id="63_58qvq"]
@@ -527,6 +528,9 @@ stream = ExtResource("47_6lyqh")
 
 [node name="Game-level-complete" type="AudioStreamPlayer" parent="Sound"]
 stream = ExtResource("46_saluk")
+
+[node name="FairyTime" type="AudioStreamPlayer" parent="Sound"]
+stream = ExtResource("56_l2xpq")
 
 [node name="Map1_Creep" type="AudioStreamPlayer" parent="Sound"]
 stream = ExtResource("43_u414g")

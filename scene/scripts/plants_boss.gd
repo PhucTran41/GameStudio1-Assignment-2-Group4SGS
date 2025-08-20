@@ -15,6 +15,8 @@ var can_heal = false  # Start disabled
 var heal_cooldown = 10.0
 var heal_amount = 10
 
+@onready var Fairy_sound = get_node("/root/Game/Sound/FairyTime")
+
 func _ready():
 	# Force position to center immediately when scene loads
 	position = Vector2(0, 0)  # Reset local position to origin
@@ -229,6 +231,7 @@ func spawn_healing_fairy():
 	var viewport_size = get_viewport().size
 	fairy.global_position = Vector2(viewport_size.x + 50, 150)  # Higher position
 	
+	Fairy_sound.play()
 	# Animate fairy flying RIGHT TO LEFT
 	var tween = create_tween()
 	tween.tween_property(fairy, "global_position", Vector2(-50, 150), 2.0)

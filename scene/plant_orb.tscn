@@ -1,6 +1,6 @@
 [gd_scene load_steps=4 format=3 uid="uid://dfurtbqjfqkay"]
 
-[ext_resource type="Script" uid="uid://bd8sbksm0h76h" path="res://scene/plant_orb.gd" id="1_b1m2x"]
+[ext_resource type="Script" uid="uid://bd8sbksm0h76h" path="res://scene/scripts/plant_orb.gd" id="1_b1m2x"]
 [ext_resource type="Texture2D" uid="uid://pheur7u7ls7d" path="res://PNG/Lasers/laserGreen16.png" id="1_nfmhb"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_b1m2x"]
