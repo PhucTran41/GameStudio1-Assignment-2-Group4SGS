@@ -21,7 +21,7 @@
 [ext_resource type="Texture2D" uid="uid://qqh6ypw0cc8j" path="res://PNG/UI/healtlhbar_under.png" id="13_ux4dc"]
 [ext_resource type="Texture2D" uid="uid://o5r1vejj2t6m" path="res://PNG/UI/blood.png" id="14_ux4dc"]
 [ext_resource type="PackedScene" uid="uid://cqww1y42ph41" path="res://scene/round_3.tscn" id="14_x3x2e"]
-[ext_resource type="Script" path="res://scene/scripts/enemy_spaw_timer.gd" id="16_yk3to"]
+[ext_resource type="Script" uid="uid://cil4k4xoi7jek" path="res://scene/scripts/enemy_spaw_timer.gd" id="16_yk3to"]
 [ext_resource type="Script" uid="uid://dlvmqddkvnysa" path="res://scene/scripts/main_menu.gd" id="17_3pnen"]
 [ext_resource type="Texture2D" uid="uid://ctv1c2ff5vycp" path="res://PNG/KeyBoards/DragonButton.png" id="18_ww6yf"]
 [ext_resource type="PackedScene" uid="uid://y3vrjc3hay3a" path="res://scene/main_menu.tscn" id="19_0v3qn"]

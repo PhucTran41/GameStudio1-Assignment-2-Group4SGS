@@ -2,10 +2,10 @@
 
 [ext_resource type="Script" uid="uid://v35r1qu0m32g" path="res://scene/scripts/Round2.gd" id="1_f7tq3"]
 [ext_resource type="Script" uid="uid://bgflghi0bc03r" path="res://scene/scripts/kraken_boss.gd" id="2_a3eux"]
-[ext_resource type="Texture2D" uid="uid://dkvweoth2vvdw" path="res://PNG/Kraken Sheet.png" id="2_ckmpq"]
+[ext_resource type="Texture2D" uid="uid://ca8udwnan704i" path="res://PNG/kraken_idle.png" id="2_ckmpq"]
 [ext_resource type="PackedScene" uid="uid://cj0qm8kk8kbk1" path="res://scene/kraken_tentacle.tscn" id="3_ckmpq"]
-[ext_resource type="Texture2D" uid="uid://csxbnd468i5wh" path="res://PNG/Asset/tentacle_throw-Sheet.png" id="4_6470u"]
-[ext_resource type="Texture2D" uid="uid://dwv5mq826j1bo" path="res://PNG/Asset/map2_bg_anim.png" id="4_ckmpq"]
+[ext_resource type="Texture2D" uid="uid://csxbnd468i5wh" path="res://PNG/Map_Asset/tentacle_throw-Sheet.png" id="4_6470u"]
+[ext_resource type="Texture2D" uid="uid://dwv5mq826j1bo" path="res://PNG/Map_Asset/map2_bg_anim.png" id="4_ckmpq"]
 [ext_resource type="Script" uid="uid://bbki01gb07y5l" path="res://scene/scripts/map_2_tentacle.gd" id="4_hcloo"]
 [ext_resource type="Script" uid="uid://bkys01pkfi86m" path="res://scene/scripts/map_2_tentacle_4.gd" id="5_ckmpq"]
 [ext_resource type="Texture2D" uid="uid://das8024r44e4p" path="res://PNG/Map_Asset/tentacle_idle-Sheet.png" id="5_hcloo"]

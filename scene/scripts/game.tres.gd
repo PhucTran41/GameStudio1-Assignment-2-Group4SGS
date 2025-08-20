@@ -411,15 +411,15 @@ func add_score(points: int) -> void:
 	score += points
 	
 	emit_signal("score_changed", score)	
-	if not boss_phase_started and score >= 50 and current_round == 1: 
+	if not boss_phase_started and score >= 10 and current_round == 1: 
 		round1_begin_boss_phase_gs1()
 		return 
 		
-	if not boss_phase_started and score >= 100 and current_round == 2: 
+	if not boss_phase_started and score >= 20 and current_round == 2: 
 		round2_begin_boss_phase_gs1()
 		return 
 		
-	if not boss_phase_started and score >= 1 and current_round == 3: 
+	if not boss_phase_started and score >= 30 and current_round == 3: 
 		round3_begin_boss_phase_gs1()
 		return
 
