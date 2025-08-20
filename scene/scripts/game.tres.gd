@@ -58,7 +58,8 @@ func _ready() -> void:
 			player.laser_shot.connect(_on_player_laser_shot)
 		if player.has_signal("dragonfire_cast") and not player.dragonfire_cast.is_connected(_on_player_dragonfire_cast):
 			player.dragonfire_cast.connect(_on_player_dragonfire_cast)
-			
+		if player.has_signal("laser_fired") and not player.laser_fired.is_connected(_on_player_laser_fired):
+			player.laser_fired.connect(_on_player_laser_fired)
 	player.stop_auto_shoot()
 
 	if pet_dialog:
@@ -376,6 +377,23 @@ func _on_player_laser_shot(laser_scene, location):
 	laser.global_position = location
 	laser.add_to_group("PlayerLaser")
 	laser_container.add_child(laser)
+
+func _on_player_laser_fired(scene: PackedScene, location: Vector2, dir: Vector2, anim: String) -> void:
+	if _is_game_over or scene == null: return
+	var bullet = scene.instantiate()
+	bullet.global_position = location
+	bullet.add_to_group("PlayerLaser")
+
+	if bullet.has_method("setup"):
+		bullet.setup(dir, anim)
+	else:
+		if "direction" in bullet: bullet.direction = dir.normalized()
+		if "anim_name" in bullet: bullet.anim_name = anim
+		if bullet.has_node("AnimatedSprite2D"):
+			var s: AnimatedSprite2D = bullet.get_node("AnimatedSprite2D")
+			if s.sprite_frames.has_animation(anim): s.play(anim)
+
+	laser_container.add_child(bullet)
 
 func _on_enemy_died_with_score(points: int) -> void:
 	

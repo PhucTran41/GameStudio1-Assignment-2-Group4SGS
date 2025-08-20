@@ -57,7 +57,7 @@ var dash_cooldown_left := 0.0
 var dash_direction := Vector2.ZERO
 
 var has_phoenix := true
-var has_dragon  := false
+var has_dragon  := true
 var has_horse   := true
 
 var t_phoenix := 0.0
@@ -93,6 +93,7 @@ signal laser_shot_ex(laser_scene: PackedScene, location: Vector2, dir: Vector2)
 signal request_spawn_rate_multiplier(mult: float)
 signal power_timers_changed(phoenix_time: float, dragon_time: float, horse_time: float)
 signal dragonfire_cast(damage: int, beam_scene: PackedScene, origin: Vector2)
+signal laser_fired(scene: PackedScene, location: Vector2, dir: Vector2, anim: String)
 
 # =======================
 #        LIFECYCLE
@@ -259,27 +260,26 @@ func start_auto_shoot() -> void:
 			start_auto_shoot()
 
 func shoot() -> void:
-	var scene_to_emit: PackedScene = explosive_laser_scene if (explosive_rounds and explosive_laser_scene != null) else laser_scene
+	var scene_to_emit: PackedScene = (explosive_rounds and explosive_laser_scene != null) \
+		if explosive_laser_scene else laser_scene
+	var anim := _current_bullet_anim()
+
 	if multi_beam > 1:
-		var base_dir := Vector2(0, -1) 
-		var angle_variation := deg_to_rad(12.0)  
-		var directions := [base_dir.rotated(-angle_variation), base_dir, base_dir.rotated(angle_variation)]
-		var offsets := [Vector2(-15, 0), Vector2(0, 0), Vector2(15, 0)]  
+		var base_dir := Vector2(0, -1)
+		var a := deg_to_rad(12.0)
+		var dirs := [base_dir.rotated(-a), base_dir, base_dir.rotated(a)]
+		var offs := [Vector2(-30, 0), Vector2(0, 0), Vector2(30, 0)]
 		sfx_phoenix.play()
+
 		for i in range(3):
-			var start_pos = muzzle.global_position + offsets[i] 
-			laser_shot.emit(scene_to_emit, start_pos)
-			laser_shot_ex.emit(scene_to_emit, start_pos, directions[i])  
+			var start_pos = muzzle.global_position + offs[i]
+			laser_fired.emit(scene_to_emit, start_pos, dirs[i], anim)  
 		return
+
+	if t_horse > 0.0: unicorn_attack.play() 
+	else: normal_attack.play()
+	laser_fired.emit(scene_to_emit, muzzle.global_position, Vector2(0, -1), anim)
 		
-	if t_horse > 0.0:
-		unicorn_attack.play()
-	else:
-		normal_attack.play()
-		
-	laser_shot.emit(scene_to_emit, muzzle.global_position)
-	laser_shot_ex.emit(scene_to_emit, muzzle.global_position, Vector2(0, -1))
-	
 # =======================
 #         HEALTH
 # =======================
@@ -553,3 +553,14 @@ func unmount_visual() -> void:
 		_use_pet_form(active_pet)
 	else:
 		_use_normal_form()
+
+func _current_bullet_anim() -> String:
+	match active_pet:
+		Pet.DRAGON:
+			return "dragon"
+		Pet.PHOENIX:
+			return "phoenix"
+		Pet.HORSE:
+			return "unicorn"  
+		_:
+			return "phoenix"   

@@ -595,7 +595,7 @@ volume_db = -13.564
 
 [node name="Ssvid_net--persona-4-golden-main-menu-4k-60fps-pc" type="AudioStreamPlayer" parent="Sound"]
 stream = ExtResource("66_fyii8")
-volume_db = -35.904
+volume_db = -13.619
 
 [connection signal="timeout" from="EnemySpawTimer" to="." method="_on_enemy_spaw_timer_timeout"]
 [connection signal="timeout" from="PickupsSpawTimer" to="." method="_on_pickups_spaw_timer_timeout"]
