@@ -12,7 +12,7 @@ var direction = 1
 
 # Slow bullet shooting system
 var can_boss_shoot = true
-var boss_shoot_cooldown = 6.0  # Longer cooldown than tentacles
+var boss_shoot_cooldown = 2.5  # Longer cooldown than tentacles
 
 func _ready():
 	# Don't connect collision signals yet - boss shouldn't take damage during creep phase
