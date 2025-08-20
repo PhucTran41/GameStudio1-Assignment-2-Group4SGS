@@ -2,14 +2,14 @@
 
 [ext_resource type="Script" uid="uid://v35r1qu0m32g" path="res://scene/scripts/Round2.gd" id="1_f7tq3"]
 [ext_resource type="Script" uid="uid://bgflghi0bc03r" path="res://scene/scripts/kraken_boss.gd" id="2_a3eux"]
-[ext_resource type="Texture2D" uid="uid://ca8udwnan704i" path="res://PNG/kraken_idle.png" id="2_ckmpq"]
+[ext_resource type="Texture2D" uid="uid://ca8udwnan704i" path="res://PNG/Enemies/kraken_idle.png" id="2_ckmpq"]
 [ext_resource type="PackedScene" uid="uid://cj0qm8kk8kbk1" path="res://scene/kraken_tentacle.tscn" id="3_ckmpq"]
 [ext_resource type="Texture2D" uid="uid://csxbnd468i5wh" path="res://PNG/Map_Asset/tentacle_throw-Sheet.png" id="4_6470u"]
 [ext_resource type="Texture2D" uid="uid://dwv5mq826j1bo" path="res://PNG/Map_Asset/map2_bg_anim.png" id="4_ckmpq"]
 [ext_resource type="Script" uid="uid://bbki01gb07y5l" path="res://scene/scripts/map_2_tentacle.gd" id="4_hcloo"]
 [ext_resource type="Script" uid="uid://bkys01pkfi86m" path="res://scene/scripts/map_2_tentacle_4.gd" id="5_ckmpq"]
 [ext_resource type="Texture2D" uid="uid://de56gwkp8glpq" path="res://PNG/Map_Asset/bridge.png" id="8_a3eux"]
-[ext_resource type="Texture2D" uid="uid://dw0iqq6e1msw2" path="res://PNG/tentacle_idle-Sheet (1).png" id="8_l36rx"]
+[ext_resource type="Texture2D" uid="uid://dw0iqq6e1msw2" path="res://PNG/Enemies/tentacle_idle-Sheet (1).png" id="8_l36rx"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_8ymet"]
 radius = 64.0
@@ -464,7 +464,7 @@ sprite_frames = SubResource("SpriteFrames_a3eux")
 autoplay = "default"
 metadata/_edit_lock_ = true
 
-[node name="Map2_Tentacle4" type="Area2D" parent="Map2_ParallaxBackground/Map2_ParallaxLayerPurple"]
+[node name="Map2_Tentacle4" type="Area2D" parent="Map2_ParallaxBackground/Map2_ParallaxLayerPurple" groups=["Tentacle"]]
 position = Vector2(1136, 957.36)
 scale = Vector2(1.5, 1.5)
 script = ExtResource("5_ckmpq")
@@ -484,7 +484,7 @@ position = Vector2(-394.667, -454)
 shape = SubResource("CircleShape2D_hcloo")
 metadata/_edit_lock_ = true
 
-[node name="Map2_Tentacle5" type="Area2D" parent="Map2_ParallaxBackground/Map2_ParallaxLayerPurple"]
+[node name="Map2_Tentacle5" type="Area2D" parent="Map2_ParallaxBackground/Map2_ParallaxLayerPurple" groups=["Tentacle"]]
 position = Vector2(686, 1497)
 scale = Vector2(1.5, 1.5)
 script = ExtResource("4_hcloo")

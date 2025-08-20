@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d3fn60leu85b8"
-path="res://.godot/imported/kraken_throw.png-f76154563c6d5d1d278acca1c4fce0c9.ctex"
+uid="uid://ca8udwnan704i"
+path="res://.godot/imported/kraken_idle.png-cdc998f53b24734cc80d3038b25cb58f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://PNG/kraken_throw.png"
-dest_files=["res://.godot/imported/kraken_throw.png-f76154563c6d5d1d278acca1c4fce0c9.ctex"]
+source_file="res://PNG/Enemies/kraken_idle.png"
+dest_files=["res://.godot/imported/kraken_idle.png-cdc998f53b24734cc80d3038b25cb58f.ctex"]
 
 [params]
 

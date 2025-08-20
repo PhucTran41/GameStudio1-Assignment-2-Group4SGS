@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dw0iqq6e1msw2"
-path="res://.godot/imported/tentacle_idle-Sheet (1).png-80f7ed6c0751c179f06bd5a01b5fee17.ctex"
+uid="uid://cjaqrsexw68ln"
+path="res://.godot/imported/night sky.png-d7607a363944987a86b99de247ff9cec.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://PNG/tentacle_idle-Sheet (1).png"
-dest_files=["res://.godot/imported/tentacle_idle-Sheet (1).png-80f7ed6c0751c179f06bd5a01b5fee17.ctex"]
+source_file="res://PNG/Map_Asset/night sky.png"
+dest_files=["res://.godot/imported/night sky.png-d7607a363944987a86b99de247ff9cec.ctex"]
 
 [params]
 

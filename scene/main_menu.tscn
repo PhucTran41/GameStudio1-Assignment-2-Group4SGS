@@ -161,8 +161,7 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_hxu56")
 theme_override_styles/pressed_mirrored = SubResource("StyleBoxFlat_0iwki")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_sepwh")
 theme_override_styles/normal = SubResource("StyleBoxFlat_0iwki")
-text = "New Game
-"
+text = "Story Mode"
 
 [node name="Chooseround" type="Button" parent="MainContainer"]
 layout_mode = 2
@@ -177,8 +176,7 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_hxu56")
 theme_override_styles/pressed_mirrored = SubResource("StyleBoxFlat_0iwki")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_sepwh")
 theme_override_styles/normal = SubResource("StyleBoxFlat_0iwki")
-text = "Choose Round
-"
+text = "Endless Mode"
 
 [node name="Exit" type="Button" parent="MainContainer"]
 layout_mode = 2

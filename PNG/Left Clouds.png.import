@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://du6ulhydicl84"
-path="res://.godot/imported/Map 3 (1).png-099c27efc24b54c2f115a8280de5d542.ctex"
+uid="uid://cr8erknv4qn0r"
+path="res://.godot/imported/Left Clouds.png-1bff2b3d1a3b39bc50da8a636df38caa.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://PNG/Map_Asset/Map 3 (1).png"
-dest_files=["res://.godot/imported/Map 3 (1).png-099c27efc24b54c2f115a8280de5d542.ctex"]
+source_file="res://PNG/Left Clouds.png"
+dest_files=["res://.godot/imported/Left Clouds.png-1bff2b3d1a3b39bc50da8a636df38caa.ctex"]
 
 [params]
 

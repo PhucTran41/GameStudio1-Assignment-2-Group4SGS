@@ -79,26 +79,6 @@ position = Vector2(775, 25)
 [node name="MinMove" type="Marker2D" parent="."]
 position = Vector2(209, 1025)
 
-[node name="Panel2" type="Panel" parent="."]
-offset_left = 789.0
-offset_right = 1457.0
-offset_bottom = 1099.0
-
-[node name="Panel" type="Panel" parent="."]
-offset_left = -453.0
-offset_right = 196.0
-offset_bottom = 1099.0
-
-[node name="MainMenu" parent="." instance=ExtResource("19_0v3qn")]
-visible = false
-anchor_right = 0.336
-anchor_bottom = 0.0
-offset_left = -483.0
-offset_top = 10.0
-offset_right = 1447.0
-offset_bottom = 1081.0
-script = ExtResource("17_3pnen")
-
 [node name="player" parent="." groups=["Player"] instance=ExtResource("2_dbls1")]
 position = Vector2(487, 985)
 collision_layer = 3
@@ -120,6 +100,22 @@ script = ExtResource("16_yk3to")
 [node name="PickupsSpawTimer" type="Timer" parent="."]
 wait_time = 5.0
 autostart = true
+
+[node name="Panel2" type="Panel" parent="."]
+modulate = Color(0, 0, 0, 0.556863)
+top_level = true
+offset_left = 1242.0
+offset_top = -2.0
+offset_right = 1910.0
+offset_bottom = 1097.0
+
+[node name="Panel" type="Panel" parent="."]
+modulate = Color(0, 0, 0, 0.556863)
+self_modulate = Color(0, 0, 0, 1)
+top_level = true
+offset_left = -3.0
+offset_right = 1237.0
+offset_bottom = 1099.0
 
 [node name="UILayer" type="CanvasLayer" parent="."]
 
@@ -458,6 +454,16 @@ theme_override_font_sizes/font_size = 50
 text = "PAUSED
 (Pressed to 
 re-play the game)"
+
+[node name="MainMenu" parent="." instance=ExtResource("19_0v3qn")]
+visible = false
+anchor_right = 0.336
+anchor_bottom = 0.0
+offset_left = -483.0
+offset_top = 10.0
+offset_right = 1447.0
+offset_bottom = 1081.0
+script = ExtResource("17_3pnen")
 
 [node name="Sound" type="Node" parent="."]
 

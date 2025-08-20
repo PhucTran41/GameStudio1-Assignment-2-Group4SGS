@@ -104,7 +104,7 @@ func start_game_from_menu(round_index: int, endless := false) -> void:
 	if endless_mode:
 		_spawn_boss_now()
 		_play_music()  
-
+		_start_endless_flow_after_boss() 
 
 func _process(delta: float) -> void:
 	var menu := get_node_or_null("MainMenu")
@@ -126,7 +126,11 @@ func unpause_game() -> void:
 	$UILayer.process_mode = Node.PROCESS_MODE_ALWAYS
 	pause_overlay.visible = false
 	is_game_paused = false
-	
+
+func _start_endless_flow_after_boss() -> void:
+	boss_phase_started = true
+	_arm_round_timers(true)  
+
 func _start_round(round_index: int) -> void:
 	if round_instance:
 		round_instance.queue_free()
@@ -190,7 +194,8 @@ func _initialize_round() -> void:
 		boss = round_instance.get_node("Map3_ParallaxBackground/Boss")
 		boss.visible = false
 		bg = round_instance.get_node("Map3_ParallaxBackground")  
-		_set_walkable_area(3)
+		if !endless_mode:
+			_set_walkable_area(3)
 		var m = _spawn_minmax()
 		if boss:
 			if not boss.killed.is_connected(on_boss_round_killed):
@@ -198,9 +203,69 @@ func _initialize_round() -> void:
 			if boss.has_method("hold_position"):
 				boss.hold_position()
 			boss.global_position = Vector2((m.minx + m.maxx) * 0.5, m.miny - 200.0)
-	
-	
+			
+	if endless_mode:	
+		_customize_map_for_round(current_round)
+
+func _customize_map_for_round(r: int) -> void:
+	match r:
+		1:
+			var layer1 := bg.get_node_or_null("LayerBack") as ParallaxLayer
+			var layer2 := bg.get_node_or_null("LayerMid")  as ParallaxLayer
+			if layer1: layer1.motion_scale = Vector2(0.2, 0.2)
+			if layer2: layer2.motion_scale = Vector2(0.4, 0.4)
+
+			var fog := bg.get_node_or_null("Fog")
+			if fog: fog.visible = true
+
+			# Ví dụ: chỉnh màu nền
+			var tint := bg.get_node_or_null("ColorRect")
+			if tint: tint.modulate = Color(1.0, 1.0, 1.0, 0.08)
+
+		2:
+			var Tentacle4 := round_instance.get_node("Map2_ParallaxBackground/Map2_ParallaxLayerPurple/Map2_Tentacle4")
+			var Tentacle5 := round_instance.get_node("Map2_ParallaxBackground/Map2_ParallaxLayerPurple/Map2_Tentacle5")
+			if Tentacle4: Tentacle4.visible = false
+			if Tentacle5: Tentacle5.visible = false
+
+		3:
+			var momda := round_instance.get_node("Map3_ParallaxBackground/Momda")
+			if momda:
+				var tw_m := create_tween()
+				tw_m.tween_property(momda, "position:y", momda.position.y + 600.0, 2) \
+					.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+				await tw_m.finished
+				momda.visible = false
+		_:
+			pass
+
+func _arm_round_timers(start_now := true) -> void:
+	match current_round:
+		1:
+			enemyTimer.wait_time   = 2.0
+			pickupsTimer.wait_time = 3.0
+		2:
+			enemyTimer.wait_time   = 1.5
+			pickupsTimer.wait_time = 4.5
+		3:
+			enemyTimer.wait_time   = 1.0
+			pickupsTimer.wait_time = 5.0
+
+	if start_now:
+		if not enemyTimer.is_stopped(): enemyTimer.stop()
+		if not pickupsTimer.is_stopped(): pickupsTimer.stop()
+		enemyTimer.start()
+		pickupsTimer.start()
+	else:
+		if enemyTimer: enemyTimer.stop()
+		if pickupsTimer: pickupsTimer.stop()
+
 func _adjust_for_round() -> void:
+	var should_start_now := true
+	if endless_mode and not boss_phase_started:
+		should_start_now = false
+	_arm_round_timers(should_start_now)
+
 	if current_round == 1: 
 		pickupsTimer.start(3)
 		enemyTimer.start(2)
@@ -289,7 +354,7 @@ func on_boss_round_killed():
 
 func _pick_enemy_scene() -> PackedScene:
 	var pool_size := 1
-	if score >= 1:
+	if score >= 60:
 		pool_size = 4
 	elif score >= 45:
 		pool_size = 3
@@ -397,7 +462,7 @@ func _spawn_boss_now() -> void:
 		boss = round_instance.get_node("Boss")
 	elif current_round == 3:
 		boss = round_instance.get_node("Map3_ParallaxBackground/Boss")
-
+	
 	if boss == null:
 		push_warning("Endless: boss not found for round %d" % current_round)
 		return
@@ -407,20 +472,27 @@ func _spawn_boss_now() -> void:
 	var from   := Vector2(center.x, m.miny - 200.0)
 
 	_apply_endless_boss_settings(boss)
-
-	if boss.has_method("gs1_intro_fly_in"):
-		boss.visible = true
-		await boss.gs1_intro_fly_in(from, center, 1.5)
-	else:
-		boss.visible = true
-		boss.global_position = center
 	
-	if boss.has_method("activate_patrol"):
-		boss.activate_patrol(m.minx, m.maxx)
-	elif boss.has_method("activate_following"):
-		boss.activate_following()
+	if current_round == 2:
+		var VISUAL_OFFSET_X := -90.0   
+		center.x += VISUAL_OFFSET_X
+		from  = Vector2(center.x, m.miny - 120.0)  
+		boss_phase_started = true
+		if boss.has_method("gs1_intro_fly_in"):
+			await boss.gs1_intro_fly_in(from, center, 1.6)
+		boss.visible = true
+	else:
+		if boss.has_method("gs1_intro_fly_in"):
+			boss.visible = true
+			await boss.gs1_intro_fly_in(from, center, 1.5)  
+		else:
+			boss.visible = true
+			boss.global_position = center
 
-	boss_phase_started = true
+	if boss.has_method("activate_patrol") and current_round == 3:
+		boss.activate_patrol(m.minx, m.maxx)
+	elif boss.has_method("activate_following") and current_round == 3:
+		boss.activate_following()
 
 	if endless_respawn_boss and (not boss.killed.is_connected(_on_endless_boss_killed)):
 		boss.killed.connect(_on_endless_boss_killed)
@@ -525,7 +597,7 @@ func add_score(points: int) -> void:
 		round1_begin_boss_phase_gs1()
 		return 
 		
-	if not boss_phase_started and score >= 2 and current_round == 2: 
+	if not boss_phase_started and score >= 200 and current_round == 2: 
 		round2_begin_boss_phase_gs1()
 		return 
 		
@@ -753,13 +825,10 @@ func _on_fade_in_finished() -> void:
 	
 	player.set_walkable_area_enabled(true)
 	
-	# Debug viewport and camera info
-	var viewport_size = get_viewport().size
-	var camera = get_viewport().get_camera_2d()
 	var m = _spawn_minmax()
 
 	var center := Vector2((m.minx + m.maxx) * 0.5, 180)
-	var VISUAL_OFFSET_X := -100.0   
+	var VISUAL_OFFSET_X := -90.0   
 	center.x += VISUAL_OFFSET_X
 	var from   := Vector2(center.x, m.miny - 120.0)  
 	boss_phase_started = true

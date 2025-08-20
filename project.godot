@@ -24,6 +24,10 @@ window/size/viewport_height=1080
 
 project/assembly_name="Assignment 2"
 
+[global_group]
+
+Tentacle=""
+
 [input]
 
 ui_dash={

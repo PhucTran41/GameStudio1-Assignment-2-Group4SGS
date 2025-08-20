@@ -1,7 +1,7 @@
 [gd_scene load_steps=17 format=3 uid="uid://cj0qm8kk8kbk1"]
 
 [ext_resource type="Script" uid="uid://i2b0njdbdaj0" path="res://scene/kraken_tentacle.gd" id="1_6yxco"]
-[ext_resource type="Texture2D" uid="uid://d3fn60leu85b8" path="res://PNG/kraken_throw.png" id="1_scpfr"]
+[ext_resource type="Texture2D" uid="uid://d3fn60leu85b8" path="res://PNG/Enemies/kraken_throw.png" id="1_scpfr"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_6yxco"]
 radius = 82.5
