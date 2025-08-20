@@ -39,6 +39,7 @@ var _pet_ok := false
 var bg: ParallaxBackground = null
 var _bg_tween: Tween = null
 var _is_game_over := false 
+var _in_boss_transition := false
 
 signal score_changed(new_score: int)
 
@@ -77,6 +78,10 @@ func _ready() -> void:
 
 func start_game_from_menu(round_index: int) -> void:
 
+	if round_index < 1 or round_index > rounds.size():
+		push_error("Invalid round index: %d" % round_index)
+		return
+
 	if is_instance_valid(uilayer):
 		uilayer.visible = true
 
@@ -93,9 +98,13 @@ func start_game_from_menu(round_index: int) -> void:
 	_adjust_for_round()
 
 func _process(delta: float) -> void:
-	if Input.is_action_just_pressed("pause_game") and !$MainMenu.visible:
-			pause_game()
-			
+	var menu := get_node_or_null("MainMenu")
+	
+	if _in_boss_transition:
+		return
+	if Input.is_action_just_pressed("pause_game") and (menu == null or !menu.visible):
+		pause_game()
+		
 func pause_game() -> void:
 	player.stop_auto_shoot()
 	pause_overlay.visible = true
@@ -190,32 +199,57 @@ func _adjust_for_round() -> void:
 		enemyTimer.start(0.5)
 		
 func _set_walkable_area(round: int) -> void:
-	var walkable_area_path = ""
-	
-	if round == 1:
-		walkable_area_path = "Map1_ParallaxBackground/WalkArea" 
-	elif round == 2:
-		walkable_area_path = "Map2_ParallaxBackground/WalkArea"  
-	elif round == 3:
-		walkable_area_path = "Map3_ParallaxBackground/WalkArea"
-	else:
+	if round_instance == null or !is_instance_valid(round_instance):
+		push_warning("Round instance not ready when setting walkable area")
 		return
 
-	var walkable_area_node = round_instance.get_node(walkable_area_path)
-	if walkable_area_node:
+	if player == null or !is_instance_valid(player):
+		player = get_tree().get_first_node_in_group("Player")
+	if player == null:
+		push_warning("Player not found when setting walkable area")
+		return
+
+	var walkable_area_path := ""
+	match round:
+		1:
+			walkable_area_path = "Map1_ParallaxBackground/WalkArea"
+		2:
+			walkable_area_path = "Map2_ParallaxBackground/WalkArea"
+		3:
+			walkable_area_path = "Map3_ParallaxBackground/WalkArea"
+		_:
+			return 
+
+	if walkable_area_path == "":
+		return
+
+	var walkable_area_node := round_instance.get_node_or_null(walkable_area_path) as Polygon2D
+	if walkable_area_node == null:
+		push_warning("WalkArea node not found at: " + walkable_area_path)
+		return
+
+	player._walk_node = walkable_area_node
+	if player.has_method("set_walkable_area_enabled"):
+		player.set_walkable_area_enabled(true)
+
+
+	# đảm bảo player có field/method tương ứng
+	if "._walk_node" in player:
 		player._walk_node = walkable_area_node
+	if player.has_method("set_walkable_area_enabled"):
 		player.set_walkable_area_enabled(true)
 
 func changing_round():
-	var middle_x = get_viewport().size.x / 2
-	var player_tween = create_tween()
-	var target_y = player.global_position.y - 200  
-	player_tween.set_ease(Tween.EASE_IN_OUT)  
-	player_tween.tween_property(player, "global_position", Vector2(middle_x, target_y), 3.0)
-	player_tween.finished.connect(Callable(self, "_on_player_move_finished"))
-	await player_tween.finished
+	var middle_x = get_viewport().size.x * 0.5
+	var target_y = player.global_position.y - 200.0
+	var tw := create_tween()
+	tw.set_ease(Tween.EASE_IN_OUT)
+	tw.tween_property(player, "global_position", Vector2(middle_x, target_y), 3.0)
+	await tw.finished
+	_on_player_move_finished()
 	
 func _on_player_move_finished() -> void:
+	if current_round > 2: current_round = 2
 	current_round += 1
 	_start_round(current_round)
 	_adjust_for_round() 
@@ -409,25 +443,23 @@ func _on_enemy_died_with_score(points: int) -> void:
 func add_score(points: int) -> void:
 	if _is_game_over: return
 	score += points
-	
 	emit_signal("score_changed", score)	
-	if not boss_phase_started and score >= 10 and current_round == 1: 
+	if not boss_phase_started and score >= 100 and current_round == 1: 
 		round1_begin_boss_phase_gs1()
 		return 
 		
-	if not boss_phase_started and score >= 2 and current_round == 2: 
+	if not boss_phase_started and score >= 200 and current_round == 2: 
 		round2_begin_boss_phase_gs1()
 		return 
 		
-	if not boss_phase_started and score >= 30 and current_round == 3: 
+	if not boss_phase_started and score >= 300 and current_round == 3: 
 		round3_begin_boss_phase_gs1()
 		return
 
 	if boss_phase_started:
 		return
 
-	if score % 20 == 0:
-				
+	if score % 30 == 0:		
 		var available := []
 		
 		if player and player.has_method("has_phoenix_unlocked") and not player.has_phoenix_unlocked():
@@ -451,6 +483,7 @@ func add_score(points: int) -> void:
 
 func round1_begin_boss_phase_gs1() -> void:
 	if _is_game_over: return
+	_in_boss_transition = true
 	enemyTimer.stop()
 	pickupsTimer.stop()
 	await _wait_clear_enemies_gs1()
@@ -470,6 +503,7 @@ func round1_begin_boss_phase_gs1() -> void:
 	
 	boss_phase_started = true
 	await round1_summon_boss_gs1()
+	_in_boss_transition = false
 
 func round1_summon_boss_gs1() -> void:
 	if _is_game_over: return
@@ -492,8 +526,8 @@ func round1_summon_boss_gs1() -> void:
 # =========================================
 
 func round3_begin_boss_phase_gs1() -> void:
-	
 	if _is_game_over: return
+	_in_boss_transition = true
 	enemyTimer.stop()
 	pickupsTimer.stop()
 	await _wait_clear_enemies_gs1()
@@ -505,8 +539,7 @@ func round3_begin_boss_phase_gs1() -> void:
 	player.stop_auto_shoot()
 	var middle_x = (spawn_begin.global_position.x + spawn_end.global_position.x) / 2
 	player_tween.tween_property(player, "global_position", Vector2(middle_x, 900), 3.0)
-	player_tween.finished.connect(Callable(self, "_on_player_movement_finished"))
-		
+	await player_tween.finished 		
 	var momda := round_instance.get_node("Map3_ParallaxBackground/Momda")
 	
 	if momda:
@@ -535,9 +568,9 @@ func round3_begin_boss_phase_gs1() -> void:
 	
 	await tw.finished
 	ann.visible = false
-
-	
 	await round3_summon_boss_gs1()
+	_in_boss_transition = false
+
 
 func _remove_walk_area_nodes() -> void:
 	var found := false
@@ -600,6 +633,7 @@ func round3_summon_boss_gs1() -> void:
 
 func round2_begin_boss_phase_gs1() -> void:
 	if _is_game_over: return
+	_in_boss_transition = true
 	enemyTimer.stop()
 	pickupsTimer.stop()
 	await _wait_clear_enemies_gs1()
@@ -610,7 +644,7 @@ func round2_begin_boss_phase_gs1() -> void:
 	var middle_x = (spawn_begin.global_position.x + spawn_end.global_position.x) / 2
 	player_tween.tween_property(player, "global_position", Vector2(middle_x, 900), 3.0)
 	player_tween.finished.connect(Callable(self, "_on_player_movement_finished"))
-
+	
 func _on_player_movement_finished() -> void:
 
 	var fade_out_tween = create_tween()
@@ -630,6 +664,7 @@ func _on_fade_out_finished() -> void:
 	fade_in_tween.finished.connect(Callable(self, "_on_fade_in_finished"))
 
 func _on_fade_in_finished() -> void:
+	
 	round2_normal_phase.visible = false
 	round2_boss_phase.visible = true
 	
@@ -651,6 +686,7 @@ func _on_fade_in_finished() -> void:
 	if boss.has_method("gs1_intro_fly_in"):
 		await boss.gs1_intro_fly_in(from, center, 1.6)
 	boss.visible = true
+	_in_boss_transition = false
 
 # =========================================
 #               PET FUNCTIONS
@@ -739,13 +775,9 @@ func _on_player_dragonfire_cast(dmg: int, beam_scene: PackedScene, origin: Vecto
 		if not beam_scene: return
 		
 		var beam = beam_scene.instantiate()
-		
-		var p := player.get_parent()       
-		p.add_child(beam)
-		beam.position = p.to_local(origin)   
+		beam.global_position = origin
 		beam.rotation_degrees = 0
 		beam.z_index = 1000
-		
 		if is_instance_valid(laser_container):
 			laser_container.add_child(beam)
 		else:

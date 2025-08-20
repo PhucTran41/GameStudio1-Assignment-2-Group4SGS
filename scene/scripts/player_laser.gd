@@ -29,11 +29,6 @@ func _on_area_entered(area):  # Fixed: _ not *
 		if area.has_method("take_damage"): 
 			area.take_damage()
 		queue_free()
-	
-	elif area.scene_file_path == "res://scene/angel_boss.tscn":
-		area.take_damage(damage) 
-		queue_free()
-	
-	# Hit creep lasers (destroy both projectiles)
+			
 	elif area.scene_file_path.contains("laser") and area != self:
-		queue_free()  # Just destroy the player laser
+		queue_free()  

@@ -56,9 +56,9 @@ var dash_time_left := 0.0
 var dash_cooldown_left := 0.0
 var dash_direction := Vector2.ZERO
 
-var has_phoenix := true
-var has_dragon  := true
-var has_horse   := true
+var has_phoenix := false
+var has_dragon  := false
+var has_horse   := false
 
 var t_phoenix := 0.0
 var t_dragon  := 0.0

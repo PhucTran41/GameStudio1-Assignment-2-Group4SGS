@@ -577,24 +577,23 @@ stream = ExtResource("46_saluk")
 
 [node name="Map1_Creep" type="AudioStreamPlayer" parent="Sound"]
 stream = ExtResource("43_u414g")
-volume_db = -11.143
+volume_db = 1.974
 
 [node name="Map3_Creep" type="AudioStreamPlayer" parent="Sound"]
 stream = ExtResource("43_c6ddg")
-volume_db = -24.762
+volume_db = -16.33
 
 [node name="Map2_Creep" type="AudioStreamPlayer" parent="Sound"]
 stream = ExtResource("43_efr1a")
-volume_db = -12.983
-stream_paused = true
+volume_db = -9.235
 
 [node name="Map2_Boss" type="AudioStreamPlayer" parent="Sound"]
 stream = ExtResource("44_x3x2e")
-volume_db = -17.14
+volume_db = -9.644
 
 [node name="Map3_Boss" type="AudioStreamPlayer" parent="Sound"]
 stream = ExtResource("46_u414g")
-volume_db = -23.653
+volume_db = -3.977
 
 [node name="Health" type="AudioStreamPlayer" parent="Sound"]
 stream = ExtResource("58_sls07")
