@@ -460,7 +460,7 @@ func add_score(points: int) -> void:
 		round1_begin_boss_phase_gs1()
 		return 
 		
-	if not boss_phase_started and score >= 200 and current_round == 2: 
+	if not boss_phase_started and score >= 2 and current_round == 2: 
 		round2_begin_boss_phase_gs1()
 		return 
 		

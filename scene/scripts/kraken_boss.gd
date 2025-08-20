@@ -11,7 +11,7 @@ var movement_speed = 50.0
 var direction = 1
 
 var can_boss_shoot = true
-var boss_shoot_cooldown = 2.5  # Longer cooldown than tentacles
+var boss_shoot_cooldown = 2.5  
 
 func _ready():
 
@@ -35,7 +35,7 @@ func gs1_intro_fly_in(from_pos: Vector2, to_pos: Vector2, duration: float):
 	
 	global_position = from_pos
 	var tw := create_tween()
-	tw.tween_property(self, "global_position", to_pos + visual_offset, duration) \
+	tw.tween_property(self, "global_position", to_pos, duration) \
 		.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 	await tw.finished
 	activate_tentacles()
