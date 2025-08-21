@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://dsv214h2xyhqg" path="res://PNG/Pets+Eggs/Dragon_Egg.png" id="2_ixt7j"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_lcakt"]
-radius = 41.0122
+radius = 37.0135
 
 [node name="dragon" type="Area2D"]
 script = ExtResource("1_ixt7j")
