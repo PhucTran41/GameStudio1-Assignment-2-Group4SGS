@@ -4,8 +4,8 @@ signal killed
 @onready var take_damage_sound = get_node("/root/Game/Sound/Enemydamage")
 @export var water_y: float = 320.0    
 @export var depth: float = 220.0     
-var max_health = 100
-var current_health = 100
+var max_health = 200
+var current_health = 200
 var is_active = false
 var patrol_min_x = 400.0
 var patrol_max_x = 800.0

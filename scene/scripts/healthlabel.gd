@@ -9,6 +9,7 @@ func _ready() -> void:
 
 	if player:
 		player.healthChanged.connect(_on_stats_changed)
+		player.shieldChanged.connect(_on_stats_changed)
 		_on_stats_changed()
 	else:
 		push_warning("HealthLabel: player not found. Check group 'Player'.")

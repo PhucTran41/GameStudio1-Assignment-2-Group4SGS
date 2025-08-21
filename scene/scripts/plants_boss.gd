@@ -7,8 +7,8 @@ signal killed
 # ======================
 const UI_GROUPS := ["FairyUI", "BossSkillUI", "BossUI"]    
 const RUNTIME_GROUPS := ["HealingFairy", "BossProjectile"]   
-var max_health := 100
-var current_health := 100
+var max_health := 200
+var current_health := 200
 var is_active := false
 
 var can_boss_shoot := true

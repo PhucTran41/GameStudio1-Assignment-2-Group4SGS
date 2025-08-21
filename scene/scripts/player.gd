@@ -37,7 +37,7 @@ var _origin_captured := false
 var _origin_pos := Vector2.ZERO
 var _origin_health := 10
 var _origin_max_health := 10
-var _origin_shield := 1
+var _origin_shield := 2
 var _origin_max_shield := 2
 
 var shoot_cd := false
@@ -45,7 +45,7 @@ var auto_shoot_enabled := true
 
 var health      := 10
 var max_health  := 10
-var shield      := 1
+var shield      := 2
 var max_shield  := 2
 
 var power_speed_multiplier: float = 1.0
@@ -88,6 +88,7 @@ var _max_pos: Vector2
 # =======================
 signal killed
 signal healthChanged
+signal shieldChanged
 signal laser_shot(laser_scene: PackedScene, location: Vector2)
 signal laser_shot_ex(laser_scene: PackedScene, location: Vector2, dir: Vector2)
 signal request_spawn_rate_multiplier(mult: float)
@@ -292,6 +293,7 @@ func apply_damage(amount: int) -> void:
 	got_dame.play()
 	if shield > 0:
 		shield -= 1
+		shieldChanged.emit()
 	else:
 		health -= amount
 		healthChanged.emit()
@@ -326,6 +328,8 @@ func heal(amount: int) -> void:
 func add_shield(amount: int) -> void:
 	get_health.play()
 	shield = min(shield + amount, max_shield)
+	shieldChanged.emit()
+	print("shield: ",shield)
 
 func boost_speed(multiplier: float, duration: float) -> void:
 	power_speed_multiplier = multiplier

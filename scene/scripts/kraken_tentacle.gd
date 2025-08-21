@@ -3,8 +3,8 @@ extends Area2D
 signal tentacle_killed
 @export var projectile_scene: PackedScene
 
-var max_health = 30
-var current_health = 30
+var max_health = 80
+var current_health = 80
 var is_active = false
 var can_shoot = true
 var shoot_cooldown = 0.6
