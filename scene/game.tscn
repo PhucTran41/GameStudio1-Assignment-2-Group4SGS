@@ -1,4 +1,4 @@
-[gd_scene load_steps=65 format=3 uid="uid://ckfxl48qvgsnw"]
+[gd_scene load_steps=66 format=3 uid="uid://ckfxl48qvgsnw"]
 
 [ext_resource type="PackedScene" uid="uid://cn23rk5law4nm" path="res://scene/creep/creep.tscn" id="1_80nbo"]
 [ext_resource type="Script" uid="uid://cyk4ij8xb2o5s" path="res://scene/scripts/game.tres.gd" id="1_p1ry8"]
@@ -36,6 +36,7 @@
 [ext_resource type="Texture2D" uid="uid://cxwpp8ygxelda" path="res://PNG/UI/pause.png" id="24_fyii8"]
 [ext_resource type="Script" uid="uid://b4y6jqk8huqyw" path="res://scene/scripts/horse_skill.gd" id="24_yerfe"]
 [ext_resource type="FontFile" uid="uid://bj237srlks2l5" path="res://GrapeSoda.ttf" id="25_gs7ni"]
+[ext_resource type="Script" uid="uid://8olxemegvbhh" path="res://scene/scripts/healthlabel.gd" id="28_hfg0d"]
 [ext_resource type="Texture2D" uid="uid://wtxagct1j7qi" path="res://PNG/KeyBoards/DASHING.png" id="29_lip20"]
 [ext_resource type="Script" uid="uid://cd2ro7jb7fknc" path="res://scene/scripts/dashing.gd" id="30_efr1a"]
 [ext_resource type="Texture2D" uid="uid://dx2noo61t2px2" path="res://PNG/UI/x_button.png" id="38_8bryy"]
@@ -112,6 +113,7 @@ offset_top = -2.0
 offset_right = 1910.0
 offset_bottom = 1097.0
 metadata/_edit_use_anchors_ = true
+metadata/_edit_lock_ = true
 
 [node name="Panel" type="Panel" parent="UILayer"]
 modulate = Color(0, 0, 0, 0.556863)
@@ -121,15 +123,16 @@ offset_left = -3.0
 offset_right = 650.0
 offset_bottom = 1099.0
 metadata/_edit_use_anchors_ = true
+metadata/_edit_lock_ = true
 
 [node name="Shoot" type="Sprite2D" parent="UILayer"]
-position = Vector2(316, 915)
-scale = Vector2(0.55, 0.55)
+position = Vector2(465, 758)
+scale = Vector2(0.327366, 0.339426)
 texture = ExtResource("63_58qvq")
 
 [node name="Controller" type="Sprite2D" parent="UILayer"]
-position = Vector2(318.25, 590)
-scale = Vector2(0.584515, 0.470944)
+position = Vector2(161, 809)
+scale = Vector2(0.291962, 0.265391)
 texture = ExtResource("21_pueyi")
 
 [node name="C-button" type="Sprite2D" parent="UILayer"]
@@ -143,8 +146,8 @@ scale = Vector2(0.635312, 0.502474)
 texture = ExtResource("23_hfg0d")
 
 [node name="Pause" type="Sprite2D" parent="UILayer"]
-position = Vector2(312, 295)
-scale = Vector2(0.55, 0.55)
+position = Vector2(482, 879)
+scale = Vector2(0.333637, 0.338063)
 texture = ExtResource("24_fyii8")
 
 [node name="GameOverScreen" parent="UILayer" instance=ExtResource("9_17rxn")]
@@ -158,20 +161,32 @@ offset_bottom = 2.0
 
 [node name="TextureProgressBar2" type="TextureProgressBar" parent="UILayer"]
 anchors_preset = -1
-anchor_left = -0.0541667
-anchor_top = -0.261111
+anchor_left = -0.0677083
+anchor_top = -0.310185
 anchor_right = -0.0177083
 anchor_bottom = -0.192593
-offset_left = 1370.0
-offset_top = 951.0
-offset_right = 1465.0
-offset_bottom = 1189.0
+offset_left = 1385.0
+offset_top = 955.0
+offset_right = 1480.0
+offset_bottom = 1193.0
 fill_mode = 3
 nine_patch_stretch = true
 texture_under = ExtResource("13_ux4dc")
 texture_progress = ExtResource("14_ux4dc")
 script = ExtResource("12_81276")
 metadata/_edit_use_anchors_ = true
+
+[node name="Label" type="Label" parent="UILayer/TextureProgressBar2"]
+layout_mode = 0
+offset_left = 22.0
+offset_top = -82.0
+offset_right = 161.0
+offset_bottom = -31.0
+theme_override_fonts/font = ExtResource("25_gs7ni")
+theme_override_font_sizes/font_size = 40
+text = "HP: "
+vertical_alignment = 1
+script = ExtResource("28_hfg0d")
 
 [node name="DragonSkill" type="TextureButton" parent="UILayer"]
 anchors_preset = -1

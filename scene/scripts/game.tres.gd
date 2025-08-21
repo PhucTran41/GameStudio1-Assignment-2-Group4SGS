@@ -635,7 +635,7 @@ func add_score(points: int) -> void:
 		_update_endless_spawn_rate()
 		return 
 		
-	if not boss_phase_started and score >= 1 and current_round == 1: 
+	if not boss_phase_started and score >= 10 and current_round == 1: 
 		round1_begin_boss_phase_gs1()
 		return 
 		
@@ -650,7 +650,7 @@ func add_score(points: int) -> void:
 	if boss_phase_started:
 		return
 
-	if score % 30 == 0:		
+	if score % 2 == 0:		
 		var available := []
 		
 		if player and player.has_method("has_phoenix_unlocked") and not player.has_phoenix_unlocked():

@@ -99,10 +99,22 @@ func _on_body_entered(body):
 func take_damage(damage):
 	take_damage_sound.play()
 	current_health -= damage
+	print("Kraken Boss Health: ", current_health)
+	
+	# Flash damage effect
+	flash_damage()
 	
 	if current_health == 0:
 		die()
 
+func flash_damage():
+	if $AnimatedSprite2D:
+		var original_modulate = $AnimatedSprite2D.modulate
+		$AnimatedSprite2D.modulate = Color.RED
+		
+		var tween = create_tween()
+		tween.tween_property($AnimatedSprite2D, "modulate", original_modulate, 0.2)
+		
 func die():
 	is_active = false
 	can_boss_shoot = false

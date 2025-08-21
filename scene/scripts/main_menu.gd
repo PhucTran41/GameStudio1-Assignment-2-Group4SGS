@@ -8,6 +8,7 @@ extends Control
 @onready var btn_r1: Button = $Round_chosen/Round1_button
 @onready var btn_r2: Button = $Round_chosen/Round2_button
 @onready var btn_r3: Button = $Round_chosen/Round3_button
+@onready var back: Button = $Round_chosen/Back
 @onready var main_panel: Control = $MainContainer
 @onready var btn_new: Button = $MainContainer/Newgame
 @onready var btn_choose: Button = $MainContainer/Chooseround
@@ -48,6 +49,10 @@ func _ready() -> void:
 	btn_r2.pressed.connect(func(): _start_game(2, true))
 	btn_r3.pressed.connect(func(): _start_game(3, true))
 	
+	back.pressed.connect(func():
+		_hide_round()
+		_show_main()
+	)
 	if game and game.has_signal("game_over"):
 		game.game_over.connect(func(_final:int):
 			if is_instance_valid(scoreboard) and scoreboard.has_method("refresh_scores"):

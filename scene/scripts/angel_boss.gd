@@ -327,6 +327,7 @@ func teleport_to_player():
 		
 func take_damage(amount: int):
 	take_damage_sound.play()
+	flash_damage()
 	if current_health <= 0:
 		boss_died()
 		return
@@ -345,6 +346,14 @@ func take_damage(amount: int):
 	
 	if current_health <= 0:
 		boss_died()
+
+func flash_damage():
+	if $AnimatedSprite2D:
+		var original_modulate = $AnimatedSprite2D.modulate
+		$AnimatedSprite2D.modulate = Color.RED
+		
+		var tween = create_tween()
+		tween.tween_property($AnimatedSprite2D, "modulate", original_modulate, 0.2)
 
 func trigger_phase_transition():
 	current_phase = BossPhase.TRANSITION
