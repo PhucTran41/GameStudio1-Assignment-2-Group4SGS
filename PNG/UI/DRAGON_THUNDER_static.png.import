@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bx314k7vgur5"
-path="res://.godot/imported/Uni_Egg.png-2c4dab910ad34a14becc2de8fa6e85cd.ctex"
+uid="uid://b8tv0ocxrely7"
+path="res://.godot/imported/DRAGON_THUNDER_static.png-fb72e619391be8d6a39176633f6a707e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://PNG/Pets+Eggs/Uni_Egg.png"
-dest_files=["res://.godot/imported/Uni_Egg.png-2c4dab910ad34a14becc2de8fa6e85cd.ctex"]
+source_file="res://PNG/UI/DRAGON_THUNDER_static.png"
+dest_files=["res://.godot/imported/DRAGON_THUNDER_static.png-fb72e619391be8d6a39176633f6a707e.ctex"]
 
 [params]
 

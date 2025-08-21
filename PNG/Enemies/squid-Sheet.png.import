@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dm31f5gvxmaae"
-path="res://.godot/imported/Map3_Creep4.png-5cba0ea0d1651b0e7f774cad717d0e82.ctex"
+uid="uid://dy4gkmf47tnjq"
+path="res://.godot/imported/squid-Sheet.png-c25874dd044f2d4c30231897892ed04e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://PNG/Enemies/Map3_Creep4.png"
-dest_files=["res://.godot/imported/Map3_Creep4.png-5cba0ea0d1651b0e7f774cad717d0e82.ctex"]
+source_file="res://PNG/Enemies/squid-Sheet.png"
+dest_files=["res://.godot/imported/squid-Sheet.png-c25874dd044f2d4c30231897892ed04e.ctex"]
 
 [params]
 

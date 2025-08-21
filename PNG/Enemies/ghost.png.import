@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://chwr3px0eo6cq"
-path="res://.godot/imported/double_shoot.png-7afc554d744f36471c924463a8145889.ctex"
+uid="uid://dhe37gwfhoyx4"
+path="res://.godot/imported/ghost.png-ea6a1763003278899df51bac4ddbb301.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://PNG/Enemies/double_shoot.png"
-dest_files=["res://.godot/imported/double_shoot.png-7afc554d744f36471c924463a8145889.ctex"]
+source_file="res://PNG/Enemies/ghost.png"
+dest_files=["res://.godot/imported/ghost.png-ea6a1763003278899df51bac4ddbb301.ctex"]
 
 [params]
 

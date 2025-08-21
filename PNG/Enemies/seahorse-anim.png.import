@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ctnfuaomoy1cy"
-path="res://.godot/imported/single_shoot.png-ce634dd3dae64d948418e6b9cf39da25.ctex"
+uid="uid://bcrobyph5rlwc"
+path="res://.godot/imported/seahorse-anim.png-5ea0cd7575e7aa2791b2520ee346129d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://PNG/Enemies/single_shoot.png"
-dest_files=["res://.godot/imported/single_shoot.png-ce634dd3dae64d948418e6b9cf39da25.ctex"]
+source_file="res://PNG/Enemies/seahorse-anim.png"
+dest_files=["res://.godot/imported/seahorse-anim.png-5ea0cd7575e7aa2791b2520ee346129d.ctex"]
 
 [params]
 

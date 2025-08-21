@@ -1,12 +1,12 @@
-[gd_scene load_steps=15 format=3 uid="uid://c7vyqwcs86pm5"]
+[gd_scene load_steps=31 format=3 uid="uid://c7vyqwcs86pm5"]
 
 [ext_resource type="Script" uid="uid://djbxpxy5yjvg4" path="res://scene/scripts/creep_2.tres.gd" id="2_hosf4"]
 [ext_resource type="Texture2D" uid="uid://fq2j5enobdhb" path="res://PNG/Enemies/snowpea_clone.png" id="2_sooby"]
-[ext_resource type="Texture2D" uid="uid://chwr3px0eo6cq" path="res://PNG/Enemies/double_shoot.png" id="3_wlw5k"]
-[ext_resource type="Texture2D" uid="uid://dm31f5gvxmaae" path="res://PNG/Enemies/Map3_Creep4.png" id="4_sooby"]
+[ext_resource type="Texture2D" uid="uid://bcrobyph5rlwc" path="res://PNG/Enemies/seahorse-anim.png" id="3_sooby"]
+[ext_resource type="Texture2D" uid="uid://nint5xxms512" path="res://PNG/Enemies/cloud-cat.png" id="4_sooby"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_wmkwl"]
-radius = 46.1736
+radius = 48.0416
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_erxel"]
 atlas = ExtResource("2_sooby")
@@ -39,6 +39,70 @@ region = Rect2(1920, 0, 320, 320)
 [sub_resource type="AtlasTexture" id="AtlasTexture_a4w3r"]
 atlas = ExtResource("2_sooby")
 region = Rect2(2240, 0, 320, 320)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_id3vw"]
+atlas = ExtResource("3_sooby")
+region = Rect2(0, 0, 320, 460)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i1680"]
+atlas = ExtResource("3_sooby")
+region = Rect2(320, 0, 320, 460)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tf330"]
+atlas = ExtResource("3_sooby")
+region = Rect2(640, 0, 320, 460)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n0v06"]
+atlas = ExtResource("3_sooby")
+region = Rect2(960, 0, 320, 460)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j3npn"]
+atlas = ExtResource("3_sooby")
+region = Rect2(1280, 0, 320, 460)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ioi65"]
+atlas = ExtResource("3_sooby")
+region = Rect2(1600, 0, 320, 460)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_42nt8"]
+atlas = ExtResource("3_sooby")
+region = Rect2(1920, 0, 320, 460)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ebxx8"]
+atlas = ExtResource("3_sooby")
+region = Rect2(2240, 0, 320, 460)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8dogg"]
+atlas = ExtResource("4_sooby")
+region = Rect2(0, 0, 320, 460)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6sau2"]
+atlas = ExtResource("4_sooby")
+region = Rect2(320, 0, 320, 460)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6tclw"]
+atlas = ExtResource("4_sooby")
+region = Rect2(640, 0, 320, 460)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aovid"]
+atlas = ExtResource("4_sooby")
+region = Rect2(960, 0, 320, 460)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iqjdc"]
+atlas = ExtResource("4_sooby")
+region = Rect2(1280, 0, 320, 460)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_20n6g"]
+atlas = ExtResource("4_sooby")
+region = Rect2(1600, 0, 320, 460)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d511e"]
+atlas = ExtResource("4_sooby")
+region = Rect2(1920, 0, 320, 460)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xbdnk"]
+atlas = ExtResource("4_sooby")
+region = Rect2(2240, 0, 320, 460)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_wlw5k"]
 animations = [{
@@ -73,7 +137,28 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("3_wlw5k")
+"texture": SubResource("AtlasTexture_id3vw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i1680")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tf330")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n0v06")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j3npn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ioi65")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_42nt8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ebxx8")
 }],
 "loop": true,
 "name": &"round_2",
@@ -81,7 +166,28 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("4_sooby")
+"texture": SubResource("AtlasTexture_8dogg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6sau2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6tclw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_aovid")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iqjdc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_20n6g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d511e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xbdnk")
 }],
 "loop": true,
 "name": &"round_3",
@@ -105,10 +211,10 @@ position = Vector2(1, -35)
 position = Vector2(1, 37)
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
-position = Vector2(1, 14)
-scale = Vector2(0.4, 0.4)
+position = Vector2(3, 15)
+scale = Vector2(0.3, 0.3)
 sprite_frames = SubResource("SpriteFrames_wlw5k")
-animation = &"round_1"
+animation = &"round_3"
 
 [connection signal="area_entered" from="." to="." method="_on_area_entered"]
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b40kh80rtad2w"
-path="res://.godot/imported/creep3_rouund2.png-824297f4b990059f24abb54fb41a0536.ctex"
+uid="uid://bhkqn1wlu24qy"
+path="res://.godot/imported/DRAGON_THUNDER.png-27847a20adad1def904e0299805e614b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://PNG/Enemies/creep3_rouund2.png"
-dest_files=["res://.godot/imported/creep3_rouund2.png-824297f4b990059f24abb54fb41a0536.ctex"]
+source_file="res://PNG/UI/DRAGON_THUNDER.png"
+dest_files=["res://.godot/imported/DRAGON_THUNDER.png-27847a20adad1def904e0299805e614b.ctex"]
 
 [params]
 

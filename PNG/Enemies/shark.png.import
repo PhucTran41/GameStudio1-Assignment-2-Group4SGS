@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bbjh7esf45kqo"
-path="res://.godot/imported/shooter.png-c60d5223a2307c511ed0a04e03f712f3.ctex"
+uid="uid://c7dtx8hp0xiij"
+path="res://.godot/imported/shark.png-4f94710f22301791f123aea517fcd4f4.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://PNG/Enemies/shooter.png"
-dest_files=["res://.godot/imported/shooter.png-c60d5223a2307c511ed0a04e03f712f3.ctex"]
+source_file="res://PNG/Enemies/shark.png"
+dest_files=["res://.godot/imported/shark.png-4f94710f22301791f123aea517fcd4f4.ctex"]
 
 [params]
 
