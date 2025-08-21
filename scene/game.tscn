@@ -35,7 +35,7 @@
 [ext_resource type="Texture2D" uid="uid://cxwpp8ygxelda" path="res://PNG/UI/pause.png" id="24_fyii8"]
 [ext_resource type="Script" uid="uid://b4y6jqk8huqyw" path="res://scene/scripts/horse_skill.gd" id="24_yerfe"]
 [ext_resource type="FontFile" uid="uid://bj237srlks2l5" path="res://GrapeSoda.ttf" id="25_gs7ni"]
-[ext_resource type="Script" uid="uid://8olxemegvbhh" path="res://scene/scripts/healthlabel.gd" id="28_hfg0d"]
+[ext_resource type="Script" path="res://scene/scripts/healthlabel.gd" id="28_hfg0d"]
 [ext_resource type="Texture2D" uid="uid://wtxagct1j7qi" path="res://PNG/KeyBoards/DASHING.png" id="29_lip20"]
 [ext_resource type="Script" uid="uid://cd2ro7jb7fknc" path="res://scene/scripts/dashing.gd" id="30_efr1a"]
 [ext_resource type="Texture2D" uid="uid://dx2noo61t2px2" path="res://PNG/UI/x_button.png" id="38_8bryy"]
@@ -63,7 +63,7 @@
 [ext_resource type="AudioStream" uid="uid://dm5cnau86o0ao" path="res://Sound/health.mp3" id="58_sls07"]
 [ext_resource type="AudioStream" uid="uid://dj6tc8p5n5tsl" path="res://Sound/fire-magic-1-378636.mp3" id="60_h1f1y"]
 [ext_resource type="Texture2D" uid="uid://rk3xwnory0xp" path="res://PNG/UI/shoot.png" id="63_58qvq"]
-[ext_resource type="Script" uid="uid://dq7i8ulck3hat" path="res://scene/scripts/victory.gd" id="66_3kcd2"]
+[ext_resource type="Script" path="res://scene/scripts/victory.gd" id="66_3kcd2"]
 [ext_resource type="Texture2D" uid="uid://d1cmlmgtbxe1c" path="res://PNG/toilanguoichienthang.png" id="66_8bryy"]
 [ext_resource type="AudioStream" uid="uid://cbaprh3hsyb3k" path="res://Sound/ssvid.net--Persona-4-Golden-Main-Menu-4K-60FPS-PC.mp3" id="66_fyii8"]
 

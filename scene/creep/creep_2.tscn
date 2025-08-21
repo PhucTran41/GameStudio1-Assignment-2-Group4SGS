@@ -1,18 +1,71 @@
-[gd_scene load_steps=7 format=3 uid="uid://c7vyqwcs86pm5"]
+[gd_scene load_steps=15 format=3 uid="uid://c7vyqwcs86pm5"]
 
 [ext_resource type="Script" uid="uid://djbxpxy5yjvg4" path="res://scene/scripts/creep_2.tres.gd" id="2_hosf4"]
-[ext_resource type="Texture2D" uid="uid://b2sk4ydnfqb4y" path="res://PNG/Enemies/double_shooter.png" id="2_x2cvb"]
+[ext_resource type="Texture2D" uid="uid://fq2j5enobdhb" path="res://PNG/Enemies/snowpea_clone.png" id="2_sooby"]
 [ext_resource type="Texture2D" uid="uid://chwr3px0eo6cq" path="res://PNG/Enemies/double_shoot.png" id="3_wlw5k"]
 [ext_resource type="Texture2D" uid="uid://dm31f5gvxmaae" path="res://PNG/Enemies/Map3_Creep4.png" id="4_sooby"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_wmkwl"]
-radius = 33.9559
+radius = 46.1736
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_erxel"]
+atlas = ExtResource("2_sooby")
+region = Rect2(0, 0, 320, 320)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_egn25"]
+atlas = ExtResource("2_sooby")
+region = Rect2(320, 0, 320, 320)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xeihp"]
+atlas = ExtResource("2_sooby")
+region = Rect2(640, 0, 320, 320)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2vdr5"]
+atlas = ExtResource("2_sooby")
+region = Rect2(960, 0, 320, 320)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o1hgt"]
+atlas = ExtResource("2_sooby")
+region = Rect2(1280, 0, 320, 320)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jr2wq"]
+atlas = ExtResource("2_sooby")
+region = Rect2(1600, 0, 320, 320)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bah8s"]
+atlas = ExtResource("2_sooby")
+region = Rect2(1920, 0, 320, 320)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a4w3r"]
+atlas = ExtResource("2_sooby")
+region = Rect2(2240, 0, 320, 320)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_wlw5k"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("2_x2cvb")
+"texture": SubResource("AtlasTexture_erxel")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_egn25")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xeihp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2vdr5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o1hgt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jr2wq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bah8s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a4w3r")
 }],
 "loop": true,
 "name": &"round_1",
@@ -52,10 +105,10 @@ position = Vector2(1, -35)
 position = Vector2(1, 37)
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
-position = Vector2(1, 3)
-scale = Vector2(0.27, 0.219)
+position = Vector2(1, 14)
+scale = Vector2(0.4, 0.4)
 sprite_frames = SubResource("SpriteFrames_wlw5k")
-animation = &"round_3"
+animation = &"round_1"
 
 [connection signal="area_entered" from="." to="." method="_on_area_entered"]
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

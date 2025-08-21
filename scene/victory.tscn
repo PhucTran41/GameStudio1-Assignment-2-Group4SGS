@@ -1,6 +1,6 @@
-[gd_scene load_steps=2 format=3 uid="uid://bq03ray4u7un2"]
+[gd_scene load_steps=2 format=3 uid="uid://dr5kona3tp2cw"]
 
-[ext_resource type="Script" uid="uid://dq7i8ulck3hat" path="res://scene/scripts/victory.gd" id="1_qf7ln"]
+[ext_resource type="Script" path="res://scene/scripts/victory.gd" id="1_qf7ln"]
 
 [node name="Victory" type="Control"]
 layout_mode = 3
