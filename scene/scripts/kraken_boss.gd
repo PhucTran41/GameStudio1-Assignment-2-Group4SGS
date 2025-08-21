@@ -99,7 +99,6 @@ func _on_body_entered(body):
 func take_damage(damage):
 	take_damage_sound.play()
 	current_health -= damage
-	print("Kraken Boss Health: ", current_health)
 	
 	if current_health == 0:
 		die()
