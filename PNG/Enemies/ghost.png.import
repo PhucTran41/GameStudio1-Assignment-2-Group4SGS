@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://daguq7o3l5xl8"
-path="res://.godot/imported/Map3_Creep1.png-f68436a634e4df0ae38e5a6fe9c64e02.ctex"
+uid="uid://dhe37gwfhoyx4"
+path="res://.godot/imported/ghost.png-ea6a1763003278899df51bac4ddbb301.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://PNG/Enemies/Map3_Creep1.png"
-dest_files=["res://.godot/imported/Map3_Creep1.png-f68436a634e4df0ae38e5a6fe9c64e02.ctex"]
+source_file="res://PNG/Enemies/ghost.png"
+dest_files=["res://.godot/imported/ghost.png-ea6a1763003278899df51bac4ddbb301.ctex"]
 
 [params]
 

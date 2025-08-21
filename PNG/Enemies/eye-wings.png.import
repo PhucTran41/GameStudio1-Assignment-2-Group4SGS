@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dcedf7cp870eq"
-path="res://.godot/imported/Map3_Creep2.png-2893eb09a1c46160c8e27c0d53f2c5fa.ctex"
+uid="uid://dlyhux00h43e1"
+path="res://.godot/imported/eye-wings.png-0d9a97c09f972118883d8be53d9b2deb.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://PNG/Enemies/Map3_Creep2.png"
-dest_files=["res://.godot/imported/Map3_Creep2.png-2893eb09a1c46160c8e27c0d53f2c5fa.ctex"]
+source_file="res://PNG/Enemies/eye-wings.png"
+dest_files=["res://.godot/imported/eye-wings.png-0d9a97c09f972118883d8be53d9b2deb.ctex"]
 
 [params]
 

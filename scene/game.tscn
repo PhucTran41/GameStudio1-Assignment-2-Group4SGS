@@ -63,7 +63,7 @@
 [ext_resource type="AudioStream" uid="uid://dm5cnau86o0ao" path="res://Sound/health.mp3" id="58_sls07"]
 [ext_resource type="AudioStream" uid="uid://dj6tc8p5n5tsl" path="res://Sound/fire-magic-1-378636.mp3" id="60_h1f1y"]
 [ext_resource type="Texture2D" uid="uid://rk3xwnory0xp" path="res://PNG/UI/shoot.png" id="63_58qvq"]
-[ext_resource type="Script" uid="uid://dq7i8ulck3hat" path="res://scene/scripts/victory.gd" id="66_3kcd2"]
+[ext_resource type="Script" path="res://scene/scripts/victory.gd" id="66_3kcd2"]
 [ext_resource type="Texture2D" uid="uid://d1cmlmgtbxe1c" path="res://PNG/toilanguoichienthang.png" id="66_8bryy"]
 [ext_resource type="AudioStream" uid="uid://cbaprh3hsyb3k" path="res://Sound/ssvid.net--Persona-4-Golden-Main-Menu-4K-60FPS-PC.mp3" id="66_fyii8"]
 
