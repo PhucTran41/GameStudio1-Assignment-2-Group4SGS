@@ -36,7 +36,7 @@
 [ext_resource type="Texture2D" uid="uid://cxwpp8ygxelda" path="res://PNG/UI/pause.png" id="24_fyii8"]
 [ext_resource type="Script" uid="uid://b4y6jqk8huqyw" path="res://scene/scripts/horse_skill.gd" id="24_yerfe"]
 [ext_resource type="FontFile" uid="uid://bj237srlks2l5" path="res://GrapeSoda.ttf" id="25_gs7ni"]
-[ext_resource type="Script" path="res://scene/scripts/healthlabel.gd" id="28_hfg0d"]
+[ext_resource type="Script" uid="uid://8olxemegvbhh" path="res://scene/scripts/healthlabel.gd" id="28_hfg0d"]
 [ext_resource type="Texture2D" uid="uid://wtxagct1j7qi" path="res://PNG/KeyBoards/DASHING.png" id="29_lip20"]
 [ext_resource type="Script" uid="uid://cd2ro7jb7fknc" path="res://scene/scripts/dashing.gd" id="30_efr1a"]
 [ext_resource type="Texture2D" uid="uid://dx2noo61t2px2" path="res://PNG/UI/x_button.png" id="38_8bryy"]

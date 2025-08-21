@@ -367,7 +367,7 @@ func on_boss_round_killed():
 		
 	$"Sound/Game-level-complete".play()	
 	
-	if current_round == 1:
+	if current_round == 3:
 				
 		if enemyTimer: enemyTimer.stop()
 		if pickupsTimer: pickupsTimer.stop()
@@ -687,11 +687,11 @@ func add_score(points: int) -> void:
 		_update_endless_spawn_rate()
 		return 
 		
-	if not boss_phase_started and score >= 1 and current_round == 1: 
+	if not boss_phase_started and score >= 100 and current_round == 1: 
 		round1_begin_boss_phase_gs1()
 		return 
 		
-	if not boss_phase_started and score >= 101 and current_round == 2: 
+	if not boss_phase_started and score >= 300 and current_round == 2: 
 		round2_begin_boss_phase_gs1()
 		return 
 		

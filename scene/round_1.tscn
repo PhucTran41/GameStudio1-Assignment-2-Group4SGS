@@ -739,6 +739,7 @@ motion_mirroring = Vector2(0, 960)
 position = Vector2(-302.75, 558.25)
 scale = Vector2(0.430403, 0.448084)
 sprite_frames = SubResource("SpriteFrames_384nf")
+autoplay = "default"
 frame_progress = 0.243232
 speed_scale = 1.5
 
@@ -747,8 +748,8 @@ position = Vector2(1244, -10)
 motion_mirroring = Vector2(0, 800)
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Map1_ParallaxBackground/Map_ParallaxLayerPurple3"]
-position = Vector2(-294.5, 550)
-scale = Vector2(0.432967, 0.446642)
+position = Vector2(-297, 550)
+scale = Vector2(0.429304, 0.446642)
 sprite_frames = SubResource("SpriteFrames_36jmw")
 autoplay = "default"
 frame_progress = 0.683271
@@ -769,6 +770,7 @@ text = "Round 2
 "
 
 [node name="Round2_button" type="Button" parent="Round2_button"]
+layout_mode = 0
 size_flags_vertical = 3
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 30
@@ -784,6 +786,7 @@ text = "Round 2
 "
 
 [node name="Round2_button" type="Button" parent="Round2_button/Round2_button"]
+layout_mode = 0
 size_flags_vertical = 3
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 30
