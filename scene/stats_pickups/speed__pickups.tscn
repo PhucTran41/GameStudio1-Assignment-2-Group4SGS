@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://xutgww8aseku" path="res://PNG/Powerup_Asset/speed-pick.png" id="2_6htrr"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_lcakt"]
-radius = 21.0238
+radius = 32.0156
 
 [node name="speed_pickups" type="Area2D"]
 script = ExtResource("1_8xcrw")
@@ -16,11 +16,11 @@ scale = Vector2(1.1, 1.2)
 [node name="Sprite2D" type="Sprite2D" parent="."]
 y_sort_enabled = true
 position = Vector2(-0.999999, 0)
-scale = Vector2(0.392183, 0.425519)
+scale = Vector2(0.4, 0.4)
 texture = ExtResource("2_6htrr")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(0, 2)
+position = Vector2(0, 5)
 shape = SubResource("CircleShape2D_lcakt")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

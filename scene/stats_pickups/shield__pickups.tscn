@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://3y4hqqgbhico" path="res://PNG/Powerup_Asset/shield-pick.png" id="2_chxys"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_lcakt"]
-radius = 23.0217
+radius = 32.0624
 
 [node name="shield_pickups" type="Area2D"]
 script = ExtResource("1_gmcjb")
@@ -16,11 +16,11 @@ scale = Vector2(0.925, 0.9625)
 [node name="Sprite2D" type="Sprite2D" parent="."]
 y_sort_enabled = true
 position = Vector2(-4.76837e-07, 0.999999)
-scale = Vector2(0.151229, 0.163602)
+scale = Vector2(0.4, 0.4)
 texture = ExtResource("2_chxys")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(0, 1)
+position = Vector2(0, 2)
 shape = SubResource("CircleShape2D_lcakt")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

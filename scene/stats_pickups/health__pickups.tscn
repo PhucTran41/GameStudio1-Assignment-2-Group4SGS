@@ -3,9 +3,8 @@
 [ext_resource type="Script" uid="uid://cy1uwhcqtrafp" path="res://scene/scripts/health__pickups.gd" id="1_lcakt"]
 [ext_resource type="Texture2D" uid="uid://eww2sghvyr4c" path="res://PNG/Powerup_Asset/health-pick.png" id="2_uf1bv"]
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_guax8"]
-radius = 23.0
-height = 50.0
+[sub_resource type="CircleShape2D" id="CircleShape2D_uf1bv"]
+radius = 33.0606
 
 [node name="Health_ pickups" type="Area2D"]
 script = ExtResource("1_lcakt")
@@ -17,11 +16,12 @@ scale = Vector2(0.65, 1)
 [node name="Sprite2D" type="Sprite2D" parent="."]
 y_sort_enabled = true
 position = Vector2(1, -1)
-scale = Vector2(0.148856, 0.156057)
+scale = Vector2(0.4, 0.4)
 texture = ExtResource("2_uf1bv")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-shape = SubResource("CapsuleShape2D_guax8")
+position = Vector2(1, 3)
+shape = SubResource("CircleShape2D_uf1bv")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="screen_exited" from="VisibleOnScreenEnabler2D" to="." method="_on_visible_on_screen_enabler_2d_screen_exited"]
