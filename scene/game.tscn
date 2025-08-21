@@ -453,7 +453,6 @@ script = ExtResource("45_gs7ni")
 metadata/_edit_use_anchors_ = true
 
 [node name="PauseOverlay" type="ColorRect" parent="UILayer"]
-visible = false
 anchors_preset = -1
 anchor_left = 0.335438
 anchor_right = 0.335438

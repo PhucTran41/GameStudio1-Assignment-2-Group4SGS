@@ -62,4 +62,5 @@ func _show_toast(text: String, hold := 1.4) -> void:
 
 
 func _on_visible_on_screen_enabler_2d_screen_exited() -> void:
-	queue_free() # Replace with function body.
+	if _picked and !player:
+		queue_free() 

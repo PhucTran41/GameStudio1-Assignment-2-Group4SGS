@@ -25,6 +25,7 @@ func _physics_process(delta: float) -> void:
 func _on_body_entered(body: Node2D) -> void:
 	if _picked or body != player:
 		return
+		
 	_picked = true
 
 	set_deferred("monitoring", false)
@@ -40,7 +41,6 @@ func _on_body_entered(body: Node2D) -> void:
 	var title = "Pick up the %s?" % display_name
 	var desc  = "GOOD: %s\nBAD: %s\nActivate now?" % [good_text, bad_text]
 	var ok: bool = await game.ask_pick_pet(title, desc, true)
-
 	if ok:
 		player.grant_power(kind)
 		_show_toast("Obtained %s!" % display_name)
@@ -62,4 +62,5 @@ func _show_toast(text: String, hold := 1.4) -> void:
 
 
 func _on_visible_on_screen_enabler_2d_screen_exited() -> void:
-	queue_free() # Replace with function body.
+	if _picked and !player:
+		queue_free() 
