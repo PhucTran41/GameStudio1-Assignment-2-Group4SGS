@@ -702,7 +702,7 @@ func add_score(points: int) -> void:
 	if boss_phase_started:
 		return
 
-	if score % 2 == 0:		
+	if score % 30 == 0:		
 		var available := []
 		
 		if player and player.has_method("has_phoenix_unlocked") and not player.has_phoenix_unlocked():
