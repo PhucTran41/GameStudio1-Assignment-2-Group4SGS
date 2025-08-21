@@ -1,8 +1,8 @@
-[gd_scene load_steps=99 format=3 uid="uid://caxd3j1nu1o3v"]
+[gd_scene load_steps=103 format=3 uid="uid://caxd3j1nu1o3v"]
 
 [ext_resource type="Script" uid="uid://b3xsx7si82h08" path="res://scene/scripts/Round1.gd" id="1_a1764"]
 [ext_resource type="Script" uid="uid://c3bmyym2uhj3u" path="res://scene/scripts/plants_boss.gd" id="2_a1764"]
-[ext_resource type="Texture2D" uid="uid://c87rjhondrv1p" path="res://PNG/chomper_idle.png" id="2_nnnpm"]
+[ext_resource type="Texture2D" uid="uid://c87rjhondrv1p" path="res://PNG/Enemies/chomper_idle.png" id="2_nnnpm"]
 [ext_resource type="PackedScene" uid="uid://bwat602qxupe8" path="res://scene/peashooter.tscn" id="3_nnnpm"]
 [ext_resource type="PackedScene" uid="uid://chy5h8fi4iamf" path="res://scene/ice_shooter.tscn" id="4_dqlci"]
 [ext_resource type="PackedScene" uid="uid://ceyyyv52rggqq" path="res://scene/sunflower.tscn" id="5_qxf3l"]
@@ -634,6 +634,42 @@ animations = [{
 "speed": 8.0
 }]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gxfmm"]
+bg_color = Color(1, 1, 0.478431, 0.552941)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+shadow_size = 5
+shadow_offset = Vector2(0, 3.41)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rtirv"]
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+shadow_size = 5
+shadow_offset = Vector2(0, 3.41)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4g7kb"]
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+shadow_size = 5
+shadow_offset = Vector2(0, 3.41)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_u12wr"]
+bg_color = Color(1, 1, 0.65098, 0.584314)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+shadow_size = 5
+shadow_offset = Vector2(0, 3.41)
+
 [node name="Round1" type="Node2D"]
 
 [node name="Boss" type="Area2D" parent="."]
@@ -716,3 +752,48 @@ scale = Vector2(0.432967, 0.446642)
 sprite_frames = SubResource("SpriteFrames_36jmw")
 autoplay = "default"
 frame_progress = 0.683271
+
+[node name="Round2_button" type="Button" parent="."]
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 30
+theme_override_styles/focus = SubResource("StyleBoxFlat_gxfmm")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxFlat_rtirv")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_4g7kb")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxFlat_4g7kb")
+theme_override_styles/hover = SubResource("StyleBoxFlat_gxfmm")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxFlat_4g7kb")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_u12wr")
+theme_override_styles/normal = SubResource("StyleBoxFlat_4g7kb")
+text = "Round 2
+"
+
+[node name="Round2_button" type="Button" parent="Round2_button"]
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 30
+theme_override_styles/focus = SubResource("StyleBoxFlat_gxfmm")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxFlat_rtirv")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_4g7kb")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxFlat_4g7kb")
+theme_override_styles/hover = SubResource("StyleBoxFlat_gxfmm")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxFlat_4g7kb")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_u12wr")
+theme_override_styles/normal = SubResource("StyleBoxFlat_4g7kb")
+text = "Round 2
+"
+
+[node name="Round2_button" type="Button" parent="Round2_button/Round2_button"]
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 30
+theme_override_styles/focus = SubResource("StyleBoxFlat_gxfmm")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxFlat_rtirv")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_4g7kb")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxFlat_4g7kb")
+theme_override_styles/hover = SubResource("StyleBoxFlat_gxfmm")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxFlat_4g7kb")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_u12wr")
+theme_override_styles/normal = SubResource("StyleBoxFlat_4g7kb")
+text = "Round 2
+"

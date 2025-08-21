@@ -248,7 +248,7 @@ func _use_pet_form(which: Pet) -> void:
 # =======================
 
 func stop_auto_shoot() -> void:
-	auto_shoot_enabled = !auto_shoot_enabled
+	auto_shoot_enabled = false
 	
 func start_auto_shoot() -> void:
 	if auto_shoot_enabled and !shoot_cd:

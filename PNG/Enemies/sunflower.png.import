@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cekqcl6abyavy"
-path="res://.godot/imported/iceshooter_idle.png-19e1c6ebe907760a696a7ad6ff736795.ctex"
+uid="uid://b1gb4x14i5r0g"
+path="res://.godot/imported/sunflower.png-b1c35bdbb14ab6e62e70b91f62822bff.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://PNG/iceshooter_idle.png"
-dest_files=["res://.godot/imported/iceshooter_idle.png-19e1c6ebe907760a696a7ad6ff736795.ctex"]
+source_file="res://PNG/Enemies/sunflower.png"
+dest_files=["res://.godot/imported/sunflower.png-b1c35bdbb14ab6e62e70b91f62822bff.ctex"]
 
 [params]
 

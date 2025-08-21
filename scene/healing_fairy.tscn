@@ -1,6 +1,6 @@
 [gd_scene load_steps=11 format=3 uid="uid://buu73watxbnsx"]
 
-[ext_resource type="Texture2D" uid="uid://b3ljynxk7ppjk" path="res://PNG/fairy_idle.png" id="1_gy5jl"]
+[ext_resource type="Texture2D" uid="uid://b3ljynxk7ppjk" path="res://PNG/Enemies/fairy_idle.png" id="1_gy5jl"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_dxht0"]
 atlas = ExtResource("1_gy5jl")

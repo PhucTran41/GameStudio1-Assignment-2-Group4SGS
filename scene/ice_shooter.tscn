@@ -1,7 +1,7 @@
 [gd_scene load_steps=17 format=3 uid="uid://chy5h8fi4iamf"]
 
 [ext_resource type="Script" uid="uid://s8614rmvgabw" path="res://scene/scripts/ice_shooter.gd" id="1_kx7q6"]
-[ext_resource type="Texture2D" uid="uid://cekqcl6abyavy" path="res://PNG/iceshooter_idle.png" id="1_lxft3"]
+[ext_resource type="Texture2D" uid="uid://cekqcl6abyavy" path="res://PNG/Enemies/iceshooter_idle.png" id="1_lxft3"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_kx7q6"]
 atlas = ExtResource("1_lxft3")

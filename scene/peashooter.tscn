@@ -1,7 +1,7 @@
 [gd_scene load_steps=17 format=3 uid="uid://bwat602qxupe8"]
 
 [ext_resource type="Script" uid="uid://drhnp0m5nxmlu" path="res://scene/scripts/peashooter.gd" id="1_gn7ui"]
-[ext_resource type="Texture2D" uid="uid://c650o500r7jkw" path="res://PNG/peashooter_idle.png" id="1_ts7nw"]
+[ext_resource type="Texture2D" uid="uid://c650o500r7jkw" path="res://PNG/Enemies/peashooter_idle.png" id="1_ts7nw"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_gn7ui"]
 atlas = ExtResource("1_ts7nw")

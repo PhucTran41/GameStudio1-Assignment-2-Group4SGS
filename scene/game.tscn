@@ -1,4 +1,4 @@
-[gd_scene load_steps=66 format=3 uid="uid://ckfxl48qvgsnw"]
+[gd_scene load_steps=68 format=3 uid="uid://ckfxl48qvgsnw"]
 
 [ext_resource type="PackedScene" uid="uid://cn23rk5law4nm" path="res://scene/creep/creep.tscn" id="1_80nbo"]
 [ext_resource type="Script" uid="uid://cyk4ij8xb2o5s" path="res://scene/scripts/game.tres.gd" id="1_p1ry8"]
@@ -64,6 +64,8 @@
 [ext_resource type="AudioStream" uid="uid://dm5cnau86o0ao" path="res://Sound/health.mp3" id="58_sls07"]
 [ext_resource type="AudioStream" uid="uid://dj6tc8p5n5tsl" path="res://Sound/fire-magic-1-378636.mp3" id="60_h1f1y"]
 [ext_resource type="Texture2D" uid="uid://rk3xwnory0xp" path="res://PNG/UI/shoot.png" id="63_58qvq"]
+[ext_resource type="Script" uid="uid://dq7i8ulck3hat" path="res://scene/scripts/victory.gd" id="66_3kcd2"]
+[ext_resource type="Texture2D" uid="uid://d1cmlmgtbxe1c" path="res://PNG/toilanguoichienthang.png" id="66_8bryy"]
 [ext_resource type="AudioStream" uid="uid://cbaprh3hsyb3k" path="res://Sound/ssvid.net--Persona-4-Golden-Main-Menu-4K-60FPS-PC.mp3" id="66_fyii8"]
 
 [node name="Game" type="Node2D" groups=["game"]]
@@ -579,6 +581,46 @@ volume_db = -13.564
 stream = ExtResource("66_fyii8")
 volume_db = -13.619
 
+[node name="Victory" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = -450.0
+offset_right = 1471.0
+offset_bottom = 1087.0
+script = ExtResource("66_3kcd2")
+
+[node name="Toilanguoichienthang" type="Sprite2D" parent="Victory"]
+position = Vector2(956.5, 551.5)
+scale = Vector2(1.86816, 1.05957)
+texture = ExtResource("66_8bryy")
+
+[node name="ResetButton" type="Button" parent="Victory"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.806871
+anchor_top = 0.816007
+anchor_right = 0.963121
+anchor_bottom = 0.90397
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 35
+text = "Menu
+"
+metadata/_edit_use_anchors_ = true
+
+[node name="Victory" type="Label" parent="Victory"]
+layout_mode = 0
+offset_left = 1366.0
+offset_top = 514.0
+offset_right = 1932.0
+offset_bottom = 819.0
+theme_override_fonts/font = ExtResource("25_gs7ni")
+theme_override_font_sizes/font_size = 60
+text = "Score: 0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [connection signal="timeout" from="EnemySpawTimer" to="." method="_on_enemy_spaw_timer_timeout"]
 [connection signal="timeout" from="PickupsSpawTimer" to="." method="_on_pickups_spaw_timer_timeout"]
 [connection signal="canceled" from="UILayer/PetPickupDialog" to="." method="_on_pet_pickup_dialog_canceled"]
@@ -586,3 +628,4 @@ volume_db = -13.619
 [connection signal="custom_action" from="UILayer/PetPickupDialog" to="." method="_on_pet_pickup_dialog_custom_action"]
 [connection signal="pressed" from="UILayer/PauseOverlay/Label2" to="." method="_on_label_2_pressed"]
 [connection signal="pressed" from="UILayer/PauseOverlay/Label" to="." method="_on_label_pressed"]
+[connection signal="pressed" from="Victory/ResetButton" to="Victory" method="_on_reset_button_pressed"]
