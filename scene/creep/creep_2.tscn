@@ -6,7 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://nint5xxms512" path="res://PNG/Enemies/cloud-cat.png" id="4_sooby"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_wmkwl"]
-radius = 62.0322
+radius = 48.0416
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_erxel"]
 atlas = ExtResource("2_sooby")
@@ -212,7 +212,7 @@ position = Vector2(1, 37)
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 position = Vector2(3, 15)
-scale = Vector2(0.4, 0.4)
+scale = Vector2(0.3, 0.3)
 sprite_frames = SubResource("SpriteFrames_wlw5k")
 animation = &"round_3"
 

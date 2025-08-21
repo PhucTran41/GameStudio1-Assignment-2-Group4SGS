@@ -6,7 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://dhe37gwfhoyx4" path="res://PNG/Enemies/ghost.png" id="4_ivqe2"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_wmkwl"]
-radius = 48.0
+radius = 35.0143
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ivqe2"]
 atlas = ExtResource("2_ivqe2")
@@ -206,7 +206,7 @@ position = Vector2(0, -37)
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 position = Vector2(-2, 24)
-scale = Vector2(0.4, 0.4)
+scale = Vector2(0.3, 0.3)
 sprite_frames = SubResource("SpriteFrames_u26o3")
 animation = &"round_3"
 

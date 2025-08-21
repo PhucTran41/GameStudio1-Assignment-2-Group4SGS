@@ -6,7 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://t32x2laxxlnh" path="res://PNG/Enemies/bat.png" id="4_cm08b"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_wmkwl"]
-radius = 51.0392
+radius = 43.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_cm08b"]
 atlas = ExtResource("2_cm08b")
@@ -210,7 +210,7 @@ position = Vector2(0, 37)
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 position = Vector2(1, 16)
-scale = Vector2(0.4, 0.4)
+scale = Vector2(0.3, 0.3)
 sprite_frames = SubResource("SpriteFrames_cm08b")
 animation = &"round_3"
 
