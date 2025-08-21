@@ -68,9 +68,7 @@ func _ready():
 	player = get_tree().get_first_node_in_group("Player")
 	if not player:
 		player = get_node("../player")
-	print("Angel Boss initialized, player found: ", player != null)
-	print("Boss health: ", current_health, "/", max_health)
-	
+			
 	area_entered.connect(_on_area_entered)
 	health_changed.emit(current_health, max_health)
 
@@ -78,7 +76,6 @@ func hold_position() -> void:
 	active = false
 
 func activate_patrol(min_x: float = 400.0, max_x: float = 800.0) -> void:
-	print("Boss patrol bounds set to: ", min_x, " - ", max_x)
 	patrol_min_x = min_x
 	patrol_max_x = max_x
 	active = true
@@ -113,13 +110,10 @@ func _on_area_entered(area):
 	if not active or not visible:
 		return
 		
-	print("Something hit the boss: ", area.name, " from: ", area.scene_file_path)
 	if area.scene_file_path == "res://scene/player_laser.tscn":
 		if current_phase == BossPhase.TRANSITION:
-			print("Boss is invincible during transition phase!")
 			return
 		
-		print("Player laser hit boss!")
 		take_damage(1)
 
 func _physics_process(delta: float) -> void:
@@ -197,8 +191,7 @@ func handle_shooting_bullets_state(delta: float):
 		fire_bullets()
 
 func handle_charging_beam_state(delta: float):
-	print("Charging beam... ", BEAM_CHARGE_TIME - state_timer, " seconds left")
-
+	pass
 func handle_firing_beam_state(delta: float):
 	if state_timer < 0.1:
 		fire_beam()
@@ -209,24 +202,19 @@ func handle_teleporting_state(delta: float):
 		change_state(BossState.FOLLOWING)
 
 func handle_charging_circle_bombs_state(delta: float):
-	print("Charging circle bomb wave ", circle_bombs_fired + 1, "/", max_circle_bombs)
 	
 	if state_timer >= circle_bomb_cooldown:
 		change_state(BossState.FIRING_CIRCLE_BOMBS)
 
 func handle_firing_circle_bombs_state(delta: float):
-	print("=== HANDLE FIRING CIRCLE BOMBS - Bombs fired: ", circle_bombs_fired, "/", max_circle_bombs, " ===")
 	
 	if not has_fired_circle_bombs:
-		print("About to call fire_circle_bombs()")
 		fire_circle_bombs()
 		has_fired_circle_bombs = true
 		circle_bombs_fired += 1
-		print("Circle bomb wave ", circle_bombs_fired, " fired!")
 	
 	if state_timer >= 0.2:
 		if circle_bombs_fired >= max_circle_bombs:
-			print("All ", max_circle_bombs, " circle bombs fired! Entering Phase 2")
 			enter_phase_2()
 		else:
 			change_state(BossState.CHARGING_CIRCLE_BOMBS)
@@ -241,17 +229,14 @@ func check_state_transitions():
 		return
 	
 	var distance_to_player = global_position.distance_to(player.global_position)
-	print("Distance to player: ", distance_to_player, " Current state: ", BossState.keys()[current_state])
 	
 	match current_state:
 		BossState.PATROL:
 			if distance_to_player < 350:
-				print("Player close! Switching to FOLLOWING")
 				change_state(BossState.FOLLOWING)
 		
 		BossState.FOLLOWING:
 			if distance_to_player > TELEPORT_THRESHOLD:
-				print("Player too far! Teleporting")
 				change_state(BossState.TELEPORTING)
 		
 		BossState.CHARGING_BEAM:
@@ -260,7 +245,6 @@ func check_state_transitions():
 		
 		BossState.FIRING_BEAM:
 			if state_timer >= BEAM_FIRE_TIME:
-				print("Beam finished, returning to PATROL")
 				change_state(BossState.PATROL)
 		
 		BossState.CHARGING_CIRCLE_BOMBS:
@@ -268,25 +252,19 @@ func check_state_transitions():
 				change_state(BossState.FIRING_CIRCLE_BOMBS)
 
 func change_state(new_state: BossState):
-	print("Angel Boss: ", BossState.keys()[current_state], " -> ", BossState.keys()[new_state])
 	
 	if new_state == BossState.FIRING_CIRCLE_BOMBS:
-		print("Resetting has_fired_circle_bombs flag to false")
 		has_fired_circle_bombs = false
 	
 	current_state = new_state
 	state_timer = 0.0
 
 func fire_circle_bombs():
-	print("=== FIRING CIRCLE BOMBS FUNCTION CALLED ===")
-	print("Circle bomb scene exists: ", circle_bomb_scene != null)
 	
 	if circle_bomb_scene and player:
-		print("Creating 4 circle bombs around player...")
 		var player_pos = player.global_position
 		
 		for i in range(4):
-			print("Creating bomb ", i+1)
 			var bomb = circle_bomb_scene.instantiate()
 			get_parent().add_child(bomb)
 			
@@ -301,10 +279,6 @@ func fire_circle_bombs():
 			
 			bomb.global_position = Vector2(bomb_x, bomb_y)
 			
-			print("Circle bomb ", i+1, " spawned at: ", bomb.global_position, " (around player at: ", player_pos, ")")
-	else:
-		print("ERROR: boss_circle_bomb.tscn not found or no player!")
-
 func fire_simple_bullet():
 	if simple_bullet_scene:
 		var bullet = simple_bullet_scene.instantiate()
@@ -319,7 +293,6 @@ func fire_simple_bullet():
 			bullet.set_target(target_pos)
 
 func fire_bullets():
-	print("=== FIRING BULLETS ===")
 	if bullet_scene and player:
 		for i in range(3):
 			var bullet = bullet_scene.instantiate()
@@ -337,52 +310,37 @@ func fire_bullets():
 			elif bullet.has_method("set_target"):
 				var target_pos = bullet.global_position + rotated_direction * 1000
 				bullet.set_target(target_pos)
-			
-			print("Bullet ", i+1, " spawned at: ", bullet.global_position)
-	else:
-		print("ERROR: boss_bullet.tscn not found or no player target!")
+
 
 func fire_beam():
-	print("Angel Boss firing divine beam!")
 	if beam_scene:
 		var beam = beam_scene.instantiate()
 		get_parent().add_child(beam)
 		beam.global_position = Vector2(global_position.x, global_position.y + 50)
-		print("Beam spawned at: ", beam.global_position)
-	else:
-		print("ERROR: boss_beam.tscn not found!")
 
 func teleport_to_player():
 	if player:
-		print("Angel Boss teleporting!")
 		var offset_x = randf_range(-150, 150)
 		var new_x = player.global_position.x + offset_x
-		
 		new_x = clamp(new_x, patrol_min_x, patrol_max_x)
 		global_position.x = new_x
 		
-		print("Teleported to position: ", global_position)
-
 func take_damage(amount: int):
-	print("Boss taking ", amount, " damage!")
 	take_damage_sound.play()
 	if current_health <= 0:
 		boss_died()
 		return
 	
 	if current_health <= 60 and current_phase == BossPhase.PHASE_1:
-		print("=== PHASE TRANSITION TRIGGERED ===")
 		trigger_phase_transition()
 		return
 	
 	if current_phase == BossPhase.TRANSITION:
-		print("Boss is invincible during transition phase!")
 		return
 	
 	current_health -= amount
 	current_health = max(0, current_health)
 	
-	print("Boss health: ", current_health, "/", max_health)
 	health_changed.emit(current_health, max_health)
 	
 	if current_health <= 0:
@@ -393,7 +351,6 @@ func trigger_phase_transition():
 	phase_changed.emit(current_phase)
 	circle_bombs_fired = 0
 	change_state(BossState.CHARGING_CIRCLE_BOMBS)
-	print("Boss entering transition phase! Will fire ", max_circle_bombs, " circle bombs")
 
 func enter_phase_2():
 	current_phase = BossPhase.PHASE_2
@@ -408,9 +365,7 @@ func enter_phase_2():
 	next_beam_attack = global_timer + beam_cooldown
 	
 	change_state(BossState.PATROL)
-	print("Boss entered Phase 2 - attacks are now more frequent!")
 
 func boss_died() -> void:
-	print("=== BOSS DEFEATED ===")
 	killed.emit()
 	queue_free()
