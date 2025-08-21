@@ -59,3 +59,7 @@ func _show_toast(text: String, hold := 1.4) -> void:
 	tw.tween_property(label, "modulate:a", 0.0, 0.3)
 	await tw.finished
 	label.queue_free()
+
+
+func _on_visible_on_screen_enabler_2d_screen_exited() -> void:
+	queue_free() # Replace with function body.
