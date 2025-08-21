@@ -13,6 +13,7 @@ var last_frame = -1
 func _ready():
 	visible = false
 	current_health = max_health
+	add_to_group("BossTentacle")
 	
 	if $AnimatedSprite2D:
 		$AnimatedSprite2D.play("kraken_throw")
@@ -67,6 +68,7 @@ func shoot_projectile():
 			continue
 		
 		get_tree().current_scene.add_child(projectile)
+		projectile.add_to_group("BossProjectile")
 		
 		var tip_offset = Vector2(20, 45) 
 		var spread_offset = Vector2((i - 0.5) * 20, 0)  

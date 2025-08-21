@@ -384,7 +384,6 @@ radius = 52.4615
 [node name="Round2" type="Node2D"]
 
 [node name="Boss" type="Area2D" parent="."]
-visible = false
 top_level = true
 position = Vector2(878, 169)
 script = ExtResource("2_a3eux")
@@ -504,7 +503,6 @@ position = Vector2(-363.333, -404)
 shape = SubResource("CircleShape2D_hcloo")
 
 [node name="Map2_BossPhase" type="Node2D" parent="Map2_ParallaxBackground"]
-visible = false
 
 [node name="ParallaxBackground" type="ParallaxBackground" parent="Map2_ParallaxBackground/Map2_BossPhase"]
 
@@ -519,10 +517,9 @@ sprite_frames = SubResource("SpriteFrames_a3eux")
 autoplay = "default"
 
 [node name="Sprite2D" type="Sprite2D" parent="Map2_ParallaxBackground/Map2_BossPhase"]
-position = Vector2(949, 900)
-scale = Vector2(0.410417, 0.431402)
+position = Vector2(938.75, 900)
+scale = Vector2(0.412847, 0.431402)
 texture = ExtResource("8_a3eux")
-metadata/_edit_lock_ = true
 
 [connection signal="area_shape_entered" from="Map2_ParallaxBackground/Map2_ParallaxLayerPurple/Map2_Tentacle4" to="Map2_ParallaxBackground/Map2_ParallaxLayerPurple/Map2_Tentacle4" method="_on_area_shape_entered"]
 [connection signal="body_entered" from="Map2_ParallaxBackground/Map2_ParallaxLayerPurple/Map2_Tentacle4" to="Map2_ParallaxBackground/Map2_ParallaxLayerPurple/Map2_Tentacle4" method="_on_body_entered"]

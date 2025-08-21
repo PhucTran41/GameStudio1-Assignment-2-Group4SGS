@@ -48,6 +48,7 @@ signal score_changed(new_score: int)
 signal game_over(final_score:int)
 
 func _ready() -> void:
+	$UILayer.layer = 100             
 
 	if is_instance_valid(uilayer):
 		uilayer.visible = false
@@ -112,21 +113,39 @@ func _process(delta: float) -> void:
 	
 	if _in_boss_transition:
 		return
+		
 	if Input.is_action_just_pressed("pause_game") and (menu == null or !menu.visible):
-		pause_game()
+		if is_game_paused:
+			unpause_game()
+		else:
+			pause_game()
 		
 func pause_game() -> void:
+	if is_game_paused: return
 	player.stop_auto_shoot()
-	pause_overlay.visible = true
-	get_tree().paused = true
-	$UILayer.process_mode = Node.PROCESS_MODE_WHEN_PAUSED	
-	is_game_paused = true
 
+	$UILayer.layer = 100
+	$UILayer.process_mode = Node.PROCESS_MODE_WHEN_PAUSED
+
+	if pause_overlay:
+		pause_overlay.visible = true
+		pause_overlay.z_index = 9999
+		if pause_text: pause_text.visible = true
+
+	await get_tree().process_frame                 
+	await RenderingServer.frame_post_draw           
+
+	get_tree().paused = true
+	is_game_paused = true
+	
 func unpause_game() -> void:
 	get_tree().paused = false
 	$UILayer.process_mode = Node.PROCESS_MODE_ALWAYS
-	pause_overlay.visible = false
+	if pause_overlay:
+		pause_overlay.visible = false
+		pause_overlay.modulate.a = 1.0
 	is_game_paused = false
+
 
 func _start_endless_flow_after_boss() -> void:
 	boss_phase_started = true
@@ -244,10 +263,10 @@ func _customize_map_for_round(r: int) -> void:
 func _arm_round_timers(start_now := true) -> void:
 	match current_round:
 		1:
-			enemyTimer.wait_time   = ( _endless_spawn_wait_time() if endless_mode else 2.0)
+			enemyTimer.wait_time   = ( _endless_spawn_wait_time() if endless_mode else 1.8)
 			pickupsTimer.wait_time = 2.0
 		2:
-			enemyTimer.wait_time   = (_endless_spawn_wait_time() if endless_mode else 1.5)
+			enemyTimer.wait_time   = (_endless_spawn_wait_time() if endless_mode else 1.2)
 			pickupsTimer.wait_time = 2.5
 		3:
 			enemyTimer.wait_time   = (_endless_spawn_wait_time() if endless_mode else 1.0)
@@ -270,7 +289,7 @@ func _adjust_for_round() -> void:
 
 	if current_round == 1: 
 		pickupsTimer.start(3)
-		enemyTimer.start(2)
+		enemyTimer.start(1.8)
 		
 	if current_round == 2: 
 		pickupsTimer.start(4.5)
@@ -321,7 +340,7 @@ func _set_walkable_area(round: int) -> void:
 
 func changing_round():
 	var middle_x = get_viewport().size.x * 0.5
-	var target_y = player.global_position.y - 200.0
+	var target_y = 800
 	var tw := create_tween()
 	tw.set_ease(Tween.EASE_IN_OUT)
 	tw.tween_property(player, "global_position", Vector2(middle_x, target_y), 3.0)
@@ -335,7 +354,9 @@ func _on_player_move_finished() -> void:
 	_adjust_for_round() 
 	
 func on_boss_round_killed():
-	score += 100*current_round
+	score += 100 * current_round
+	emit_signal("score_changed", score)	
+
 	if endless_mode: 
 		return
 	player.stop_auto_shoot()
@@ -614,11 +635,11 @@ func add_score(points: int) -> void:
 		_update_endless_spawn_rate()
 		return 
 		
-	if not boss_phase_started and score >= 100 and current_round == 1: 
+	if not boss_phase_started and score >= 1 and current_round == 1: 
 		round1_begin_boss_phase_gs1()
 		return 
 		
-	if not boss_phase_started and score >= 300 and current_round == 2: 
+	if not boss_phase_started and score >= 101 and current_round == 2: 
 		round2_begin_boss_phase_gs1()
 		return 
 		

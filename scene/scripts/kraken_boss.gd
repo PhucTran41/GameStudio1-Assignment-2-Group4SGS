@@ -2,7 +2,8 @@ extends Area2D
 
 signal killed
 @onready var take_damage_sound = get_node("/root/Game/Sound/Enemydamage")
-
+@export var water_y: float = 320.0    
+@export var depth: float = 220.0     
 var max_health = 100
 var current_health = 100
 var is_active = false
@@ -13,35 +14,47 @@ var direction = 1
 
 var can_boss_shoot = true
 var boss_shoot_cooldown = 2.5  
+var boss_shoot_timer: Timer 
 
 func _ready():
 
 	if $AnimatedSprite2D:
 		$AnimatedSprite2D.play("kraken_idle")
 	visible = false
-
+	
+	add_to_group("Boss")
+	
 func gs1_intro_fly_in(from_pos: Vector2, to_pos: Vector2, duration: float):
+	var start_pos := Vector2(to_pos.x, water_y + depth)
+
 	visible = true
-	
-	area_entered.connect(_on_area_entered)
-	body_entered.connect(_on_body_entered)
-	
+	is_active = false
+	if has_node("CollisionShape2D"):
+		$CollisionShape2D.disabled = true
+
 	if $AnimatedSprite2D:
 		$AnimatedSprite2D.visible = true
-		$AnimatedSprite2D.z_index = 100  
+		$AnimatedSprite2D.z_index = 100
 		$AnimatedSprite2D.modulate = Color.WHITE
-		$AnimatedSprite2D.play("default") 
-	
+		$AnimatedSprite2D.play("default")
+
 	z_index = 100
-	
-	global_position = from_pos
+	global_position = start_pos
+
 	var tw := create_tween()
-	tw.tween_property(self, "global_position", to_pos, duration) \
-		.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	tw.tween_property(self, "global_position", to_pos, duration)\
+	  .set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 	await tw.finished
+
+	if has_node("CollisionShape2D"):
+		$CollisionShape2D.disabled = false
+
+	if not is_connected("area_entered", _on_area_entered):
+		area_entered.connect(_on_area_entered)
+	if not is_connected("body_entered", _on_body_entered):
+		body_entered.connect(_on_body_entered)
+
 	activate_tentacles()
-	
-	print("Boss final position: ", global_position, " visible: ", visible, " z_index: ", z_index)
 	is_active = true
 
 func activate_patrol(min_x: float, max_x: float):
@@ -92,13 +105,43 @@ func take_damage(damage):
 		die()
 
 func die():
-	print("Kraken Boss defeated!")
+	is_active = false
+	can_boss_shoot = false
+	
+	if boss_shoot_timer and is_instance_valid(boss_shoot_timer):
+		boss_shoot_timer.stop()
+		boss_shoot_timer.queue_free()
+	boss_shoot_timer = null
+
+	if has_node("CollisionShape2D"):
+		$CollisionShape2D.disabled = true
+	if is_connected("area_entered", _on_area_entered):
+		area_entered.disconnect(_on_area_entered)
+	if is_connected("body_entered", _on_body_entered):
+		body_entered.disconnect(_on_body_entered)
+
+	for t in get_tree().get_nodes_in_group("BossTentacle"):
+		if is_instance_valid(t):
+			if t.has_method("force_kill"):
+				t.force_kill()
+			else:
+				t.queue_free()
+
+	for p in get_tree().get_nodes_in_group("BossProjectile"):
+		if is_instance_valid(p):
+			p.queue_free()
+
+	var tw := create_tween()
+	tw.tween_property(self, "modulate:a", 0.0, 0.3)
+	await tw.finished
+
 	killed.emit()
 	queue_free()
 
 func activate_tentacles():
 	for child in get_children():
 		if child.has_method("activate_tentacle"):
+			child.add_to_group("BossTentacle")
 			child.activate_tentacle()
 
 func shoot_slow_bullet():
@@ -118,17 +161,18 @@ func shoot_slow_bullet():
 	
 	get_tree().current_scene.add_child(projectile)
 	projectile.global_position = global_position + Vector2(0, 40)
-	
+	projectile.add_to_group("BossProjectile")
+		
 	var player = get_tree().get_first_node_in_group("Player")
 	if player and projectile.has_method("set_target"):
 		projectile.set_target(player.global_position)
 		
-	var timer = Timer.new()
-	timer.wait_time = boss_shoot_cooldown
-	timer.one_shot = true
-	timer.timeout.connect(_on_slow_bullet_cooldown_finished)
-	add_child(timer)
-	timer.start()
+	boss_shoot_timer = Timer.new()
+	boss_shoot_timer.wait_time = boss_shoot_cooldown
+	boss_shoot_timer.one_shot = true
+	boss_shoot_timer.timeout.connect(_on_slow_bullet_cooldown_finished)
+	add_child(boss_shoot_timer)
+	boss_shoot_timer.start()
 
 func _on_slow_bullet_cooldown_finished():
 	can_boss_shoot = true

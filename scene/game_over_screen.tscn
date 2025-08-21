@@ -28,18 +28,18 @@ color = Color(0.205117, 0.205117, 0.205117, 1)
 [node name="TextureRect" type="TextureRect" parent="."]
 layout_mode = 0
 offset_left = 615.0
-offset_top = 26.0
+offset_top = -9.0
 offset_right = 1368.0
-offset_bottom = 449.0
+offset_bottom = 414.0
 texture = ExtResource("2_05q0d")
 
 [node name="ResetButton" type="Button" parent="."]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.440104
-anchor_top = 0.680556
-anchor_right = 0.596354
-anchor_bottom = 0.768519
+anchor_left = 0.451042
+anchor_top = 0.792593
+anchor_right = 0.607292
+anchor_bottom = 0.880556
 grow_horizontal = 2
 grow_vertical = 0
 theme_override_font_sizes/font_size = 35
@@ -48,12 +48,12 @@ metadata/_edit_use_anchors_ = true
 
 [node name="Label" type="Label" parent="."]
 layout_mode = 0
-offset_left = 735.0
-offset_top = 399.0
-offset_right = 1251.0
-offset_bottom = 721.0
+offset_left = 710.0
+offset_top = 382.0
+offset_right = 1302.0
+offset_bottom = 687.0
 theme_override_fonts/font = ExtResource("3_7ufge")
-theme_override_font_sizes/font_size = 80
+theme_override_font_sizes/font_size = 60
 text = "Score: 0"
 horizontal_alignment = 1
 vertical_alignment = 1

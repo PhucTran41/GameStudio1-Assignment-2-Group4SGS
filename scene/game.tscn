@@ -81,7 +81,7 @@ position = Vector2(775, 25)
 position = Vector2(209, 1025)
 
 [node name="player" parent="." groups=["Player"] instance=ExtResource("2_dbls1")]
-position = Vector2(487, 985)
+position = Vector2(479, 828)
 collision_layer = 3
 script = ExtResource("3_33cqm")
 fire_rate = 2.0
@@ -425,7 +425,7 @@ script = ExtResource("45_gs7ni")
 metadata/_edit_use_anchors_ = true
 
 [node name="PauseOverlay" type="ColorRect" parent="UILayer"]
-top_level = true
+visible = false
 anchors_preset = -1
 anchor_left = 0.335438
 anchor_right = 0.335438

@@ -281,10 +281,58 @@ frame_progress = 0.778213
 speed_scale = 2.0
 
 [node name="Momda" type="Sprite2D" parent="Map3_ParallaxBackground"]
-position = Vector2(946, 859)
-scale = Vector2(0.413892, 0.414612)
+position = Vector2(946, 888.578)
+scale = Vector2(0.413892, 0.488556)
 texture = ExtResource("6_3clnt")
 
 [node name="Boss" parent="Map3_ParallaxBackground" instance=ExtResource("4_5b86u")]
 visible = false
 position = Vector2(878, 169)
+
+[node name="PauseOverlay" type="ColorRect" parent="Map3_ParallaxBackground"]
+visible = false
+anchors_preset = -1
+anchor_left = 0.335438
+anchor_right = 0.335438
+offset_left = 6.95898
+offset_top = -3.0
+offset_right = 595.959
+offset_bottom = 1084.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+color = Color(1, 1, 1, 0.409)
+metadata/_edit_use_anchors_ = true
+
+[node name="Label2" type="Button" parent="Map3_ParallaxBackground/PauseOverlay"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.0117743
+anchor_top = 0.445992
+anchor_right = 1.0053
+anchor_bottom = 0.605177
+offset_left = -6.98315
+offset_top = 50.4502
+offset_right = -1.14319
+offset_bottom = 50.9592
+theme_override_font_sizes/font_size = 50
+text = "Return To Main Menu"
+metadata/_edit_use_anchors_ = true
+
+[node name="Label" type="Button" parent="Map3_ParallaxBackground/PauseOverlay"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.0084317
+anchor_top = 0.234738
+anchor_right = 1.00196
+anchor_bottom = 0.393923
+offset_left = -6.00098
+offset_top = -24.244
+offset_right = -0.161011
+offset_bottom = -23.735
+theme_override_font_sizes/font_size = 50
+text = "PAUSED
+(Pressed to 
+re-play the game)"
+metadata/_edit_use_anchors_ = true

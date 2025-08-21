@@ -32,16 +32,4 @@ func _refresh_highscores() -> void:
 
 	var s := "Score: %d\nBest: %d" % [_last_score, best]
 
-	if rows.size() > 0:
-		s += "\n\nTop 3:"
-		var limit = min(rows.size(), Highscore.LIMIT if "LIMIT" in Highscore else 3)
-		for i in range(limit):
-			var r = rows[i]
-			var rank := i + 1
-			var sc := int(r.get("score", 0))
-			var mode := str(r.get("mode", "")) 
-			if mode.is_empty():
-				s += "\n%d) %d" % [rank, sc]
-			else:
-				s += "\n%d) %d (%s)" % [rank, sc, mode]
 	text = s
