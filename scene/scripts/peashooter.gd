@@ -3,8 +3,8 @@ signal peashooter_killed
 
 const GROUP_PROJECTILE := "BossProjectile"
 
-var max_health := 60
-var current_health := 60
+var max_health := 100
+var current_health := 100
 var is_active := false
 
 var can_shoot := true

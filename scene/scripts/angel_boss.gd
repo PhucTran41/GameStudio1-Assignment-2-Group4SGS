@@ -35,8 +35,8 @@ var active := false
 var patrol_min_x := 400.0
 var patrol_max_x := 800.0
 
-var max_health = 120
-var current_health = 120
+var max_health = 150
+var current_health = 150
 var current_phase = BossPhase.PHASE_1
 signal health_changed(new_health, max_health)
 signal phase_changed(new_phase)

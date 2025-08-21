@@ -43,6 +43,7 @@ var bg: ParallaxBackground = null
 var _bg_tween: Tween = null
 var _is_game_over := false 
 var _in_boss_transition := false
+const MAX_ENEMIES := 15
 
 signal score_changed(new_score: int)
 signal game_over(final_score:int)
@@ -289,11 +290,11 @@ func _adjust_for_round() -> void:
 
 	if current_round == 1: 
 		pickupsTimer.start(3)
-		enemyTimer.start(1.8)
+		enemyTimer.start(1.6)
 		
 	if current_round == 2: 
 		pickupsTimer.start(4.5)
-		enemyTimer.start(1.5)
+		enemyTimer.start(1.3)
 		
 	if current_round == 3: 
 		pickupsTimer.start(5)
@@ -429,6 +430,12 @@ func on_boss_round_killed():
 #            SPAWNING FUNCTIONS
 # =========================================
 
+func _enemy_live_count() -> int:
+	return get_tree().get_nodes_in_group("Enemy").size()	
+
+func _remaining_slots() -> int:
+	return max(0, MAX_ENEMIES - _enemy_live_count())
+	
 func _pick_enemy_scene() -> PackedScene:
 	var pool_size := 1
 	if score >= 60:
@@ -472,20 +479,28 @@ func _update_endless_spawn_rate() -> void:
 			
 func _on_enemy_spaw_timer_timeout() -> void:
 	if _is_game_over: return
-	enemy_spawn_counter += 1
-	var spawn_wave = enemy_spawn_counter >= next_wave_at
-	var is_w_pattern = randf() > 0.5
-	var creep_count = 5 if spawn_wave else 1
+	
+	var remain := _remaining_slots()
+	if remain <= 0:
+		return
 
-	var selected_enemy_scene = _pick_enemy_scene()
-	var m = _spawn_minmax()
+	enemy_spawn_counter += 1
+	var spawn_wave := enemy_spawn_counter >= next_wave_at
+	var is_w_pattern := randf() > 0.5
+	var creep_count := 5 if spawn_wave else 1
+
+	var selected_enemy_scene := _pick_enemy_scene()
+	var m := _spawn_minmax()
 
 	if spawn_wave:
 		enemy_spawn_counter = 0
 		next_wave_at = randi_range(10, 15)
 
+		var to_spawn = min(creep_count, _remaining_slots())
+		if to_spawn <= 0: return
+
 		if is_w_pattern:
-			for i in range(creep_count):
+			for i in range(to_spawn):
 				var e = selected_enemy_scene.instantiate()
 				var x = m.minx + i * 80
 				var y = m.miny + ((-1) ** i) * 30
@@ -493,18 +508,53 @@ func _on_enemy_spaw_timer_timeout() -> void:
 				enemy_container.add_child(e)
 				_wire_enemy(e)
 		else:
-			var fixed_y = randf_range(m.miny, min(m.miny + 50, m.maxy))
-			for i in range(creep_count):
+			var fixed_y := randf_range(m.miny, min(m.miny + 50, m.maxy))
+			for i in range(to_spawn):
 				var e = selected_enemy_scene.instantiate()
 				var x = m.minx + i * 100
 				e.global_position = _clamp_to_spawn_rect(Vector2(x, fixed_y))
 				enemy_container.add_child(e)
 				_wire_enemy(e)
 	else:
-		var e = selected_enemy_scene.instantiate()
-		e.global_position = _rand_in_spawn_rect()
-		enemy_container.add_child(e)
-		_wire_enemy(e)
+		var multi_spawn_chance := 0.35
+		if randf() < multi_spawn_chance:
+			var n := randi_range(2, 3)
+			var to_spawn = min(n, _remaining_slots())
+			if to_spawn <= 0: return
+
+			var min_dist := 70.0
+			var attempts := 24
+			var y := randf_range(m.miny, min(m.miny + 80.0, m.maxy))
+			var points: Array[Vector2] = []
+
+			while points.size() < to_spawn and attempts > 0:
+				attempts -= 1
+				var x := randf_range(m.minx, m.maxx)
+				var p := _clamp_to_spawn_rect(Vector2(x, y))
+				var ok := true
+				for q in points:
+					if p.distance_to(q) < min_dist:
+						ok = false
+						break
+				if ok:
+					points.append(p)
+
+			while points.size() < to_spawn:
+				var i := points.size()
+				points.append(_clamp_to_spawn_rect(Vector2(m.minx + i * min_dist, y)))
+
+			for p in points:
+				var e = selected_enemy_scene.instantiate()
+				e.global_position = p
+				enemy_container.add_child(e)
+				_wire_enemy(e)
+		else:
+			if _remaining_slots() <= 0: return
+			var e = selected_enemy_scene.instantiate()
+			e.global_position = _rand_in_spawn_rect()
+			enemy_container.add_child(e)
+			_wire_enemy(e)
+
 
 func _apply_round_skin(e: Node) -> void:
 	if e.has_method("set_round_theme"):
@@ -702,7 +752,7 @@ func add_score(points: int) -> void:
 	if boss_phase_started:
 		return
 
-	if score % 30 == 0:		
+	if score % 50 == 0:		
 		var available := []
 		
 		if player and player.has_method("has_phoenix_unlocked") and not player.has_phoenix_unlocked():
