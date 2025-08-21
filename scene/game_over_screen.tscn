@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cogrvdtvlewbc" path="res://scene/scripts/game_over_screen.gd" id="1_qhku3"]
 [ext_resource type="Texture2D" uid="uid://bke4a740iteis" path="res://PNG/UI/GameOver.png" id="2_05q0d"]
-[ext_resource type="FontFile" uid="uid://bj237srlks2l5" path="res://GrapeSoda.ttf" id="3_7ufge"]
+[ext_resource type="FontFile" uid="uid://bj237srlks2l5" path="res://PNG/GrapeSoda.ttf" id="3_7ufge"]
 [ext_resource type="Script" uid="uid://cqfddvyadir1x" path="res://scene/scripts/label.gd" id="4_05q0d"]
 
 [node name="GameOverScreen" type="Control"]

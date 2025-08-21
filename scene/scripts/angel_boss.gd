@@ -46,7 +46,11 @@ var beam_scene = preload("res://scene/boss_beam.tscn")
 var bullet_scene = preload("res://scene/boss_bullet.tscn")
 var simple_bullet_scene = preload("res://scene/boss_simple_bullet.tscn")
 var circle_bomb_scene = preload("res://scene/boss_circle_bomb.tscn")
+
 @onready var take_damage_sound = get_node("/root/Game/Sound/Enemydamage")
+@onready var demacia_sound = get_node("/root/Game/Sound/Demacia")
+@onready var angel_death = get_node("/root/Game/Sound/AngelDeath")
+@onready var angel_attack = get_node("/root/Game/Sound/Magical")
 
 var next_beam_attack = 8.0
 var beam_cooldown = 10.0
@@ -266,6 +270,7 @@ func fire_circle_bombs():
 		
 		for i in range(4):
 			var bomb = circle_bomb_scene.instantiate()
+			demacia_sound.play()
 			get_parent().add_child(bomb)
 			
 			var angle = (i * PI / 2)
@@ -282,6 +287,7 @@ func fire_circle_bombs():
 func fire_simple_bullet():
 	if simple_bullet_scene:
 		var bullet = simple_bullet_scene.instantiate()
+		angel_attack.play()
 		get_parent().add_child(bullet)
 		
 		bullet.global_position = Vector2(global_position.x, global_position.y + 30)
@@ -294,8 +300,10 @@ func fire_simple_bullet():
 
 func fire_bullets():
 	if bullet_scene and player:
+		angel_attack.play()
 		for i in range(3):
 			var bullet = bullet_scene.instantiate()
+			
 			get_parent().add_child(bullet)
 			
 			var spread_offset = (i - 1) * 80
@@ -315,6 +323,7 @@ func fire_bullets():
 func fire_beam():
 	if beam_scene:
 		var beam = beam_scene.instantiate()
+		angel_attack.play()
 		get_parent().add_child(beam)
 		beam.global_position = Vector2(global_position.x, global_position.y + 50)
 
@@ -376,5 +385,6 @@ func enter_phase_2():
 	change_state(BossState.PATROL)
 
 func boss_died() -> void:
+	angel_death.play()
 	killed.emit()
 	queue_free()

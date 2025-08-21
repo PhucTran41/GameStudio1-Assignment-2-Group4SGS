@@ -2,10 +2,14 @@ extends Area2D
 
 signal killed
 @onready var take_damage_sound = get_node("/root/Game/Sound/Enemydamage")
-@export var water_y: float = 320.0    
-@export var depth: float = 220.0     
-var max_health = 200
-var current_health = 200
+@onready var kraken_dead = get_node("/root/Game/Sound/KrakenDeath")
+@onready var kraken_attack = get_node("/root/Game/Sound/KrakenAttack")
+
+@export var water_y: float = 320.0
+@export var depth: float = 220.0
+
+var max_health = 150
+var current_health = 150
 var is_active = false
 var patrol_min_x = 400.0
 var patrol_max_x = 800.0
@@ -13,17 +17,20 @@ var movement_speed = 50.0
 var direction = 1
 
 var can_boss_shoot = true
-var boss_shoot_cooldown = 2.5  
-var boss_shoot_timer: Timer 
+var boss_shoot_cooldown = 2.5
+var boss_shoot_timer: Timer
+
+# === NEW: kiểm soát điều kiện kết thúc ===
+var tentacle_alive: int = 0
+var body_dead: bool = false
+var fight_finished: bool = false
 
 func _ready():
-
 	if $AnimatedSprite2D:
 		$AnimatedSprite2D.play("kraken_idle")
 	visible = false
-	
 	add_to_group("Boss")
-	
+
 func gs1_intro_fly_in(from_pos: Vector2, to_pos: Vector2, duration: float):
 	var start_pos := Vector2(to_pos.x, water_y + depth)
 
@@ -68,57 +75,51 @@ func hold_position():
 func _process(delta):
 	if is_active:
 		var sprite = get_node_or_null("AnimatedSprite2D")
-		if not sprite:
-			return
-		
-		if sprite != $AnimatedSprite2D:
-			return
-		
+		if not sprite: return
+		if sprite != $AnimatedSprite2D: return
 		if not sprite.visible:
 			sprite.visible = true
-		
 		if sprite.modulate.a < 1.0:
 			sprite.modulate.a = 1.0
-		
 		if not sprite.is_playing():
 			sprite.play("kraken_idle")
-		
+
 		if can_boss_shoot:
 			shoot_slow_bullet()
 
 func _on_area_entered(area):
 	if area.is_in_group("PlayerLaser"):
-		take_damage(10)
+		take_damage(1)
 		area.queue_free()
 
 func _on_body_entered(body):
 	if body.is_in_group("PlayerLaser"):
-		take_damage(10)
+		take_damage(1)
 		body.queue_free()
 
 func take_damage(damage):
 	take_damage_sound.play()
 	current_health -= damage
-	print("Kraken Boss Health: ", current_health)
-	
-	# Flash damage effect
+
 	flash_damage()
-	
-	if current_health == 0:
-		die()
+	if current_health <= 0 and not body_dead:
+		_on_body_depleted()
 
 func flash_damage():
 	if $AnimatedSprite2D:
 		var original_modulate = $AnimatedSprite2D.modulate
 		$AnimatedSprite2D.modulate = Color.RED
-		
 		var tween = create_tween()
 		tween.tween_property($AnimatedSprite2D, "modulate", original_modulate, 0.2)
+
+func _on_body_depleted():
+	if fight_finished:
+		return
 		
-func die():
+	body_dead = true
 	is_active = false
 	can_boss_shoot = false
-	
+
 	if boss_shoot_timer and is_instance_valid(boss_shoot_timer):
 		boss_shoot_timer.stop()
 		boss_shoot_timer.queue_free()
@@ -131,53 +132,72 @@ func die():
 	if is_connected("body_entered", _on_body_entered):
 		body_entered.disconnect(_on_body_entered)
 
-	for t in get_tree().get_nodes_in_group("BossTentacle"):
-		if is_instance_valid(t):
-			if t.has_method("force_kill"):
-				t.force_kill()
-			else:
-				t.queue_free()
-
-	for p in get_tree().get_nodes_in_group("BossProjectile"):
-		if is_instance_valid(p):
-			p.queue_free()
-
 	var tw := create_tween()
 	tw.tween_property(self, "modulate:a", 0.0, 0.3)
 	await tw.finished
 
-	killed.emit()
-	queue_free()
+	_try_finish()
+
+func _try_finish():
+	if fight_finished:
+		return
+
+	if body_dead and tentacle_alive <= 0:
+		fight_finished = true
+
+		for p in get_tree().get_nodes_in_group("BossProjectile"):
+			if is_instance_valid(p):
+				p.queue_free()
+		kraken_dead.play()
+		killed.emit()
+		queue_free()
 
 func activate_tentacles():
+	tentacle_alive = 0
 	for child in get_children():
-		if child.has_method("activate_tentacle"):
-			child.add_to_group("BossTentacle")
+		if child and child.has_method("activate_tentacle"):
+			if not child.is_in_group("BossTentacle"):
+				child.add_to_group("BossTentacle")
 			child.activate_tentacle()
+
+			if child.has_signal("tentacle_killed"):
+				if not child.tentacle_killed.is_connected(_on_tentacle_killed):
+					child.tentacle_killed.connect(_on_tentacle_killed)
+				tentacle_alive += 1
+
+	var g = get_tree().get_nodes_in_group("BossTentacle")
+	if tentacle_alive < g.size():
+		tentacle_alive = g.size()
+
+func _on_tentacle_killed():
+	tentacle_alive -= 1
+	if ( tentacle_alive <= 0):
+		current_health = 3
+	_try_finish()
 
 func shoot_slow_bullet():
 	can_boss_shoot = false
-	
+
 	var bullet_path = "res://scene/kraken_slow_bullet.tscn"
 	if not ResourceLoader.exists(bullet_path):
 		can_boss_shoot = true
 		return
-	
+
 	var bullet_scene = load(bullet_path)
 	var projectile = bullet_scene.instantiate()
-	
+	kraken_attack.play()
 	if not projectile:
 		can_boss_shoot = true
 		return
-	
+
 	get_tree().current_scene.add_child(projectile)
 	projectile.global_position = global_position + Vector2(0, 40)
 	projectile.add_to_group("BossProjectile")
-		
+
 	var player = get_tree().get_first_node_in_group("Player")
 	if player and projectile.has_method("set_target"):
 		projectile.set_target(player.global_position)
-		
+
 	boss_shoot_timer = Timer.new()
 	boss_shoot_timer.wait_time = boss_shoot_cooldown
 	boss_shoot_timer.one_shot = true

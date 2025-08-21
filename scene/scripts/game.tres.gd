@@ -647,7 +647,7 @@ func _spawn_boss_now() -> void:
 
 func _apply_endless_boss_settings(b: Node) -> void:
 	if "max_health" in b and "current_health" in b:
-		b.max_health = int(b.max_health * 2)
+		b.max_health = int(b.max_health + 50)
 		b.current_health = b.max_health
 		if b.has_signal("health_changed"):
 			b.health_changed.emit(b.current_health, b.max_health)
