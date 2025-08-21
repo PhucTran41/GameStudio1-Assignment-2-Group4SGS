@@ -50,6 +50,7 @@ signal game_over(final_score:int)
 
 func _ready() -> void:
 	$UILayer.layer = 100             
+	pause_overlay.z_index = 9999
 
 	if is_instance_valid(uilayer):
 		uilayer.visible = false
@@ -105,6 +106,13 @@ func start_game_from_menu(round_index: int, endless := false) -> void:
 	_adjust_for_round()
 
 	if endless_mode:
+		player.has_phoenix = true
+		player.has_horse = true
+		player.has_dragon = true
+		player.cd_phoenix =  0.0
+		player.cd_horse =  0.0
+		player.cd_dragon = 0.0
+		player._emit_timers_changed()
 		_spawn_boss_now()
 		_play_music()  
 		_start_endless_flow_after_boss() 
@@ -130,7 +138,6 @@ func pause_game() -> void:
 
 	if pause_overlay:
 		pause_overlay.visible = true
-		pause_overlay.z_index = 9999
 		if pause_text: pause_text.visible = true
 
 	await get_tree().process_frame                 
@@ -608,8 +615,11 @@ func _spawn_boss_now() -> void:
 
 	var m := _spawn_minmax()
 	var center := Vector2((m.minx + m.maxx) * 0.5, m.miny + 180.0)
-	var from   := Vector2(center.x, m.miny - 200.0)
-
+	var from  = Vector2(center.x, m.miny - 200.0)
+	
+	if current_round == 3 :
+		center = Vector2((m.minx + m.maxx) * 0.5, m.miny + 100)
+		
 	_apply_endless_boss_settings(boss)
 	
 	if current_round == 2:
@@ -630,8 +640,7 @@ func _spawn_boss_now() -> void:
 
 	if boss.has_method("activate_patrol") and current_round == 3:
 		boss.activate_patrol(m.minx, m.maxx)
-	elif boss.has_method("activate_following") and current_round == 3:
-		boss.activate_following()
+
 
 	if endless_respawn_boss and (not boss.killed.is_connected(_on_endless_boss_killed)):
 		boss.killed.connect(_on_endless_boss_killed)
@@ -752,7 +761,7 @@ func add_score(points: int) -> void:
 	if boss_phase_started:
 		return
 
-	if score % 50 == 0:		
+	if score % 40 == 0:		
 		var available := []
 		
 		if player and player.has_method("has_phoenix_unlocked") and not player.has_phoenix_unlocked():

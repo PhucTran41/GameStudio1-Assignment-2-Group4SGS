@@ -4,24 +4,24 @@
 [ext_resource type="Texture2D" uid="uid://x6pspvftwvkx" path="res://PNG/Lasers/laserRed07.png" id="2_ch3hu"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_riena"]
-size = Vector2(55, 700)
+size = Vector2(55, 566)
 
 [node name="BossBeam" type="Area2D"]
 position = Vector2(5, -4)
 script = ExtResource("1_iwyyj")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
-position = Vector2(1.00001, 354)
-scale = Vector2(6.33333, 19.7838)
+position = Vector2(1.00001, 285.5)
+scale = Vector2(6.33333, 16.0811)
 texture = ExtResource("2_ch3hu")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(1, 343)
+position = Vector2(1, 276)
 shape = SubResource("RectangleShape2D_riena")
 
 [node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
-position = Vector2(1, 551)
-scale = Vector2(-2.33088, 13.75)
+position = Vector2(1, 493.022)
+scale = Vector2(-2.33088, 7.95216)
 
 [connection signal="area_entered" from="." to="." method="_on_area_entered"]
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
