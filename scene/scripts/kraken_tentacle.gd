@@ -47,7 +47,6 @@ func shoot_projectile():
 		return
 	
 	can_shoot = false
-	print("Attempting to shoot 2 projectiles from tentacle")
 	
 	for i in range(2):
 		var projectile
@@ -59,12 +58,10 @@ func shoot_projectile():
 				var bullet_scene = load(bullet_path)
 				projectile = bullet_scene.instantiate()
 			else:
-				print("No kraken_bullet.tscn found!")
 				can_shoot = true
 				return
 		
 		if not projectile:
-			print("Failed to create projectile ", i)
 			continue
 		
 		get_tree().current_scene.add_child(projectile)
@@ -80,7 +77,6 @@ func shoot_projectile():
 			spread_offset.x = -spread_offset.x
 			
 		projectile.global_position = global_position + tip_offset + spread_offset
-		print("Projectile ", i, " spawned at: ", projectile.global_position)
 		
 		var player = get_tree().get_first_node_in_group("Player")
 		if player:
@@ -89,9 +85,7 @@ func shoot_projectile():
 			elif projectile.has_method("set_direction"):
 				var direction = (player.global_position - projectile.global_position).normalized()
 				projectile.set_direction(direction)
-	
-	print("Tentacle fired 2 projectiles at frame: ", $AnimatedSprite2D.frame)
-	
+		
 	var timer = Timer.new()
 	timer.wait_time = shoot_cooldown
 	timer.one_shot = true
@@ -123,7 +117,6 @@ func take_damage(damage):
 		return
 		
 	current_health -= damage
-	print("Tentacle Health: ", current_health, "/", max_health)
 	
 	flash_damage()
 	
@@ -139,7 +132,6 @@ func flash_damage():
 		tween.tween_property($AnimatedSprite2D, "modulate", original_modulate, 0.1)
 
 func die():
-	print("Tentacle destroyed!")
 	is_active = false
 	
 	var death_tween = create_tween()
