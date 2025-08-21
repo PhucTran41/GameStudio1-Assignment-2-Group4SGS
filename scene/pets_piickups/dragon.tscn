@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://dsv214h2xyhqg" path="res://PNG/Pets+Eggs/Dragon_Egg.png" id="2_ixt7j"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_lcakt"]
-radius = 45.0111
+radius = 41.0122
 
 [node name="dragon" type="Area2D"]
 script = ExtResource("1_ixt7j")
@@ -15,12 +15,12 @@ scale = Vector2(0.65, 1)
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 y_sort_enabled = true
-position = Vector2(-2, -8)
-scale = Vector2(0.224166, 0.304603)
+position = Vector2(-0.259998, -9.862)
+scale = Vector2(0.25, 0.25)
 texture = ExtResource("2_ixt7j")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(1, -8)
+position = Vector2(0, -9)
 shape = SubResource("CircleShape2D_lcakt")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
