@@ -359,6 +359,7 @@ func on_boss_round_killed():
 
 	if endless_mode: 
 		return
+		
 	player.stop_auto_shoot()
 	
 	for s in $Sound.get_children():
@@ -366,8 +367,59 @@ func on_boss_round_killed():
 		
 	$"Sound/Game-level-complete".play()	
 	
-	if current_round == 3:
-		print('YOU ARE VICTORY!!!')
+	if current_round == 1:
+				
+		if enemyTimer: enemyTimer.stop()
+		if pickupsTimer: pickupsTimer.stop()
+
+		for e in enemy_container.get_children(): e.queue_free()
+		for l in laser_container.get_children(): l.queue_free()
+		for p in pickups_container.get_children(): p.queue_free()
+
+		for n in get_tree().get_nodes_in_group("PetPickup"):
+			if n.is_inside_tree(): n.queue_free()
+		for n in get_tree().get_nodes_in_group("PetCompanion"):
+			if n.is_inside_tree(): n.queue_free()
+		
+		if is_instance_valid(pet_dialog):
+			pet_dialog.hide()
+			_pet_decided = true
+			_pet_ok = false
+
+		for s in $Sound.get_children():
+			if s is AudioStreamPlayer: s.stop()
+
+		player = get_tree().get_first_node_in_group("Player")
+		
+		if player and player.has_method("reset_powers"):
+			player.reset_powers(true)  
+			
+		if player.has_method("reset_stats_and_position"):
+				player.reset_stats_and_position()
+
+		
+		if is_instance_valid(uilayer): uilayer.visible = false
+		if player and player.is_inside_tree(): player.visible = false
+		
+		if round_instance and round_instance.is_inside_tree():
+			round_instance.queue_free()
+			round_instance = null
+
+		get_tree().paused = false
+		var panel := $Victory
+		if panel:
+			panel.show_with_score(score)
+			
+		_is_game_over = false
+		boss_phase_started = false
+		score = 0
+		emit_signal("score_changed", score)	
+		enemy_spawn_counter = 0
+		next_wave_at = randi_range(10, 15)
+	
+		player.stop_auto_shoot()
+
+
 		
 	else:
 		boss_phase_started = false
@@ -635,7 +687,7 @@ func add_score(points: int) -> void:
 		_update_endless_spawn_rate()
 		return 
 		
-	if not boss_phase_started and score >= 10 and current_round == 1: 
+	if not boss_phase_started and score >= 1 and current_round == 1: 
 		round1_begin_boss_phase_gs1()
 		return 
 		
@@ -688,7 +740,6 @@ func round1_begin_boss_phase_gs1() -> void:
 
 	player.stop_auto_shoot()
 
-	# Center player in viewport instead of spawn bounds
 	var viewport_size = get_viewport().size
 	var center_x = viewport_size.x * 0.5
 	var tw := create_tween()
@@ -705,7 +756,6 @@ func round1_summon_boss_gs1() -> void:
 	if not boss or !is_instance_valid(boss): 
 		return
 
-	# Position boss in center of viewport
 	var viewport_size = get_viewport().size
 	var center := Vector2(viewport_size.x * 0.5, 200.0)
 	var from := Vector2(center.x, -100.0)

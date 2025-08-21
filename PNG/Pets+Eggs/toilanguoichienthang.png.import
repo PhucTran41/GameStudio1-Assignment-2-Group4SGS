@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c650o500r7jkw"
-path="res://.godot/imported/peashooter_idle.png-a00c64e755104584c1df9dcfd1aef3d1.ctex"
+uid="uid://4xulpjohd61h"
+path="res://.godot/imported/toilanguoichienthang.png-3cf72029c2946f8a17fb17315080a540.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://PNG/peashooter_idle.png"
-dest_files=["res://.godot/imported/peashooter_idle.png-a00c64e755104584c1df9dcfd1aef3d1.ctex"]
+source_file="res://PNG/Pets+Eggs/toilanguoichienthang.png"
+dest_files=["res://.godot/imported/toilanguoichienthang.png-3cf72029c2946f8a17fb17315080a540.ctex"]
 
 [params]
 

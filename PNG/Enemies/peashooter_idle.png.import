@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b1gb4x14i5r0g"
-path="res://.godot/imported/sunflower.png-d33b68bbe8cc87bcbf2f34caa751e893.ctex"
+uid="uid://c650o500r7jkw"
+path="res://.godot/imported/peashooter_idle.png-54d6fc18bc2210ce478e7ba59227d09f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://PNG/sunflower.png"
-dest_files=["res://.godot/imported/sunflower.png-d33b68bbe8cc87bcbf2f34caa751e893.ctex"]
+source_file="res://PNG/Enemies/peashooter_idle.png"
+dest_files=["res://.godot/imported/peashooter_idle.png-54d6fc18bc2210ce478e7ba59227d09f.ctex"]
 
 [params]
 

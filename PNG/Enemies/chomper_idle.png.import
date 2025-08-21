@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c87rjhondrv1p"
-path="res://.godot/imported/chomper_idle.png-3e7f89033db0d5fcd89d4cf1b2a1a4c0.ctex"
+path="res://.godot/imported/chomper_idle.png-280d4b81f75bf85df7c270cd798007f0.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://PNG/chomper_idle.png"
-dest_files=["res://.godot/imported/chomper_idle.png-3e7f89033db0d5fcd89d4cf1b2a1a4c0.ctex"]
+source_file="res://PNG/Enemies/chomper_idle.png"
+dest_files=["res://.godot/imported/chomper_idle.png-280d4b81f75bf85df7c270cd798007f0.ctex"]
 
 [params]
 
