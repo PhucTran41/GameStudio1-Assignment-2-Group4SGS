@@ -64,6 +64,7 @@ func gs1_intro_fly_in(from_pos: Vector2, to_pos: Vector2, duration: float) -> vo
 	initial_heal_timer.timeout.connect(func(): can_heal = true)
 	add_child(initial_heal_timer)
 	initial_heal_timer.start()
+	print(minion_alive)
 
 func activate_patrol(min_x: float, max_x: float) -> void:
 	is_active = true
@@ -91,12 +92,12 @@ func _process(delta: float) -> void:
 # ======================
 func _on_area_entered(area: Area2D) -> void:
 	if area.is_in_group("PlayerLaser"):
-		take_damage(5)
+		take_damage(10)
 		area.queue_free()
 
 func _on_body_entered(body: Node) -> void:
 	if body.is_in_group("PlayerLaser"):
-		take_damage(5)
+		take_damage(10)
 		body.queue_free()
 
 func take_damage(dmg: int) -> void:
@@ -135,15 +136,19 @@ func _on_body_depleted() -> void:
 	_try_finish()
 
 func _try_finish() -> void:
-	
-	if body_dead and minion_alive <= 0:
-		_cleanup_on_death()
-		if plant_dead: plant_dead.play()
-		killed.emit()
+	if fight_finished: return
 
+	print(body_dead)
+	if body_dead and minion_alive <= 0:
+		fight_finished = true
+		_cleanup_on_death()
+		print('is dead')
+		if plant_dead: plant_dead.play()
 		if endless_respawn:
+			killed.emit()
 			await _respawn_if_endless()
 		else:
+			killed.emit()
 			queue_free()
 
 # ======================
@@ -208,7 +213,7 @@ func spawn_healing_fairy() -> void:
 			sp.play("fairy_fly"); sp.z_index = 900
 
 	var vp = get_viewport().size
-	fairy.global_position = Vector2(vp.x + 50, 150)
+	#fairy.global_position = Vector2(vp.x + 50, 150)
 	if Fairy_sound: Fairy_sound.play()
 
 	var tw := create_tween()
@@ -261,6 +266,7 @@ func _connect_minion(node: Node, count_in_finish: bool) -> void:
 
 	if count_in_finish:
 		minion_alive += 1
+		minion_alive = min(minion_alive, 4)
 		if node.has_signal("killed") and not node.killed.is_connected(_on_minion_killed):
 			node.killed.connect(_on_minion_killed)
 		elif node.has_signal("peashooter_killed") and not node.peashooter_killed.is_connected(_on_minion_killed):
@@ -272,12 +278,14 @@ func _on_minion_killed() -> void:
 	minion_alive -= 1
 	if (minion_alive <= 0):
 		current_health = 5
+	print("plant:" , minion_alive)
 	_try_finish()
 
 # ======================
 #   CLEANUP & RESPAWN
 # ======================
 func _cleanup_on_death() -> void:
+	print('here')
 	can_boss_shoot = false
 	can_heal = false
 	is_active = false

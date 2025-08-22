@@ -216,6 +216,7 @@ func _initialize_round() -> void:
 			_set_walkable_area(3)
 
 	if boss:
+		print('yes')
 		if "endless_respawn" in boss:
 			boss.endless_respawn = endless_mode
 		if boss.has_signal("killed"):
@@ -225,6 +226,8 @@ func _initialize_round() -> void:
 			else:
 				if not boss.killed.is_connected(on_boss_round_killed):
 					boss.killed.connect(on_boss_round_killed)
+					print('yes')
+					
 		if boss.has_method("hold_position"):
 			boss.hold_position()
 
@@ -341,6 +344,8 @@ func _set_walkable_area(round: int) -> void:
 		player.set_walkable_area_enabled(true)
 
 func changing_round():
+	print('yeh')
+	player.stop_auto_shoot
 	var middle_x = get_viewport().size.x * 0.5
 	var target_y = 800
 	var tw := create_tween()
@@ -421,8 +426,6 @@ func on_boss_round_killed():
 		next_wave_at = randi_range(10, 15)
 	
 		player.stop_auto_shoot()
-
-
 		
 	else:
 		boss_phase_started = false
@@ -667,6 +670,8 @@ func _apply_endless_boss_settings(b: Node) -> void:
 			b.health_changed.emit(b.current_health, b.max_health)
 			
 func _on_endless_boss_killed() -> void:
+	score += 100 * current_round
+	emit_signal("score_changed", score)	
 	if _is_game_over or not endless_mode:
 		return
 		
@@ -742,7 +747,7 @@ func _on_player_laser_fired(scene: PackedScene, location: Vector2, dir: Vector2,
 	var bullet = scene.instantiate()
 	bullet.global_position = location
 	bullet.add_to_group("PlayerLaser")
-
+#
 	if bullet.has_method("setup"):
 		bullet.setup(dir, anim)
 	else:
