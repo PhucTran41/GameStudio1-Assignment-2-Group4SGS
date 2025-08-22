@@ -1,6 +1,7 @@
 extends Area2D
 
 signal killed
+@export var endless_respawn := false
 @onready var take_damage_sound = get_node("/root/Game/Sound/Enemydamage")
 @onready var kraken_dead = get_node("/root/Game/Sound/KrakenDeath")
 @onready var kraken_attack = get_node("/root/Game/Sound/KrakenAttack")
@@ -20,7 +21,6 @@ var can_boss_shoot = true
 var boss_shoot_cooldown = 2.5
 var boss_shoot_timer: Timer
 
-# === NEW: kiểm soát điều kiện kết thúc ===
 var tentacle_alive: int = 0
 var body_dead: bool = false
 var fight_finished: bool = false
@@ -33,7 +33,6 @@ func _ready():
 
 func gs1_intro_fly_in(from_pos: Vector2, to_pos: Vector2, duration: float):
 	var start_pos := Vector2(to_pos.x, water_y + depth)
-
 	visible = true
 	is_active = false
 	if has_node("CollisionShape2D"):
@@ -62,6 +61,11 @@ func gs1_intro_fly_in(from_pos: Vector2, to_pos: Vector2, duration: float):
 		body_entered.connect(_on_body_entered)
 
 	activate_tentacles()
+	_enable_recyclable_tentacles(endless_respawn)
+	for c in get_children():
+		if c and c.is_in_group("BossTentacle"):
+			if c.has_method("activate_tentacle"):
+				c.activate_tentacle()
 	is_active = true
 
 func activate_patrol(min_x: float, max_x: float):
@@ -135,7 +139,16 @@ func _on_body_depleted():
 	var tw := create_tween()
 	tw.tween_property(self, "modulate:a", 0.0, 0.3)
 	await tw.finished
-
+	
+	if endless_respawn:
+		for c in get_children():
+			if c and c.is_in_group("BossTentacle"):
+				if "set_recyclable" in c:
+					c.set_recyclable(true)
+				c.visible = false
+				if "is_active" in c:
+					c.is_active = false
+					
 	_try_finish()
 
 func _try_finish():
@@ -150,7 +163,20 @@ func _try_finish():
 				p.queue_free()
 		kraken_dead.play()
 		killed.emit()
-		queue_free()
+		
+		if endless_respawn:
+			hide()
+			is_active = false
+			can_boss_shoot = false
+			current_health = max_health
+		else:
+			queue_free()
+			
+func _enable_recyclable_tentacles(enable: bool) -> void:
+	for c in get_children():
+		if c and c.is_in_group("BossTentacle"):
+			if "set_recyclable" in c:
+				c.set_recyclable(enable)
 
 func activate_tentacles():
 	tentacle_alive = 0

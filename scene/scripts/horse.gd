@@ -52,7 +52,7 @@ func _show_toast(text: String, hold := 1.4) -> void:
 	label.text = text
 	label.modulate.a = 0.0
 	add_child(label)
-	label.position = Vector2(0, -24)  # above the egg's last position
+	label.position = Vector2(0, -24)  
 	var tw = create_tween()
 	tw.tween_property(label, "modulate:a", 1.0, 0.15)
 	tw.tween_interval(hold)

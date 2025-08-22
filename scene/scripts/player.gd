@@ -301,7 +301,6 @@ func apply_damage(amount: int) -> void:
 		died()
 
 func apply_slow_effect(slow_factor: float, duration: float) -> void:
-	print("Player slowed! Factor: ", slow_factor, " Duration: ", duration)
 	
 	speed_mul = slow_factor
 	
@@ -318,7 +317,6 @@ func _on_slow_effect_finished() -> void:
 	else:
 		speed_mul = 1.0 
 	
-	print("Slow effect ended, speed restored")
 
 func heal(amount: int) -> void:
 	health = min(health + amount, max_health)
@@ -329,7 +327,6 @@ func add_shield(amount: int) -> void:
 	get_health.play()
 	shield = min(shield + amount, max_shield)
 	shieldChanged.emit()
-	print("shield: ",shield)
 
 func boost_speed(multiplier: float, duration: float) -> void:
 	power_speed_multiplier = multiplier

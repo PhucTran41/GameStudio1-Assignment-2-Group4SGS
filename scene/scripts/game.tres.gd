@@ -188,51 +188,46 @@ func _play_music() -> void:
 		$Sound/Map3_Creep.play()
 		
 func _initialize_round() -> void:
-	player = get_tree().get_first_node_in_group("Player")	
+	player = get_tree().get_first_node_in_group("Player")
+
 	if current_round == 1:
 		spawn_begin = round_instance.get_node("Map1_ParallaxBackground/SpawnBegin")
-		spawn_end = round_instance.get_node("Map1_ParallaxBackground/SpawnEnd")
-		boss = round_instance.get_node("Boss")
+		spawn_end   = round_instance.get_node("Map1_ParallaxBackground/SpawnEnd")
+		boss        = round_instance.get_node("Boss")
 		boss.visible = false
-		var m = _spawn_minmax()
-		bg = round_instance.get_node("Map1_ParallaxBackground")  		
-		
-		if boss:
-			if not boss.killed.is_connected(on_boss_round_killed):
-				boss.killed.connect(on_boss_round_killed)		
-		
+		bg          = round_instance.get_node("Map1_ParallaxBackground")
+
 	elif current_round == 2:
 		spawn_begin = round_instance.get_node("Map2_ParallaxBackground/SpawnBegin")
-		spawn_end = round_instance.get_node("Map2_ParallaxBackground/SpawnEnd")
-		boss = round_instance.get_node("Boss")
-		bg = round_instance.get_node("Map2_ParallaxBackground")  
-		round2_normal_phase = round_instance.get_node("Map2_ParallaxBackground/Map2_ParallaxLayerPurple")  
-		round2_boss_phase = round_instance.get_node("Map2_ParallaxBackground/Map2_BossPhase")  
+		spawn_end   = round_instance.get_node("Map2_ParallaxBackground/SpawnEnd")
+		boss        = round_instance.get_node("Boss")
+		bg          = round_instance.get_node("Map2_ParallaxBackground")
+		round2_normal_phase = round_instance.get_node("Map2_ParallaxBackground/Map2_ParallaxLayerPurple")
+		round2_boss_phase   = round_instance.get_node("Map2_ParallaxBackground/Map2_BossPhase")
 		round2_boss_phase.visible = false
-		var m = _spawn_minmax()
-		if boss:
-			if not boss.killed.is_connected(on_boss_round_killed):
-				boss.killed.connect(on_boss_round_killed)		
-			if boss.has_method("hold_position"):
-				boss.hold_position()
-			boss.global_position = Vector2((m.minx + m.maxx) * 0.5, m.miny - 200.0)
-			
-	if current_round == 3:
+
+	elif current_round == 3:
 		spawn_begin = round_instance.get_node("Map3_ParallaxBackground/SpawnBegin")
-		spawn_end = round_instance.get_node("Map3_ParallaxBackground/SpawnEnd")
-		boss = round_instance.get_node("Map3_ParallaxBackground/Boss")
+		spawn_end   = round_instance.get_node("Map3_ParallaxBackground/SpawnEnd")
+		boss        = round_instance.get_node("Map3_ParallaxBackground/Boss")
 		boss.visible = false
-		bg = round_instance.get_node("Map3_ParallaxBackground")  
+		bg          = round_instance.get_node("Map3_ParallaxBackground")
 		if !endless_mode:
 			_set_walkable_area(3)
-		var m = _spawn_minmax()
-		if boss:
-			if not boss.killed.is_connected(on_boss_round_killed):
-				boss.killed.connect(on_boss_round_killed)		
-			if boss.has_method("hold_position"):
-				boss.hold_position()
-			boss.global_position = Vector2((m.minx + m.maxx) * 0.5, m.miny - 200.0)
-			
+
+	if boss:
+		if "endless_respawn" in boss:
+			boss.endless_respawn = endless_mode
+		if boss.has_signal("killed"):
+			if endless_mode:
+				if not boss.killed.is_connected(_on_endless_boss_killed):
+					boss.killed.connect(_on_endless_boss_killed)
+			else:
+				if not boss.killed.is_connected(on_boss_round_killed):
+					boss.killed.connect(on_boss_round_killed)
+		if boss.has_method("hold_position"):
+			boss.hold_position()
+
 	if endless_mode:	
 		_customize_map_for_round(current_round)
 
@@ -247,7 +242,6 @@ func _customize_map_for_round(r: int) -> void:
 			var fog := bg.get_node_or_null("Fog")
 			if fog: fog.visible = true
 
-			# Ví dụ: chỉnh màu nền
 			var tint := bg.get_node_or_null("ColorRect")
 			if tint: tint.modulate = Color(1.0, 1.0, 1.0, 0.08)
 
@@ -367,7 +361,8 @@ func on_boss_round_killed():
 
 	if endless_mode: 
 		return
-		
+	
+	print('yes')	
 	player.stop_auto_shoot()
 	
 	for s in $Sound.get_children():
@@ -606,44 +601,63 @@ func _spawn_boss_now() -> void:
 		boss = round_instance.get_node("Boss")
 	elif current_round == 2:
 		boss = round_instance.get_node("Boss")
-	elif current_round == 3:
+	else:
 		boss = round_instance.get_node("Map3_ParallaxBackground/Boss")
-	
+
 	if boss == null:
 		push_warning("Endless: boss not found for round %d" % current_round)
 		return
+	if boss is CanvasItem:
+		boss.modulate = Color(1,1,1,1)     
 
+	var sp := boss.get_node_or_null("AnimatedSprite2D")
+	if sp and sp is AnimatedSprite2D:
+		sp.visible = true
+		sp.modulate = Color(1,1,1,1)
+		sp.self_modulate = Color(1,1,1,1)
+
+	var col := boss.get_node_or_null("CollisionShape2D")
+	if col and col is CollisionShape2D:
+		col.disabled = false
+
+	boss.show()
 	var m := _spawn_minmax()
 	var center := Vector2((m.minx + m.maxx) * 0.5, m.miny + 180.0)
-	var from  = Vector2(center.x, m.miny - 200.0)
-	
-	if current_round == 3 :
-		center = Vector2((m.minx + m.maxx) * 0.5, m.miny + 100)
-		
-	_apply_endless_boss_settings(boss)
-	
+	var from   := Vector2(center.x, m.miny - 200.0)
+	if current_round == 3:
+		center.y = m.miny + 100
+
+	if "endless_respawn" in boss:
+		boss.endless_respawn = endless_mode
+	if endless_mode:
+		_apply_endless_boss_settings(boss)             
+		if boss.has_method("_soft_reset_for_respawn"):  
+			boss._soft_reset_for_respawn()
+
 	if current_round == 2:
-		var VISUAL_OFFSET_X := -90.0   
+		var VISUAL_OFFSET_X := -90.0
 		center.x += VISUAL_OFFSET_X
-		from  = Vector2(center.x, m.miny - 120.0)  
-		boss_phase_started = true
-		if boss.has_method("gs1_intro_fly_in"):
-			await boss.gs1_intro_fly_in(from, center, 1.6)
-		boss.visible = true
+		from = Vector2(center.x, m.miny - 120.0)
+
+	boss_phase_started = true
+	if boss.has_method("gs1_intro_fly_in"):
+		await boss.gs1_intro_fly_in(from, center, (1.6 if current_round == 2 else 1.5))
 	else:
-		if boss.has_method("gs1_intro_fly_in"):
-			boss.visible = true
-			await boss.gs1_intro_fly_in(from, center, 1.5)  
-		else:
-			boss.visible = true
-			boss.global_position = center
+		boss.global_position = center
+		boss.visible = true
 
 	if boss.has_method("activate_patrol") and current_round == 3:
 		boss.activate_patrol(m.minx, m.maxx)
+	elif boss.has_method("activate_patrol") and current_round != 3:
+		boss.activate_patrol(m.minx, m.maxx)
 
+	if endless_mode:
+		if endless_respawn_boss and not boss.killed.is_connected(_on_endless_boss_killed):
+			boss.killed.connect(_on_endless_boss_killed)
+	else:
+		if not boss.killed.is_connected(on_boss_round_killed):
+			boss.killed.connect(on_boss_round_killed)
 
-	if endless_respawn_boss and (not boss.killed.is_connected(_on_endless_boss_killed)):
-		boss.killed.connect(_on_endless_boss_killed)
 
 func _apply_endless_boss_settings(b: Node) -> void:
 	if "max_health" in b and "current_health" in b:
@@ -653,8 +667,23 @@ func _apply_endless_boss_settings(b: Node) -> void:
 			b.health_changed.emit(b.current_health, b.max_health)
 			
 func _on_endless_boss_killed() -> void:
-	if _is_game_over or not endless_mode: return
-	await get_tree().create_timer(6.0).timeout
+	if _is_game_over or not endless_mode:
+		return
+		
+	for g in ["BossProjectile", "HealingFairy", "BossDecor"]:
+		for n in get_tree().get_nodes_in_group(g):
+			if is_instance_valid(n):
+				n.queue_free()
+
+	for m in get_tree().get_nodes_in_group("BossMinion"):
+		if is_instance_valid(m):
+			if "deactivate_peashooter" in m:
+				m.deactivate_peashooter()
+			elif "deactivate_ice_shooter" in m:
+				m.deactivate_ice_shooter()
+			m.visible = false
+
+	await get_tree().create_timer(10.0).timeout
 	_spawn_boss_now()
 	
 # =========================================
@@ -750,11 +779,11 @@ func add_score(points: int) -> void:
 		round1_begin_boss_phase_gs1()
 		return 
 		
-	if not boss_phase_started and score >= 300 and current_round == 2: 
+	if not boss_phase_started and score >= 301 and current_round == 2: 
 		round2_begin_boss_phase_gs1()
 		return 
 		
-	if not boss_phase_started and score >= 700 and current_round == 3: 
+	if not boss_phase_started and score >= 550 and current_round == 3: 
 		round3_begin_boss_phase_gs1()
 		return
 
@@ -1134,7 +1163,10 @@ func _on_label_2_pressed() -> void:
 	
 	if is_instance_valid(uilayer): uilayer.visible = false
 	if player and player.is_inside_tree(): player.visible = false
-	
+	if boss and boss.is_inside_tree():
+		boss.queue_free()
+		boss = null
+		
 	if round_instance and round_instance.is_inside_tree():
 		round_instance.queue_free()
 		round_instance = null

@@ -51,6 +51,7 @@ var circle_bomb_scene = preload("res://scene/boss_circle_bomb.tscn")
 @onready var demacia_sound = get_node("/root/Game/Sound/Demacia")
 @onready var angel_death = get_node("/root/Game/Sound/AngelDeath")
 @onready var angel_attack = get_node("/root/Game/Sound/Magical")
+@export var endless_respawn := false
 
 var next_beam_attack = 8.0
 var beam_cooldown = 10.0
@@ -104,6 +105,9 @@ func gs1_intro_fly_in(from: Vector2, to: Vector2, duration := 8) -> void:
 	visible = true
 	active = false
 	global_position = from
+	
+	_soft_reset_for_respawn()
+
 	var tw = create_tween()
 	tw.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 	tw.tween_property(self, "global_position", to, duration)
@@ -337,25 +341,21 @@ func teleport_to_player():
 func take_damage(amount: int):
 	take_damage_sound.play()
 	flash_damage()
-	if current_health <= 0:
-		boss_died()
-		return
-	
-	if current_health <= 60 and current_phase == BossPhase.PHASE_1:
-		trigger_phase_transition()
-		return
 	
 	if current_phase == BossPhase.TRANSITION:
 		return
-	
-	current_health -= amount
-	current_health = max(0, current_health)
-	
-	health_changed.emit(current_health, max_health)
-	
+		
 	if current_health <= 0:
 		boss_died()
-
+		return
+		
+	current_health -= amount
+	current_health = max(0, current_health)
+	health_changed.emit(current_health, max_health)
+	
+	if current_health <= 60 and current_phase == BossPhase.PHASE_1:
+		trigger_phase_transition()
+	
 func flash_damage():
 	if $AnimatedSprite2D:
 		var original_modulate = $AnimatedSprite2D.modulate
@@ -384,7 +384,22 @@ func enter_phase_2():
 	
 	change_state(BossState.PATROL)
 
+func _soft_reset_for_respawn():
+	_reset_timers_and_state(BossState.PATROL)
+	current_phase = BossPhase.PHASE_1
+	circle_bombs_fired = 0
+	has_fired_circle_bombs = false
+	health_changed.emit(current_health, max_health)
+	
 func boss_died() -> void:
 	angel_death.play()
 	killed.emit()
-	queue_free()
+	
+	if endless_respawn:
+		hide()
+		active = false
+		current_health = max_health
+		_soft_reset_for_respawn()
+		global_position.y = -10000
+	else:
+		queue_free()

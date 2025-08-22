@@ -9,6 +9,7 @@ var is_active = false
 var can_shoot = true
 var shoot_cooldown = 0.6
 var last_frame = -1
+var recyclable := false 
 
 func _ready():
 	visible = false
@@ -22,7 +23,9 @@ func _ready():
 func activate_tentacle():
 	visible = true
 	is_active = true
-	
+	current_health = max_health       
+	modulate.a = 1.0                   
+	last_frame = -1                   
 	area_entered.connect(_on_area_entered)
 	body_entered.connect(_on_body_entered)
 	
@@ -131,12 +134,25 @@ func flash_damage():
 		var tween = create_tween()
 		tween.tween_property($AnimatedSprite2D, "modulate", original_modulate, 0.1)
 
+func set_recyclable(on: bool) -> void:
+	recyclable = on
+	
 func die():
 	is_active = false
-	
+
+	if recyclable:
+		visible = false
+		modulate.a = 1.0
+		if area_entered.is_connected(_on_area_entered):
+			area_entered.disconnect(_on_area_entered)
+		if body_entered.is_connected(_on_body_entered):
+			body_entered.disconnect(_on_body_entered)
+
+		tentacle_killed.emit()
+		return
+		
 	var death_tween = create_tween()
 	death_tween.tween_property(self, "modulate:a", 0.0, 0.5)
 	await death_tween.finished
-	
 	tentacle_killed.emit()
 	queue_free()
