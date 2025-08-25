@@ -20,10 +20,6 @@ A vertical scrolling shoot 'em up game developed in Godot Engine featuring fanta
 3. Run the executable file (.exe)
 4. No additional software or setup required
 
-### System Requirements
-- **Platform**: Windows (executable provided)
-- **No Godot installation required** for assessment testing
-
 ### Controls
 - **Arrow Keys**: Player movement (↑↓←→)
 - **Space**: Toggle shooting on/off
